@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Shortlist">
+  <!-- Brand mark (Task #1, "The Shopping Buddy"): the smiling shopping bag on its own.
+       Redrawn by hand from the team's PDF so it stays sharp at any size.
+       SVG files can't read CSS variables, so the palette hex values are written out here (names are the styles.css variables; XML comments may not contain a double dash):
+       #1F6F5C = color-primary, #A85A2B = color-accent, #FBFAF8 = color-bg,
+       #1B1D1F = color-text. Keep them in step with styles.css. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- handle -->
+    <path d="M23 23 V17 A9 9 0 0 1 41 17 V23" stroke="#1F6F5C" stroke-width="4"/>
+    <!-- bag: front, darker side panel, then the outline on top -->
+    <path d="M16 23 H48 L52 56 Q52 58 50 58 H14 Q12 58 12 56 Z" fill="#FBFAF8"/>
+    <path d="M16 23 H21 L19 58 H14 Q12 58 12 56 Z" fill="#1F6F5C" fill-opacity=".55"/>
+    <path d="M16 23 H48 L52 56 Q52 58 50 58 H14 Q12 58 12 56 Z" stroke="#1F6F5C" stroke-width="3.5"/>
+    <!-- happy eyes and smile -->
+    <path d="M26 37 Q29 33 32 37 M36 37 Q39 33 42 37" stroke="#1B1D1F" stroke-width="2.5"/>
+    <path d="M29 42 Q34 50 39 42 Z" fill="#1B1D1F" stroke="#1B1D1F" stroke-width="1.5"/>
+    <ellipse cx="34" cy="45.6" rx="2.4" ry="1.4" fill="#A85A2B"/>
+    <!-- excitement sparks -->
+    <path d="M47 12 L50 6 M51 16 L57 12 M52 21 L59 21" stroke="#A85A2B" stroke-width="3"/>
+  </g>
+</svg>

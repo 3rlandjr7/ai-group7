@@ -39,16 +39,33 @@ img { max-width: 100%; height: auto; }
 .site-header { display: flex; justify-content: space-between; align-items: center; padding: var(--space-m) var(--space-l); position: sticky; top: 0; background: var(--color-bg); border-bottom: 1px solid var(--color-surface); z-index: 10; }
 .site-header nav a { margin-left: var(--space-m); color: var(--color-text); text-decoration: none; }
 .logo { font-weight: 700; color: var(--color-primary); text-decoration: none; }
+/* Brand block (Task #1): logo image with the tagline underneath. The img carries width/height
+   attributes so the header doesn't jump when the SVG arrives. */
+.brand { display: flex; flex-direction: column; }
+.logo img { display: block; height: 36px; width: auto; }
+.tagline { margin: 0; color: var(--color-muted); font-size: 0.8rem; line-height: 1.2; }
 
 main > section { padding: var(--space-xl) var(--space-l); max-width: var(--max-width); margin: 0 auto; }
 .site-footer { text-align: center; padding: var(--space-l); color: var(--color-muted); }
-.include-error { color: #c00; text-align: center; }
+.include-error { color: var(--color-bad); text-align: center; }
 
 @media (max-width: 600px) {
   .site-header { flex-direction: column; gap: var(--space-s); }
   .site-header nav a { margin: 0 var(--space-s); }
+  /* Header stacks on phones; centre the brand and shrink the logo so the sticky header stays short. */
+  .brand { align-items: center; }
+  .logo img { height: 30px; }
   main > section { padding: var(--space-l) var(--space-m); }
 }
+
+/* Page not found (404.html, Task #2). Scout sits over a faint "404" like the PDF mock-up. */
+#not-found { text-align: center; }
+#not-found img { display: block; margin: 0 auto; width: 200px; position: relative; z-index: 1; }
+#not-found .nf-code { margin: -6.5rem auto 0; font-size: 6rem; font-weight: 800; line-height: 1; color: var(--color-surface); }
+#not-found h1 { margin-top: var(--space-l); }
+#not-found p { color: var(--color-muted); max-width: 32rem; margin-left: auto; margin-right: auto; }
+.button { display: inline-block; margin-top: var(--space-m); padding: var(--space-s) var(--space-l); background: var(--color-primary); color: var(--color-bg); border-radius: var(--radius); font-weight: 700; text-decoration: none; }
+.button:hover, .button:focus-visible { background: var(--color-text); }
 
 /* Data layer status and errors (F2). A broken card has to be visible, not silent — the whole
    point of validating is that someone notices. */

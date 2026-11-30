@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- App icon / browser-tab icon (Task #1). A simplified bag on deep green: at 16px the
+       sparks and side panel turn to mush, so they are left out and strokes are thicker.
+       Palette: #1F6F5C = color-primary, #FBFAF8 = color-bg, #1B1D1F = color-text. -->
+  <rect width="32" height="32" rx="7" fill="#1F6F5C"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 11 V9 A4 4 0 0 1 20 9 V11" fill="none" stroke="#FBFAF8" stroke-width="2.2"/>
+    <path d="M8 11 H24 L26 27 H6 Z" fill="#FBFAF8" stroke="#FBFAF8" stroke-width="1.5"/>
+    <path d="M11.5 18 Q13 16 14.5 18 M17.5 18 Q19 16 20.5 18" fill="none" stroke="#1B1D1F" stroke-width="1.6"/>
+    <path d="M13 21 Q16 25 19 21 Z" fill="#1B1D1F" stroke="#1B1D1F" stroke-width="1"/>
+  </g>
+</svg>

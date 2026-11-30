@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shortlist</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <!-- Lead owns this file. Teammates edit only their file in sections/. -->
   <header class="site-header">
-    <a class="logo" href="#hero">Shortlist</a>
+    <!-- Brand (Task #1) and tagline (Task #2). The tagline text also lives in app/messages.js. -->
+    <div class="brand">
+      <a class="logo" href="#hero"><img src="assets/brand/logo.svg" alt="Shortlist" width="170" height="36"></a>
+      <p class="tagline">Big decisions. Short lists.</p>
+    </div>
     <nav>
       <a href="#about">About</a>
       <a href="#features">Features</a>
@@ -41,7 +46,10 @@
         if (!res.ok) throw new Error(res.status);
         el.outerHTML = await res.text();
       } catch (err) {
-        el.innerHTML = `<p class="include-error">Couldn't load ${path}</p>`;
+        // Friendly wording for the visitor (Task #2); the file path stays in the tooltip so the
+        // team can still tell which section failed. Hard-coded rather than imported from
+        // app/messages.js because this plain script is not a module — keep the two in step.
+        el.innerHTML = `<p class="include-error" title="Couldn't load ${path}">A little hiccup on our end. Try refreshing the page.</p>`;
       }
     });
   </script>

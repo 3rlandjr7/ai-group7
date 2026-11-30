@@ -9,6 +9,7 @@
 // handsome tile here would mean throwing one of them away.
 
 import { STAGES } from './schema.js';
+import { MESSAGES } from './messages.js';
 
 // Stage ids are kebab-case in the data; headings are for humans.
 const STAGE_LABELS = {
@@ -70,7 +71,9 @@ function renderProblems(problems) {
 
 export function renderDashboard(el, { cards, problems }) {
   if (!cards.length && !problems.length) {
-    el.innerHTML = `<h2>Your purchases</h2><p class="data-ok">No cards yet. Add one to <code>data/cards/</code> and name it in <code>index.json</code>.</p>`;
+    // Friendly line for visitors (Task #2), with the how-to kept underneath for the team.
+    el.innerHTML = `<h2>Your purchases</h2><p>${escapeHtml(MESSAGES.empty.noProducts)}</p>
+      <p class="data-ok">To add one: put a file in <code>data/cards/</code> and name it in <code>index.json</code>.</p>`;
     return;
   }
   // Iterate STAGES, not the data, so the stages always read in life-cycle order regardless of
