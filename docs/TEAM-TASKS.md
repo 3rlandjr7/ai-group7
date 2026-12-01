@@ -15,6 +15,14 @@ Placeholders on the site are marked **`[Task #N — coming soon]`**. To find the
 | 5 | Persona writer | ⏳ Waiting | 3 profiles: name, age, job, shopping habit, one frustration, what they want | `sections/about.html` — "Who it's for" list |
 | 6 | Budget planner | ⏳ Waiting | Every tool we need, its cost and pricing link, which free options work | **Not on the site.** Goes in a doc (e.g. `docs/BUDGET.md`) for the team and the grader |
 
+## Avery's web design
+
+Avery's full prompt is in `docs/AVERY-WEB-DESIGN.md`. The **design** part is built (the card page,
+clickable tiles, Avery's look). The **platform** part is flagged **⏸ PARKED — build later**. See
+the table at the top of that file. Add `?design=rene` to the address to see the old look.
+
+Ideas saved for later (design review findings and the parked platform): `docs/PARKING-LOT.md`.
+
 ## Source of Tasks #1 and #2
 
 The teammates' PDF, *Shortlist — Brand and App Messages*. The pictures were redrawn as SVG so

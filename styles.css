@@ -87,3 +87,113 @@ main > section { padding: var(--space-xl) var(--space-l); max-width: var(--max-w
 #dashboard .dash-meta { margin: 0 0 var(--space-s); color: var(--color-muted); font-size: 0.85rem; }
 #dashboard .dash-finalists { margin: 0 0 var(--space-s); padding-left: 1.1rem; font-size: 0.9rem; }
 #dashboard .dash-price-note { margin: 0; color: var(--color-muted); font-size: 0.8rem; }
+#dashboard .dash-card h4 a { color: var(--color-text); }
+#dashboard .dash-card h4 a:hover, #dashboard .dash-card h4 a:focus-visible { color: var(--color-primary); }
+
+/* Stage chip (F3): the stage written out as text, so it never relies on colour alone. */
+.stage-chip { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.6rem; border-radius: 99px; background: var(--color-primary); color: var(--color-bg); }
+#dashboard .stage-chip { margin-bottom: var(--space-s); }
+
+/* ---------- Purchase card page (F3–F6, Avery's design: docs/AVERY-WEB-DESIGN.md §3) ----------
+   Shown for #card/<slug>. While it is open, main.js sets body[data-view="card"] and everything
+   else in <main> is hidden, so the page reads as one card. */
+[data-view="card"] main > :not(#card) { display: none; }
+#card:empty { display: none; }   /* otherwise its section padding leaves a gap on the dashboard */
+#card .back-link { display: block; width: fit-content; margin-bottom: var(--space-m); color: var(--color-primary); }
+#card h2 { margin: var(--space-s) 0; font-size: 1.8rem; }
+#card .card-meta { color: var(--color-muted); font-size: 0.9rem; margin: 0; }
+#card .card-section { margin-top: var(--space-l); padding: var(--space-m) var(--space-l); background: var(--color-surface); border-radius: var(--radius); }
+#card .card-section h3 { margin-top: var(--space-s); color: var(--color-primary); }
+#card .muted { color: var(--color-muted); }
+#card .small { font-size: 0.85rem; }
+#card .chip-list { display: flex; flex-wrap: wrap; gap: var(--space-s); list-style: none; padding: 0; margin: 0; }
+#card .chip-list li { background: var(--color-bg); border-radius: 99px; padding: 0.15rem 0.75rem; font-size: 0.9rem; }
+#card .honest-note { border-left: 4px solid var(--color-accent); background: var(--color-bg); padding: var(--space-s) var(--space-m); border-radius: 0 var(--radius) var(--radius) 0; font-size: 0.9rem; }
+
+/* Sources (C): numbered so claims can point back to them; tier written as text. */
+#card .source-list { list-style: none; padding: 0; margin: 0; }
+#card .source-list li { display: flex; gap: var(--space-s); padding: var(--space-s) 0; border-bottom: 1px solid var(--color-bg); overflow-wrap: anywhere; }
+#card .src-num { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--color-bg); color: var(--color-primary); font-weight: 700; font-size: 0.8rem; display: grid; place-items: center; }
+/* Tier chips: text on --color-bg, each pair already checked for AA in :root (verdict colours). */
+#card .tier-chip { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0 0.5rem; border-radius: 99px; background: var(--color-bg); border: 1px solid currentColor; white-space: nowrap; }
+#card .tier-most-credible { color: var(--color-good); }
+#card .tier-fair { color: var(--color-warn); }
+#card .tier-low { color: var(--color-bad); }
+
+/* Finalists (D) */
+#card .finalist-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+#card .finalist { background: var(--color-bg); border-radius: var(--radius); padding: var(--space-m); }
+#card .finalist h4 { margin: 0 0 var(--space-s); font-family: var(--font-heading); }
+#card .finalist ul { padding-left: 1.1rem; font-size: 0.9rem; }
+#card .store-links a { color: var(--color-primary); margin-right: var(--space-s); }
+
+/* Tables (E, F). Narrow columns + wrapping so nothing scrolls sideways at 375px; .table-wrap is
+   the safety net if a long unbroken word sneaks in. */
+#card .table-wrap { overflow-x: auto; }
+#card table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--color-bg); border-radius: var(--radius); }
+#card th, #card td { text-align: left; vertical-align: top; padding: var(--space-s); border-bottom: 1px solid var(--color-surface); overflow-wrap: anywhere; }
+#card thead th { color: var(--color-muted); font-size: 0.8rem; }
+#card .num { white-space: nowrap; }
+#card table a, #card .source-list a { color: var(--color-primary); }
+#card .lowest-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 0 0.45rem; border-radius: 99px; background: var(--color-good); color: var(--color-bg); }
+#card .unpriced td { color: var(--color-muted); font-style: italic; }
+#card .stale { color: var(--color-warn); font-style: normal; }
+#card .choose-list { padding-left: 1.1rem; }
+/* Row names ("Layout", "Polling") must not break mid-word; only long data values may. */
+#card .diff-table th { overflow-wrap: normal; hyphens: auto; }
+
+/* Share box (G) */
+#card textarea { width: 100%; font: 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; padding: var(--space-s); border: 1px solid var(--color-muted); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text); }
+/* Message preview: first 600 characters, then a "…" button for the next part. */
+#card .share-preview { white-space: pre-wrap; font: 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; padding: var(--space-s) var(--space-m); border: 1px solid var(--color-muted); border-radius: var(--radius); background: var(--color-bg); overflow-wrap: anywhere; }
+#card .more-dots { display: inline-block; margin-left: 0.25rem; padding: 0 0.6rem; border: 1px solid var(--color-primary); border-radius: 99px; background: var(--color-surface); color: var(--color-primary); font: 700 1rem/1.4 var(--font-body); cursor: pointer; }
+#card .more-dots:hover { background: var(--color-primary); color: var(--color-bg); }
+#card .link-button { background: none; border: 0; padding: 0; color: var(--color-primary); text-decoration: underline; font: inherit; cursor: pointer; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#card .share-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-m); }
+#card .share-actions .button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+
+@media (max-width: 600px) {
+  #card .card-section { padding: var(--space-s) var(--space-m); }
+  #card h2 { font-size: 1.4rem; }
+  #card th, #card td { padding: 0.35rem; font-size: 0.85rem; }
+  /* Price table on phones: four columns don't fit in 375px without breaking words mid-way, so
+     each row becomes a small block with its labels written in (from data-label in card.js). */
+  #card .price-table thead { display: none; }
+  #card .price-table tr { display: block; padding: var(--space-s) 0; border-bottom: 1px solid var(--color-surface); }
+  #card .price-table td { display: block; border: 0; padding: 0.15rem var(--space-s); }
+  #card .price-table td::before { content: attr(data-label); display: inline-block; min-width: 5rem; color: var(--color-muted); font-size: 0.8rem; font-style: normal; }
+  #card .price-table .num { white-space: normal; }
+}
+
+/* Keyboard users must always see where they are (WCAG 2.4.7). */
+a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+/* ---------- DESIGN SWITCH: Avery's look (default) vs Rene's (?design=rene) ----------
+   index.html sets <html data-design>. Only the LOOK differs here; the card page itself is a
+   feature and works in both. */
+
+/* Fonts (Avery §7.3): Nunito for headings, Inter for body. Self-hosted in assets/fonts/ rather
+   than linked from Google Fonts, so no third party sees our visitors (Avery §6.7). Both are SIL
+   Open Font License, from Fontsource (the Google Fonts files), latin subset, one variable file
+   each covering every weight. font-display: swap shows text in the system font immediately and
+   swaps when the file arrives, so a slow connection never leaves the page blank.
+   GOTCHA: latin only — accented letters outside it fall back to the system font. */
+@font-face { font-family: "Nunito"; src: url("assets/fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+.logo .logo-mark, .footer-alt { display: none; }   /* ".logo" so it outranks ".logo img" */
+[data-design="avery"] {
+  --font-heading: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 16px;   /* rounder "helpful notebook" feel */
+}
+[data-design="avery"] .footer-alt { display: block; margin: 0; font-style: italic; }
+[data-design="avery"] #dashboard .dash-card { box-shadow: 0 1px 3px color-mix(in srgb, var(--color-text) 8%, transparent); transition: box-shadow 0.15s; }
+[data-design="avery"] #dashboard .dash-card:hover { box-shadow: 0 4px 12px color-mix(in srgb, var(--color-text) 12%, transparent); }
+@media (max-width: 600px) {
+  /* Bag icon where space is tight (Avery §7.1). */
+  [data-design="avery"] .logo .logo-full { display: none; }
+  [data-design="avery"] .logo .logo-mark { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

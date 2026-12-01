@@ -42,6 +42,83 @@ the app without asking you.
 
 ## Entries
 
+### 2026-11-30: Avery's web design: card page and clickable tiles (F3–F6), design switch
+- **What changed:** Clicking a product on the dashboard now opens its own page (`#card/<slug>`).
+  The page follows Avery's design (`docs/AVERY-WEB-DESIGN.md` §3), with these sections:
+  - what I need
+  - where the information came from (numbered, with trust labels)
+  - the finalists
+  - what makes them different
+  - today's price at each store
+  - a copy-and-send message
+  - notes
+
+  The dashboard tiles show their stage as a text label. Avery's look is the default. Add
+  `?design=rene` to the address to see the previous look. Avery's platform ideas are saved and
+  flagged as parked.
+- **Why:**
+  - **No second website.** F3–F6 had never been built, so Avery's design didn't replace anything.
+    It is the plan for those pieces (decision 0007). They were built once, in one new file
+    (`app/card.js`), on top of the existing data layer (`getCard`, `getPrices`).
+  - **A hash link (`#card/…`) instead of new pages**, because GitHub Pages can't send made-up
+    paths to `index.html`, but every hash lands on the same page for free.
+  - **The switch is a single attribute** (`<html data-design>`) set in `<head>`, so the page never
+    flashes the wrong look. Only fonts, the phone logo, rounder corners and the footer line differ.
+    The card page is a feature and works in both looks.
+  - **Fonts:** Nunito (headings) and Inter (body) are self-hosted in `assets/fonts/`: 39 KB + 48
+    KB, from Fontsource (the Google Fonts files), downloaded with the user's OK. They aren't
+    linked from Google Fonts, so no third party sees visitors (Avery §6.7). Both are SIL Open Font
+    License, and the license texts sit next to the files as the license requires. The latin
+    subset only, so letters outside it fall back to the system font.
+  - **Platform parked:** Next.js, database, Vercel, SerpApi and editable cards conflict with
+    decisions 0001 and 0003, so they need a team decision first.
+- **Definition of Done and evidence** (browser pane, `/preview`, port 8000):
+  - [x] Clicking a tile opens the card. The hash became `#card/dinner-plates`; "← All purchases"
+        returns to the dashboard and empties the card view.
+  - [x] Keyboard card: 7 sections rendered. Prices come cheapest first with "Lowest" on Keychron V5
+        8K. Checked by hand against `data/prices/gaming-keyboard.json`: 76.49 before 107.99. The
+        Logitech row (status `bad-url`) reads "price not shown — see at logitechg.com →".
+  - [x] Dinner plates: all 3 rows read "price not shown — see at <store> →", which is correct,
+        because all three are big-box stores linked without prices (decision 0003). It has no
+        specs, so it says so instead of drawing an empty table.
+  - [x] Comparison: shows only the 7 spec rows that differ. On phones, row names no longer break
+        mid-word.
+  - [x] Share message: plain text, no `* # | _ > [ ]` characters. **Kept to 600 where possible:**
+        each product name is written once and the "choose" lines say "Get 2 if…". Keyboard went
+        from 531 to 473 characters; dinner plates from 936 to 717. When a message runs over 600,
+        the first 600 show with a clickable **"…"**, and each click shows the next part until it
+        is finished. A real click on "…" showed the rest and the dots went away. **Copy always
+        copies the whole message** (BRIEF §6: one complete message). "Edit" switches to a text
+        box; a typed change showed up in the preview after "Done". A real click on Copy put the
+        text on the clipboard.
+  - [x] `#card/nope` shows the "Well, that didn't make the list." page.
+  - [x] No sideways scroll at 375, 768 and 1280. On phones the price table becomes labelled
+        blocks, because four columns broke words mid-way.
+  - [x] Switch: `?design=rene` showed the system font, the full logo on phones and no footer line.
+        The default showed Avery's look and the bag icon on phones.
+  - [x] Contrast: every new text/background pair is 4.5:1 or higher (lowest is muted on beige,
+        4.69). No hex colours outside `:root`.
+  - [x] Fonts: both files are served from our own site (200) and report "loaded". Headings use
+        Nunito and body text uses Inter. There are 0 requests to other sites. With `?design=rene`, no
+        font file is downloaded and the system font shows. `404.html` uses the same fonts.
+  - [x] Scout is not on the card page (Avery §7.1).
+- **Bugs found and fixed while testing:** both logos showed on desktop, because `.logo img`
+  outranked `.logo-mark`. Opening a made-up card asked for its price file and logged a 404.
+  Price and comparison cells broke words mid-way on phones.
+- **Files touched:** new `app/card.js`, `docs/AVERY-WEB-DESIGN.md`, `assets/fonts/` (2 fonts + 2 license texts). Also `404.html`. Changed: `index.html`,
+  `styles.css`, `app/main.js`, `app/dashboard.js`, `app/messages.js`, `docs/PLAN.md`,
+  `docs/TEAM-TASKS.md`.
+- **Not confirmed / known limits:**
+  - The browser pane asks for `/favicon.ico` on its own and logs a 404. The page links the SVG
+    icon, so this is the pane's behaviour, not this change's, but it does show as a console error.
+  - The F3 tile is only seen at 1 of 9 stages, because both cards are "Shortlisted".
+  - No total-cost row (F4) and no "is the sale real?" verdict (F5): there is no data for them yet.
+  - Two draft messages in `app/messages.js` ("old price" and "saved demo data") still need Avery's
+    OK. The "old price" one appears only when a price couldn't be re-checked.
+  - The dashboard's price note changed from "No prices shown — these stores are linked, not
+    priced", which was wrong for the keyboard card, to "Prices: open the card to see each store".
+- **Reviewer verdict:** (pending)
+
 ### 2026-11-30: Brand and voice of the app (Tasks #1 and #2), placeholders for #3–#6
 - **What changed:** The site now has its brand and its own voice, taken from the teammates' PDF
   *Shortlist — Brand and App Messages*. There's a smiling-bag logo with the tagline "Big decisions.

@@ -47,6 +47,37 @@ export const MESSAGES = {
     retailerUnavailable: "This retailer isn't sharing its price with us. You can still visit its website directly.",
   },
 
+  // Short headings for the empty and error states above (Avery's design brief §7.5 pairs each
+  // message with a title). Keys match `empty` and `errors`.
+  titles: {
+    noProducts: 'No products yet',
+    noPrice: 'No price found',
+    noResults: 'No search results',
+    notEnoughToCompare: 'No products to compare',
+    saleUnknown: 'Sale information unavailable',
+    connection: 'Connection error',
+    priceUpdate: 'Price update failed',
+    unexpected: 'Unexpected error',
+    invalidInput: 'Invalid input',
+    pageLoad: 'Page failed to load',
+    retailerUnavailable: 'Retailer data unavailable',
+  },
+
+  // DRAFT, awaiting Avery's approval (brief §7.6 asks for these to be shown before use).
+  // Plain on purpose: they sit next to prices, where accuracy beats jokes (§7.4).
+  drafts: {
+    stalePrice: "Heads up: this is the last price we could read. We couldn't check it again since.",
+    demoSnapshot: 'You are looking at saved demo data, not a live check.',
+  },
+
+  // Share box (F6). Labels only; the message itself is built from card data in app/card.js.
+  share: {
+    copy: 'Copy message',
+    copied: 'Copied! Paste it anywhere.',
+    copyFailed: 'Select the text and copy it by hand.',
+    limit: 600,
+  },
+
   notFound: {
     title: "Well, that didn't make the list.",
     body: "We couldn't find the page you're looking for. Even good shoppers get lost sometimes.",

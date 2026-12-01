@@ -6,13 +6,21 @@
   <title>Shortlist</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <script>
+    // DESIGN SWITCH. Avery's look (docs/AVERY-WEB-DESIGN.md) is the default. Add ?design=rene to
+    // the address to see the site as it looked before. Runs in <head> so the page never flashes
+    // the wrong look. To make Rene's look the default, change 'avery' below to 'rene'.
+    document.documentElement.dataset.design =
+      new URLSearchParams(location.search).get('design') === 'rene' ? 'rene' : 'avery';
+  </script>
 </head>
 <body>
   <!-- Lead owns this file. Teammates edit only their file in sections/. -->
   <header class="site-header">
     <!-- Brand (Task #1) and tagline (Task #2). The tagline text also lives in app/messages.js. -->
     <div class="brand">
-      <a class="logo" href="#hero"><img src="assets/brand/logo.svg" alt="Shortlist" width="170" height="36"></a>
+      <!-- Two images, CSS shows one: Avery's design puts the bag icon on phones (§7.1). -->
+      <a class="logo" href="#"><img class="logo-full" src="assets/brand/logo.svg" alt="Shortlist" width="170" height="36"><img class="logo-mark" src="assets/brand/mark.svg" alt="Shortlist" width="36" height="36"></a>
       <p class="tagline">Big decisions. Short lists.</p>
     </div>
     <nav>
@@ -25,6 +33,8 @@
   <main>
     <!-- Dashboard (F7): every purchase card under its stage. Drawn by app/dashboard.js. -->
     <section id="dashboard" aria-live="polite"></section>
+    <!-- One purchase card (F3–F6, Avery's design), shown for #card/<slug>. Drawn by app/card.js. -->
+    <section id="card" aria-live="polite"></section>
 
     <div data-include="sections/hero.html"></div>
     <div data-include="sections/about.html"></div>
@@ -33,6 +43,7 @@
   </main>
 
   <footer class="site-footer">
+    <p class="footer-alt">Find the deal. Skip the spiel.</p>
     <p>&copy; 2026 Group 7</p>
   </footer>
 
