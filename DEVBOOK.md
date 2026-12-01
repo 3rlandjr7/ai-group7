@@ -42,6 +42,44 @@ the app without asking you.
 
 ## Entries
 
+### 2026-12-01: Card page — sections ordered by what the reader needs (decision 0008)
+
+- **What changed:** `app/card.js` only. "Pick X if…" became its own section, **"Which one is for
+  you?"**, placed third. The order below it is answer → options → price → detail → evidence →
+  caveats → share. `differences()` no longer carries the choose-list.
+- **Why:** the page followed Avery's design spec §3 A–H faithfully, but that spec has no section
+  for the reader-fact branches — they come from decision 0005, written *after* §3 — so they had
+  been appended as four unlabelled bullets at the foot of "What makes them different". Measured on
+  the live site, the first "Pick X if…" sat at **59% of a 4,689px desktop page and 62% of an
+  8,630px phone page**: a shopper scrolled roughly 5,300px past a thin-evidence warning and five
+  citations before the page said what to buy, and then found it under a heading about something
+  else.
+- **This is still not a verdict** (decision 0005). Every line is "if *this* is true about you",
+  answerable without knowing the products; `default_pick` is the honest fallback; and the section
+  says so in plain text — *"Based on what is true about you, not on a score."*
+- **The cost, recorded not hidden:** Avery put Sources third on purpose, and the hero copy promises
+  *"Every pick shows its sources"*. Sources now sit **seventh**, so a reader who stops at the
+  comparison table sees the picks without seeing what backs them. Rene accepted that trade. The
+  footnote markers still jump to the citation, so a source is one tap from the claim. The cheap
+  reversal is in 0008: move Sources back to third and keep the new section — one line.
+- **Definition of Done and evidence:**
+  - [x] **All 6 cards × 375px and 1280px: 0 console errors, no page overflow, no table overflow.**
+  - [x] **The pick moved from 59–62% of the page to 7–13%.** Measured per card: 7/10/8/9/11/7% at
+        375px, 9–13% at 1280px.
+  - [x] **Rendered heading order** on `dinner-plates` at 1280px: *Which one is for you? | The
+        finalists (3) | Today's prices | What makes them different | Sources | Notes | Send it to a
+        friend.*
+  - [x] **No stray choose-list** left inside "What makes them different" on any card (asserted per
+        card, not eyeballed).
+  - [x] `app/card.js` parses as a module.
+- **Not checked:** the `return ''` branch for a card with neither `choose_if` nor `default_pick`.
+  All six cards have one, so that path has no real data behind it.
+- **Note on how this got here:** this change was written on `rene/f11-verified` on 1 Dec and then
+  **never merged** — it sat alone on that branch while main moved 16 commits ahead. Merging the
+  stale branch conflicted in `app/card.js` and `DEVBOOK.md`, so the reorder was re-applied on top
+  of current `main` instead of resolving a conflict in the lead's file (`CLAUDE.md`: resolve only
+  when clearly safe). The original commit `2c32e51` is the record of the first attempt.
+
 ### 2026-12-01: Home page — the same measure and type-scale pass
 
 - **What changed:** `styles.css` only. The two font sizes the marketing sections still hard-coded
