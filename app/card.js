@@ -58,7 +58,7 @@ function requirements(card) {
 /* C — sources. Numbered so other sections can point at them; tier label is text, not colour. */
 function sources(card) {
   const warn = card.no_credible_testing
-    ? `<p class="honest-note"><strong>Thin evidence:</strong> ${rich(card.no_credible_testing)}</p>` : '';
+    ? `<p class="honest-note"><strong>Thin evidence:</strong> ${rich(card.no_credible_testing, (card.sources || []).length)}</p>` : '';
   const rows = card.sources.map((s, i) => `
     <li id="src-${i + 1}">
       <span class="src-num">${i + 1}</span>
@@ -73,11 +73,12 @@ function sources(card) {
 
 /* D — finalists */
 function finalists(card) {
+  const nSrc = (card.sources || []).length;
   const items = card.finalists.map(f => `
     <li class="finalist">
       <h4>${escapeHtml(f.name)}</h4>
-      <p class="why">${rich(f.why)}</p>
-      ${Array.isArray(f.notes) && f.notes.length ? `<p class="muted small">Sources say</p><ul>${f.notes.map(n => `<li>${rich(n)}</li>`).join('')}</ul>` : ''}
+      <p class="why">${rich(f.why, nSrc)}</p>
+      ${Array.isArray(f.notes) && f.notes.length ? `<ul class="finalist-notes">${f.notes.map(n => `<li>${rich(n, nSrc)}</li>`).join('')}</ul>` : ''}
       <p class="store-links">${(f.stores || []).map(s => `<a href="${escapeHtml(s.url)}" rel="noopener" target="_blank">See at ${escapeHtml(s.host || hostOf(s.url))} →</a>`).join(' ')}</p>
     </li>`).join('');
   return section('finalists', `The finalists (${card.finalists.length})`, `<ul class="finalist-grid">${items}</ul>`);
@@ -103,7 +104,8 @@ function differences(card) {
   } else {
     table = '<p class="muted">The sources for this card don\'t publish specs we can line up side by side, so the differences below come from the research notes.</p>';
   }
-  const branches = (card.choose_if || []).map(b => `<li>Pick <strong>${escapeHtml(b.pick)}</strong> if ${rich(b.condition)}.</li>`).join('');
+  const nSrc = (card.sources || []).length;
+  const branches = (card.choose_if || []).map(b => `<li>Pick <strong>${escapeHtml(b.pick)}</strong> if ${rich(b.condition, nSrc)}.</li>`).join('');
   const fallback = card.default_pick ? `<li>Not sure? Get <strong>${escapeHtml(card.default_pick)}</strong>.</li>` : '';
   return section('diff', 'What makes them different', `${table}
     <ul class="choose-list">${branches}${fallback}</ul>
@@ -224,16 +226,36 @@ function share(card, prices) {
 
 /* H — notes: what is uncertain, and what was considered and dropped. */
 function notes(card) {
+  const nSrc = (card.sources || []).length;
   const caveats = Array.isArray(card.caveats) ? card.caveats : card.caveats ? [card.caveats] : [];
   const dropped = Array.isArray(card.ruled_out) ? card.ruled_out : [];
   if (!caveats.length && !dropped.length) return '';
   return section('notes', 'Notes', `
-    ${caveats.length ? `<p class="muted small">Good to know</p><ul>${caveats.map(c => `<li>${rich(c)}</li>`).join('')}</ul>` : ''}
-    ${dropped.length ? `<p class="muted small">Dropped, and why</p><ul>${dropped.map(d => `<li><strong>${escapeHtml(d.name)}</strong>: ${rich(d.why)}</li>`).join('')}</ul>` : ''}`);
+    ${caveats.length ? `<p class="muted small">Good to know</p><ul>${caveats.map(c => `<li>${rich(c, nSrc)}</li>`).join('')}</ul>` : ''}
+    ${dropped.length ? `<p class="muted small">Dropped, and why</p><ul>${dropped.map(d => `<li><strong>${escapeHtml(d.name)}</strong>: ${rich(d.why, nSrc)}</li>`).join('')}</ul>` : ''}`);
 }
 
 /** Wires the copy button and live counter. Done here in JS because included HTML can't carry
  *  its own <script> (CLAUDE.md). */
+/** Footnote markers scroll to their source instead of following the href.
+ *
+ *  The href is real so the link is keyboard-reachable and shows a target on hover, but this page
+ *  is hash-routed (`#card/<slug>`), so letting the browser follow `#src-1` replaces the route and
+ *  throws the reader back to the dashboard - which is exactly what happened the first time this
+ *  was tested. preventDefault, scroll, and flash the row instead. */
+function wireFootnotes(el) {
+  el.addEventListener('click', e => {
+    const a = e.target.closest('.fnote');
+    if (!a) return;
+    e.preventDefault();
+    const row = el.querySelector(a.getAttribute('href').replace('#', '#'));
+    if (!row) return;
+    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    row.classList.add('src-flash');
+    setTimeout(() => row.classList.remove('src-flash'), 1600);
+  });
+}
+
 function wireShare(el) {
   const box = el.querySelector('#share-text');
   const btn = el.querySelector('#share-copy');
@@ -292,4 +314,5 @@ export function renderCardPage(el, card, prices) {
     ${notes(card)}
   </article>`;
   wireShare(el);
+  wireFootnotes(el);
 }

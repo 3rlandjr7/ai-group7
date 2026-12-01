@@ -346,3 +346,15 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px sol
 .stage-filter button[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); font-weight: 700; }
 .theme-toggle { font: inherit; font-size: 0.85rem; cursor: pointer; background: transparent; color: var(--color-text);
   border: 1px solid var(--color-muted); border-radius: 99px; padding: 0.2rem 0.7rem; }
+
+/* ---- Footnote markers (Avery §7.3: provenance beside every claim) ----------
+   A superscript [n] next to a claim, linking to that row in the Sources list.
+   Sized in em so it tracks whatever text it sits in. :target highlights the row
+   it lands on, so the reader can see which source answered them. */
+#card .fnote { font-size: 0.7em; font-weight: 700; vertical-align: super; line-height: 0;
+  margin-left: 0.15em; padding: 0 0.3em; border-radius: 99px;
+  background: var(--color-bg); color: var(--color-primary); text-decoration: none; }
+#card .fnote:hover, #card .fnote:focus-visible { background: var(--color-primary); color: var(--color-bg); }
+/* The row flashes when a footnote sends you to it. :target is no use here - the page is
+   hash-routed, so the href is intercepted and never reaches the URL. */
+#card .source-list li.src-flash { background: var(--color-bg); border-radius: var(--radius); outline: 2px solid var(--color-primary); }

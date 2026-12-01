@@ -32,15 +32,33 @@ export function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-/** Card text may mark key words as **bold** so long lines are easy to skim. Escape FIRST, then
- *  turn **…** into <strong>: the other order would let card text inject HTML. */
-export function rich(s) {
-  return escapeHtml(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+/** Card text may mark key words as **bold** so long lines are easy to skim, and may cite a source
+ *  as [2], which becomes a footnote marker linking to that entry in the card's source list
+ *  (Avery §7.3: "provenance should feel native — source chips or footnote markers beside every
+ *  claim"). It replaces writing the publication's name into the sentence, which was costing a
+ *  dozen words a note.
+ *
+ *  Escape FIRST, then add markup: the other order would let card text inject HTML.
+ *
+ *  `sourceCount` is how many sources the card has. A marker above that count is left as plain
+ *  text rather than linked, because a link to a source that is not on the page is worse than no
+ *  link - the reader clicks and nothing happens. Callers that have no source list (the dashboard
+ *  tiles) pass nothing, so every marker stays plain there. */
+export function rich(s, sourceCount = 0) {
+  return escapeHtml(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[(\d{1,2})\]/g, (whole, n) =>
+      Number(n) >= 1 && Number(n) <= sourceCount
+        ? `<a class="fnote" href="#src-${n}" aria-label="source ${n}">${n}</a>`
+        : whole);
 }
 
-/** The same text with the ** markers removed, for places that must stay plain (share message). */
+/** The same text with ** and [n] markers removed, for places that must stay plain. The share
+ *  message is copied into a text message, where a bare "[1]" refers to nothing. */
 export function plain(s) {
-  return String(s).replace(/\*\*(.+?)\*\*/g, '$1');
+  return String(s)
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/\s*\[\d{1,2}\]/g, '');
 }
 
 /** "Your purchases" heading with the + button (opens the add panel, app/add.js). Shared by the
