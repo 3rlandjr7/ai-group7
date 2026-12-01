@@ -15,7 +15,7 @@
     "new, not vintage",
     "under $100"
   ],
-  "no_credible_testing": "**No top-tier lab has tested safety razors, and the two that might have are unreachable.** Wirecutter sits on nytimes.com, which **blocks this crawler outright**; consumerreports.org returns **403** to automated clients; RTINGS does not cover razors. Brief 3 says not to work around a site that blocks fetching, so none was. Every source below is a **specialist shaving publication** (fair tier) - one author's long experience, not controlled testing. **Nobody here shaved with any of these.**",
+  "no_credible_testing": "**No top-tier lab has tested safety razors.** Wirecutter sits on nytimes.com, which **blocks this crawler outright**, and RTINGS does not cover razors. Consumer Reports does not cover razors either; it served **403 to a default curl client and 200 to this project's own declared fetcher UA**, so it is reachable - it simply has nothing on this category. Every source below is a **specialist shaving publication** (fair tier) - one author's long experience, not controlled testing. **Nobody here shaved with any of these.**",
   "sources": [
     {
       "name": "Sharpologist - Best Safety Razors for Beginners (specialist shaving site; AFFILIATE: discloses Amazon, OneBlade and Supply links) - read 2026-12-01",
@@ -86,7 +86,7 @@
         "listed_as": "The Single Edge SE"
       },
       "notes": [
-        "**$39.95** on 2026-12-01, **in stock** - and the store's own data lists a **\"was\" price of $59.00**, so this discount **is real**, unlike many",
+        "**$39.95** on 2026-12-01, **in stock**. The store's own data lists a **former price of $59.00** - that is **the store's claim, not a verified discount**. Compare the Instant Pot on the multi-cooker card, whose \"was\" equals its price",
         "**Proprietary blades.** It does not take standard double-edge blades, so you buy refills from Supply",
         "**Affiliate warning:** Sharpologist states plainly that its \"Supply links are affiliate\". Brief 3 says rankings must never depend on affiliate status, so treat this pick as the **weakest-supported** of the three"
       ],

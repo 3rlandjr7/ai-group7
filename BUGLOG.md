@@ -104,8 +104,11 @@ Newest at the top. A bug isn't closed until the **Proof of fix** is filled in.
   and never mentions MessMaster, WD261 or AW261, so **CR did not test the finalist**.
 - **What is actually true:** CR's **Overall Scores sit behind membership** ("Unlock with
   membership"), which is a real limit and is what the card now says.
-- **Proof of fix:** `grep -c "returns 403" data/cards/*.json DEVBOOK.md` → 0 as a live claim; the
-  CR sources are labelled `read 2026-12-01` with real dates.
+- **Proof of fix:** the four CR pages are labelled `read 2026-12-01` with real dates, and the card
+  now states what was observed per client (403 to default curl, 200 to this project's fetcher UA).
+  **Corrected 2026-12-01:** this line previously claimed `grep -c "returns 403" …` → 0. It returned
+  **2** — the claim was still live in the card and the template when the "fix" was written. Both are
+  now corrected. A proof-of-fix line that was never run is the same defect this bug is about.
 - **Test added so it can't come back:** none automated. The lesson is procedural: a block seen
   from one client is not a property of the site. Try the project's own UA before recording a wall.
 - **Status:** fixed

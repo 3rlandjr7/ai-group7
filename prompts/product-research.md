@@ -58,8 +58,10 @@ Find at least 3 sources about this product category. Give me a table:
   A "not read" source may still be listed — but you may NOT quote it, and you may NOT take a
   verdict, score or ranking from it. Say in one line why it could not be read.
 - Two outlets in the most-credible list are usually NOT openable, so watch for this:
-  **Consumer Reports** blocks automated readers and puts its scores behind membership, and
-  **Wirecutter** sits on nytimes.com, which blocks them too. If Claude tells you what either of
+  **Consumer Reports** puts its scores behind membership (it answered a default curl client with
+  403 but this project's own fetcher UA with 200, so treat a block you see from one client as a
+  property of that client, not of the site), and **Wirecutter** sits on nytimes.com, which blocks
+  this crawler outright. If Claude tells you what either of
   them concluded, it is repeating a rumour, not reading them. Either open it yourself in a
   browser and say so, or mark it "not read". The same goes for anything else you were only shown
   a summary of.

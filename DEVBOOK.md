@@ -138,7 +138,7 @@ the app without asking you.
         Dropping it was right under brief §3 — the stated mechanism was wrong. See `BUGLOG.md`
         BUG-004 and `docs/PLAN.md` Q7.
   - [x] **A real discount, and the contrast that makes the feature worth building** — Supply SE
-        reads **$39.95 with `compare_at_price` $59.00**, a genuine markdown. Earlier the same day
+        reads **$39.95 with `compare_at_price` $59.00**, a former price the store claims but nobody verified. Earlier the same day
         `instantpot.com` read **$219.99 with `compare_at_price` also $219.99** — a sale that is
         not one. That pair is exactly what F5's "is the sale real?" panel exists to tell apart.
 - **Files touched:** `data/cards/safety-razor.json` (new), `data/cards/index.json`, `DEVBOOK.md`
