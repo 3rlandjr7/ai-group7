@@ -88,11 +88,12 @@ function renderCard(card, prices) {
 
   return `
     <li class="dash-card">
-      <h4><a href="#card/${encodeURIComponent(card.slug)}">${escapeHtml(card.title)}</a></h4>
-      ${pick ? `<p class="dash-pick"><span class="dash-pick-label">Pick</span> ${escapeHtml(pick)}</p>` : ''}
+      <h4><a href="#card/${encodeURIComponent(card.slug)}">${escapeHtml(card.name || card.title)}</a></h4>
+      ${card.subtitle || card.budget ? `<p class="dash-sub">${escapeHtml(card.subtitle || '')}${card.budget ? ` <span class="dash-budget">${escapeHtml(card.budget)}</span>` : ''}</p>` : ''}
+      ${pick ? `<p class="dash-pick" title="${escapeHtml(pick)}"><span class="dash-pick-label">Pick</span> <span class="dash-pick-name">${escapeHtml(pick)}</span></p>` : ''}
       <p class="dash-price">${cheapest
         ? `<strong>${money(cheapest)}</strong> <span class="muted">at ${escapeHtml(cheapest.store)}</span>`
-        : `<span class="muted">No price yet — big-box stores are linked, not priced</span>`}</p>
+        : `<span class="muted">No price — linked only</span>`}</p>
       <p class="dash-meta">
         ${finalists.length} finalist${finalists.length === 1 ? '' : 's'}${outOf ? ' · some out of stock' : ''}
         · ${escapeHtml(card.researched_on)}${card.owner ? ` · ${escapeHtml(card.owner)}` : ''}

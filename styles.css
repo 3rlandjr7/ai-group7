@@ -201,7 +201,10 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
 #dashboard .dash-count { background: var(--color-primary); color: var(--color-bg); font-size: var(--text-xs); border-radius: var(--radius); padding: 0 var(--space-s); }
 #dashboard .dash-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: stretch; }
 #dashboard .dash-card { background: var(--color-surface); border: 1px solid var(--color-rule);
-  border-radius: var(--radius); padding: var(--space-m); display: flex; flex-direction: column; gap: 0.4rem; }
+  border-radius: var(--radius); padding: var(--space-m);
+  /* Fixed rows, not flex: a title that wrapped used to push the price down, so the price sat at a
+     different height on every tile and a row could not be read down a column. */
+  display: grid; grid-template-rows: auto auto auto auto 1fr; gap: 0.35rem; }
 #dashboard .dash-card h4 { margin: 0 0 var(--space-s); font-family: var(--font-heading); line-height: 1.3; }
 #dashboard .dash-meta { margin: 0 0 var(--space-s); color: var(--color-muted); font-size: var(--text-sm); }
 #dashboard .dash-finalists { margin: 0 0 var(--space-s); padding-left: 1.1rem; font-size: var(--text-sm); }
@@ -441,3 +444,16 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px sol
 #dashboard .dash-price .muted { font-size: var(--text-sm); font-family: var(--font-body); font-weight: 400; }
 #dashboard .dash-meta { margin: auto 0 0; padding-top: var(--space-s);
   border-top: 1px solid var(--color-rule); color: var(--color-muted); font-size: var(--text-xs); }
+
+/* ---- Tile v2 --------------------------------------------------------------
+   C: the title carries "link" by weight and colour. Six blocks of underlined
+   multi-line text was the heaviest thing on the page; underline on hover. */
+#dashboard .dash-card h4 a { text-decoration: none; }
+#dashboard .dash-card h4 a:hover, #dashboard .dash-card h4 a:focus-visible { text-decoration: underline; }
+#dashboard .dash-sub { margin: 0; font-size: var(--text-xs); color: var(--color-muted); }
+#dashboard .dash-budget { display: inline-block; margin-left: 0.3rem; padding: 0 0.4rem;
+  border: 1px solid var(--color-rule); border-radius: 99px; color: var(--color-text); }
+/* One line, so the price below it lands at the same height on every tile in a row. The full name
+   is on the card page and in the title attribute; the tile is a summary, not the record. */
+#dashboard .dash-pick { display: flex; align-items: baseline; gap: 0.35rem; min-width: 0; }
+#dashboard .dash-pick-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
