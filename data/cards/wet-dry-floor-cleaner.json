@@ -63,7 +63,7 @@
         "cleaning_path": "9.3 inches",
         "bin_capacity": "0.38 gallons",
         "weight": "8.46 lb",
-        "surfaces": "hard floors **and area rugs**",
+        "surfaces": "hard floors and area rugs",
         "brush_roll_shutoff": "no",
         "pet": "yes"
       },
@@ -95,8 +95,8 @@
       },
       "notes": [
         "**No working store link yet.** `hoover.com` sells Streamline **spare parts only** — the BH55400V machine is **not in its 447-product catalogue** (checked 2026-12-01), and the product page we had returned **404**",
-        "**Out of stock** at Walmart when screenshotted on 2026-12-01, at **$379.95**, **4.1 from 79 ratings**",
-        "Walmart listings were seen at **several different prices** on the same day ($254.99 and $314.93 elsewhere) — check before buying",
+        "**Out of stock** at Walmart when screenshotted on 2026-12-01, **4.1 from 79 ratings**. Walmart's price is **not republished here** (decision 0003)",
+        "Walmart listings were seen at **several different prices on the same day** — check before buying. The figures are **not republished here** (decision 0003)",
         "Feature list is from the **Walmart listing screenshotted**; not verified against the maker"
       ],
       "stores": []
@@ -111,7 +111,7 @@
       },
       "notes": [
         "**Out of stock** at Target when screenshotted on 2026-12-01, **310 ratings**",
-        "Target showed **$229.99 against a $399.99 'regular' price**. That is the store's own claim and **nobody verified** it ever sold at that price",
+        "Target showed a sale price against a higher **'regular' price**. That is the store's own claim, **nobody verified** it ever sold at that price, and neither figure is republished here (decision 0003)",
         "The **S3 Extreme** is a different, pricier variant — not this one",
         "target.com could not be reached to confirm any of this"
       ],
@@ -130,7 +130,7 @@
       "pick": "Shark HydroVac MessMaster (WD261)"
     },
     {
-      "condition": "you are **replacing a mop for a whole house** and want the biggest tanks",
+      "condition": "you are **replacing a mop for a whole house**, not one room",
       "pick": "Hoover ONEPWR Streamline (BH55400V)"
     },
     {

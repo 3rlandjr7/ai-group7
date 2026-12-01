@@ -30,7 +30,7 @@
       "url": "https://sharpologist.com/best-mild-safety-razor/"
     },
     {
-      "name": "Sharpologist - The Art and Science of Safety Razor Head Design (blade gap and exposure) - NOT READ, page fetched but only a search summary of it was used; the blade-gap figures here come from that summary",
+      "name": "Sharpologist - The Art and Science of Safety Razor Head Design (blade gap and exposure) - read 2026-12-01",
       "tier": "fair",
       "dated": "not stated",
       "url": "https://sharpologist.com/the-art-and-science-of-safety-razor-head-design/"
@@ -61,15 +61,14 @@
       "specs": {
         "type": "double edge, three piece",
         "material": "aircraft aluminium",
-        "blade_gap": "0.68 mm (reported)",
         "made_since": "2022",
         "colours": "aircraft aluminium, jet black, copper, tan, steel blue; AL13-M variants too"
       },
       "notes": [
         "Sharpologist: *\"Although made from lightweight aluminum most users find the build fit-and-finish of this three piece\"* razor excellent, and it has **\"garnered a significant following\"** since 2022",
-        "A second guide calls it the **most extreme sensitive-skin design** of the group, on blade gap",
+        "A second guide calls it the **most extreme sensitive-skin design** of the group - but that guide was **not read**, so no gap figure is quoted here",
         "**$89.00** direct from Henson on 2026-12-01, **in stock**, **no \"was\" price claimed** (the Canada Red colour is $90.00)",
-        "**Blade gap is not the whole story** - Sharpologist warns gap *\"should not be taken as the sole indication of aggressiveness\"*; exposure, bar design and technique all count"
+        "**Blade gap is not the whole story** - Sharpologist: *\"Do not rely on a single specification (like blade gap) as the only way to determine a razor's aggressiveness.\"* Exposure, bar design and technique all count"
       ],
       "stores": [
         {
@@ -137,7 +136,7 @@
   "ruled_out": [
     {
       "name": "Weishi Nostalgic",
-      "why": "**Named by the source as the budget beginner pick, but dropped for a reason that has nothing to do with merit** - no verified stockist carries it (absent from 1,500 Maggard products). This is the availability bias decision 0005 warns about, caught in the act"
+      "why": "**Named by the source as the budget beginner pick, but dropped for a reason that has nothing to do with merit** - no verified stockist carries it (absent from the 3,000 Maggard products checked). This is the availability bias decision 0005 warns about, caught in the act"
     },
     {
       "name": "Feather AS-D2",
@@ -163,9 +162,9 @@
     "**Affiliate disclosure matters here.** Sharpologist states its **Amazon, OneBlade and Supply links are affiliate** - and Supply SE is both one of its picks and one of these finalists.",
     "**One finalist is out of stock**: the Merkur 34C HD at Maggard on 2026-12-01.",
     "**Weishi Nostalgic was lost to availability, not merit** - see ruled_out. If someone finds a stockist that publishes open product data, it should come back as a finalist.",
-    "**westcoastshaving.com was refused on purpose**: its robots.txt **disallows `/products.json`**, so decision 0003's gate rules it out as a price source. It is not linked here.",
-    "**Nobody here shaved with any of these**, and shave feel is personal - Sharpologist's own reviewer notes a razor rated mild *\"was too aggressive for my skin\"*.",
-    "**Order note (decision 0005):** unlike the other cards in this repo, this one went **sources-first**. The finalists were fixed from the Sharpologist guides **before any shop was opened**."
+    "**Order note (decision 0005):** unlike the other cards in this repo, this one went **sources-first**. The finalists were fixed from the Sharpologist guides **before any shop was opened**.",
+    "**Nobody here shaved with any of these**, and shave feel is personal - a razor that reads as mild on paper can still not suit you.",
+    "**westcoastshaving.com was left out, but not by the robots gate.** Its robots.txt has **no rule about `/products.json`** - `User-agent: *` gets `Allow: /`, and the project's own fetcher UA would be allowed. What it does disallow site-wide is **ClaudeBot, anthropic-ai, Claude-Web** and other AI crawlers, and its server returned a Cloudflare challenge. Reading it anyway would go against brief 3, so it was dropped - but **the 0003 robots gate did not refuse it**."
   ],
   "prices": []
 }

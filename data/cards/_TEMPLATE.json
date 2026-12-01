@@ -1,58 +1,100 @@
 {
-  "_README": "COPY this file to data/cards/<your-slug>.json, fill it in, delete this _README line, then add your slug to index.json. This file itself is never loaded by the page because it is not named in index.json. Anything in **double asterisks** renders bold.",
-
+  "_README": "COPY this file to data/cards/<your-slug>.json, fill it in, delete this _README line, then add your slug to index.json. This file itself is never loaded by the page because it is not named in index.json. Anything in **double asterisks** renders bold in title/why/notes/caveats - but NOT in specs values, which are shown as plain text (see BUGLOG BUG-002). Follow prompts/product-research.md v2.",
   "slug": "your-slug",
   "title": "What you are buying, the key requirements, and the budget, in one line",
   "stage": "researching",
   "researched_on": "2026-12-01",
   "owner": "Your first name",
-
+  "inputs": {
+    "product": "the PRODUCT line you gave the template",
+    "buyer": "the BUYER line you gave the template",
+    "template_version": "2"
+  },
   "requirements": [
     "the hard requirement that rules products out",
     "another one",
     "about $X-Y"
   ],
-
   "no_credible_testing": "DELETE this whole field if any source below is tier most-credible. Otherwise say plainly what has NOT been tested, e.g. **No top-tier lab** (Consumer Reports, RTINGS, Which?, Wirecutter) has tested these. The picks rest on **hands-on reviews** (fair tier) and maker specs.",
-
   "sources": [
-    { "name": "Who published it — what it is", "tier": "most-credible", "dated": "2026-10-01", "url": "https://example.com/review" },
-    { "name": "Second source", "tier": "fair", "dated": "not stated", "url": "https://example.com/two" },
-    { "name": "Third source", "tier": "low", "dated": "not stated", "url": "https://example.com/three" }
+    {
+      "name": "Who published it - what it is",
+      "tier": "most-credible",
+      "dated": "2026-10-01",
+      "url": "https://example.com/review"
+    },
+    {
+      "name": "Second source (AFFILIATE: discloses links for <which products>)",
+      "tier": "fair",
+      "dated": "not stated",
+      "url": "https://example.com/two"
+    },
+    {
+      "name": "Third source - NOT READ, <why you could not open it>. Do not quote it or take a verdict from it",
+      "tier": "low",
+      "dated": "not stated",
+      "url": "https://example.com/three"
+    }
   ],
-
   "finalists": [
     {
       "name": "Product one",
       "why": "One line on what put it on the shortlist",
-      "specs": { "the_spec_that_matters": "its value", "another": "value" },
-      "notes": ["what a reviewer actually complained about", "a gotcha worth knowing"],
-      "stores": [{ "host": "example.com", "url": "https://example.com/product-one" }]
+      "specs": {
+        "the_spec_that_matters": "its value",
+        "another": "value"
+      },
+      "notes": [
+        "what a reviewer actually complained about",
+        "a gotcha worth knowing"
+      ],
+      "stores": [
+        {
+          "host": "example.com",
+          "url": "https://example.com/product-one",
+          "price_policy": "link-only"
+        }
+      ]
     },
     {
       "name": "Product two",
       "why": "One line on what put it on the shortlist",
-      "specs": { "the_spec_that_matters": "its value", "another": "value" },
-      "notes": ["a real drawback"],
-      "stores": [{ "host": "example.com", "url": "https://example.com/product-two" }]
+      "specs": {
+        "the_spec_that_matters": "its value",
+        "another": "value"
+      },
+      "notes": [
+        "a real drawback"
+      ],
+      "stores": [
+        {
+          "host": "example.com",
+          "url": "https://example.com/product-two",
+          "price_policy": "link-only"
+        }
+      ]
     }
   ],
-
   "choose_if": [
-    { "condition": "a fact about YOU the reader, e.g. you **cook for more than four people**", "pick": "Product one" },
-    { "condition": "another reader fact, never product expertise", "pick": "Product two" }
+    {
+      "condition": "a fact about YOU the reader, e.g. you **cook for more than four people**",
+      "pick": "Product one"
+    },
+    {
+      "condition": "another reader fact, never product expertise",
+      "pick": "Product two"
+    }
   ],
-
   "default_pick": "Product one",
-
   "ruled_out": [
-    { "name": "Something you considered", "why": "the one reason it is out" }
+    {
+      "name": "Something you considered",
+      "why": "the one reason it is out"
+    }
   ],
-
   "caveats": [
     "**US buyer**: prices and stock differ elsewhere.",
     "anything you could not check"
   ],
-
   "prices": []
 }

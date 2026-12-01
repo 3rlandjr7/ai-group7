@@ -67,14 +67,17 @@ the app without asking you.
   as the weakest-supported.
 - **Definition of Done and evidence:**
   - [x] **Version is consistent everywhere** — header, the `## Inputs` output heading and the
-        card's `inputs.template_version` all read v2; `grep "template version 1"` across the repo
-        returns **nothing**.
+        card's `inputs.template_version` all read v2; `grep "template version 1"` across the repo returns only
+        this line and the BUGLOG, never a card or the template.
   - [x] **The new rules name the real failures** — the Read? rule cites search summaries
         explicitly; the affiliate rule cites brief §3.
   - [x] **A card demonstrates both** — `safety-razor.json` now marks two Sharpologist sources
         `AFFILIATE:` with the products each disclosure covers, and the third `NOT READ` with why.
-  - [x] **Nothing broke** — `validateCard`: 6 of 6 PASS; page at 375px, **0 console errors**,
-        `scrollWidth 375`, dashboard **"6 things we're shopping for"**.
+  - [x] **Nothing broke** — `validateCard`: 6 of 6 PASS; **dashboard** at 375px with
+        **0 console errors**, `scrollWidth 375`, reading **"6 things we're shopping for"**.
+        **Corrected 2026-12-01:** each new *card page* logs one expected
+        `404 /data/prices/<slug>.json` until the fetcher runs — `app/store.js:64-68` documents
+        that as deliberate. See `BUGLOG.md` BUG-003.
 - **Files touched:** `prompts/product-research.md`, `data/cards/safety-razor.json`, `DEVBOOK.md`
 - **Not confirmed / known limits:**
   - **No teammate has run v2.** It is one run old and was written by the person who tripped over
@@ -113,17 +116,24 @@ the app without asking you.
         before any storefront was opened. Recorded in the card's `inputs.template_version`.
   - [x] **All 6 cards validate** — `validateCard` across `index.json`: 6 PASS, 0 errors, every
         `choose_if` pick resolving to a finalist.
-  - [x] **Page unaffected** — 0 console errors, `scrollWidth 375` at phone width, dashboard reads
-        **"6 things we're shopping for"**.
+  - [x] **Page unaffected** — **on the dashboard**: 0 console errors, `scrollWidth 375` at phone
+        width, reading **"6 things we're shopping for"**. **Corrected 2026-12-01:** card pages log
+        one expected price-file 404 — see `BUGLOG.md` BUG-003.
   - [x] **Real dates on the review sources** — Sharpologist beginners `2025-01-31` (updated
         `2026-11-12`), mild-razor guide `2021-04-23` (updated `2026-04-06`).
+  - [❌ **corrected 2026-12-01**] Three claims on this card were **not supported by any page
+        fetched** — a paraphrase set in quote marks, a quotation found nowhere, and an unsourced
+        blade-gap figure. All three are gone; see `BUGLOG.md` BUG-005.
   - [x] **Three stores passed the 0003 gate** — `hensonshaving.com`, `supply.co` and
         `maggardrazors.com` each returned `/products.json` as HTTP 200 JSON, `"currency":"USD"`
         in `/meta.json`, and a `robots.txt` with no rule against `/products.json` (51 Disallow
         rules apiece).
-  - [x] **The gate refused a store** — `westcoastshaving.com` **disallows `/products.json`** in
-        robots.txt and returns 403 on `/meta.json`. It is **not linked or priced** in the card.
-        First time the robots gate has actually rejected anything.
+  - [❌ **withdrawn 2026-12-01**] This entry claimed *"the gate refused a store"*. **It did not.**
+        `westcoastshaving.com` has **no `/products.json` rule**; `User-agent: *` gets `Allow: /`,
+        and the project's own fetcher UA returns `can_fetch = True`. What the site does disallow
+        is **ClaudeBot, anthropic-ai, Claude-Web** site-wide, and it served a Cloudflare challenge.
+        Dropping it was right under brief §3 — the stated mechanism was wrong. See `BUGLOG.md`
+        BUG-004 and `docs/PLAN.md` Q7.
   - [x] **A real discount, and the contrast that makes the feature worth building** — Supply SE
         reads **$39.95 with `compare_at_price` $59.00**, a genuine markdown. Earlier the same day
         `instantpot.com` read **$219.99 with `compare_at_price` also $219.99** — a sale that is
