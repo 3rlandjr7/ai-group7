@@ -42,6 +42,60 @@ the app without asking you.
 
 ## Entries
 
+### 2026-12-01: Card page — cut the prose, give the styling a system
+
+- **What changed:** footnote markers, facts moved from prose into the spec table, source
+  annotations split out of source names, a type scale, and two border tokens. Plus
+  `tools/card_stats.py`, which makes every number below re-derivable.
+- **Why:** the page read long and looked unstyled, and both had **one cause** — facts living in
+  prose instead of structured fields. `docs/DESIGN-BRIEF.md` §5 already said *"tables carry the
+  detail, prose is minimal"*, and four of six cards ignored it.
+- **Definition of Done and evidence** (`python3 tools/card_stats.py` reproduces the card numbers):
+  - [x] **Prose cut by two thirds where it was worst** — note words per card:
+        wet-dry **274 → 98**, safety-razor **235 → 86**, multi-cooker **190 → 55**,
+        slicing-knife **179 → 59**.
+  - [x] **The comparison table fills instead of reading "Not published"** — shown spec rows:
+        wet-dry **15/36 → 13/14**, multi-cooker 10/16 → **11/11**, slicing-knife 11/18 → **12/12**,
+        safety-razor 10/21 → **9/9**.
+  - [x] **Bold stopped being noise** — my four cards **22% → 1-6%** of words bold. Bryce's two are
+        **untouched at 21-23%**; one card, one owner.
+  - [x] **Source names are links again, not paragraphs** — longest **163 → 70** characters.
+  - [x] **A real type scale** — card page **10 → 9** size/weight combos but now on three sizes
+        (12/14/16px) instead of six arbitrary ones; dashboard **9 → 5**. Longest line **112 → 82**
+        characters.
+  - [x] **Two border tokens, measured** — `--color-control` 3.24:1 on surface / 3.56:1 on bg
+        (light), 3.39 / 3.77 (dark), clearing WCAG 1.4.11's 3:1 for UI boundaries.
+        `--color-rule` is decorative and deliberately below that; 1.4.11 does not cover a hairline
+        between table rows, and holding it to 3:1 made the page look like a spreadsheet.
+  - [x] **42 combinations clean** — 6 cards + dashboard × 375/768/1280 × light/dark: 0 console
+        errors, no page overflow, **and no table overflowing inside `.table-wrap`** — which
+        `scrollWidth` cannot see, so it is asserted per element.
+- **Files touched:** `app/card.js`, `app/dashboard.js`, `app/schema.js`, `app/convert.js`,
+  `styles.css`, `data/cards/*.json`, `data/cards/_TEMPLATE.json`, `prompts/product-research.md`,
+  `tools/card_stats.py` (new)
+- **The three defects a fresh-context review caught in the plan, before any of it shipped:**
+  - **A footnote link would have destroyed the card.** The page is hash-routed, so `href="#src-2"`
+    replaces the route and returns the reader to the dashboard. Found by testing. Clicks are now
+    intercepted — `preventDefault`, scroll, flash the row — and `:target` is replaced by a class,
+    since `:target` can never fire here.
+  - **Moving a fact into `specs` can delete it from the page.** `app/card.js` shows a spec only
+    where finalists **differ**, so a shared fact is invisible while still in the JSON and still
+    passing `validateCard`. `tools/card_stats.py` now reports hidden specs; it flags one
+    (wet-dry `in_stock`, all three out of stock) which survives in a caveat.
+  - **Moving annotations out of `name` would have been a net loss of enforcement**, because the
+    schema required `name` and knew nothing of the new fields. `checkSource` now requires `read`
+    to be boolean and `read: false` to carry a reason.
+- **Not confirmed / known limits:**
+  - **No Tester or Reviewer pass on the result.** The plan was reviewed; the implementation was
+    not. That is now true of F12, F14, decision 0008 and this change.
+  - **Bryce's two cards keep 21-23% bold and `dinner-plates` still has no specs and no notes** —
+    his to change. Its comparison section now says so plainly instead of promising notes that do
+    not exist.
+  - **`--prose-max` is desktop-only in effect** (68ch exceeds a phone viewport) and `ch` differs
+    between the Inter and system-font designs, so the 82-character figure is for the default.
+  - **Only three cards use footnote markers so far**; the rest still read fine without them.
+- **Reviewer verdict:** (pending)
+
 ### 2026-12-01: F11 — the site is live, and the live copy was diffed against local
 
 - **What changed:** `docs/PLAN.md` F11, assumption A5 and risk R5 updated; the live URL added to
