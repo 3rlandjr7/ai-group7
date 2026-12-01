@@ -65,8 +65,11 @@ function sourceFlags(s) {
   if (s.read === false) bits.push('<span class="src-flag src-unread">not read</span>');
   else if (s.read_on) bits.push(`<span class="muted">read ${escapeHtml(s.read_on)}</span>`);
   if (s.affiliate) {
-    const why = typeof s.affiliate === 'string' ? `: ${s.affiliate}` : '';
-    bits.push(`<span class="src-flag src-affiliate">affiliate${escapeHtml(why)}</span>`);
+    // Say WHOSE links these are. The bare word "affiliate" on our own page reads as a disclosure
+    // about us, and the hero four sections up promises "No ads, no affiliate links" - so the page
+    // appeared to contradict itself. The flag describes the SOURCE, never Shortlist.
+    const why = typeof s.affiliate === 'string' ? ` on ${s.affiliate}` : '';
+    bits.push(`<span class="src-flag src-affiliate">this source earns commission${escapeHtml(why)}</span>`);
   }
   if (s.note) bits.push(`<span class="muted">${escapeHtml(s.note)}</span>`);
   return bits.length ? `<p class="src-flags">${bits.join(' ')}</p>` : '';
