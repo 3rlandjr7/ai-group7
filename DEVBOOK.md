@@ -60,6 +60,36 @@ the app without asking you.
 - **Not confirmed / known limits:** the hero keeps its own `clamp()` size on purpose, so it sits
   outside the scale. No Tester or Reviewer pass. The measure is desktop-only in effect, since 58ch
   still exceeds a phone viewport.
+
+### 2026-12-01: Dashboard tiles rebuilt around the decision (F3, F7)
+
+- **What changed:** `app/main.js` now loads each card's prices alongside the cards, and the tile in
+  `app/dashboard.js` was rebuilt. Styling in `styles.css`.
+- **Why:** the dashboard is the app's main screen and showed none of what the app is for.
+- **The bug underneath it:** the tile ended with **"Open for prices →"** — a promise it could not
+  keep. `renderDashboard` was never passed any prices, and the `card.prices` it tested is **always
+  `[]`** (the fetcher writes `data/prices/<slug>.json`, a separate file). So the one thing the app
+  exists to show could never appear on its main screen.
+- **Definition of Done and evidence:**
+  - [x] **Prices are on the tiles** — Supply SE **$39.95 at supply.co**, Victorinox **$87.00 at
+        atbbq.com**, Instant Pot **$219.99 at instantpot.com**, Keychron **$76.49**. Cheapest row
+        per card, same rule the card page uses (`status === 'ok'`).
+  - [x] **Honest when there is no price** — *"No price yet — big-box stores are linked, not
+        priced"*, instead of promising prices behind a click (decision 0003).
+  - [x] **The pick is stated** — `default_pick`, the same value the card page shows, which keeps it
+        a default and not a verdict (decision 0005).
+  - [x] **Tiles end level** — measured 254/254/254 and 205/205/205 per row; the metadata line is
+        pushed down with `margin-top:auto`.
+  - [x] **Out of stock surfaces** — safety-razor's tile reads *"some out of stock"*; nothing else
+        on the site said so.
+  - [x] **42 combinations clean** — 0 console errors, no page overflow, no table overflow.
+- **What was removed:** the per-tile stage chip (the section heading already says *Shortlisted 6*)
+  and the full list of finalist names, which was the tallest thing on the tile and made rows
+  ragged. The count stays in the footer.
+- **Files touched:** `app/main.js`, `app/dashboard.js`, `styles.css`
+- **Not confirmed / known limits:** the dashboard now makes one `getPrices` request per card — six
+  today, fine, but it is a loop that grows with the card count. No Tester or Reviewer pass. Long
+  card titles still wrap to three lines; that is card data, not layout.
 - **Reviewer verdict:** (pending)
 
 ### 2026-12-01: Card page — cut the prose, give the styling a system

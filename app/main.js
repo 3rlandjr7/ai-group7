@@ -48,7 +48,15 @@ function showDashboard() {
   cardMount.innerHTML = '';
   // Something to read while cards load (Task #2). listCards caches, so returning from a card is instant.
   dashboard.innerHTML = loadingHtml();
-  return store.listCards().then(result => renderDashboard(dashboard, result));
+  // Fetch each card's prices alongside the cards. The tile's whole job is to answer "which one,
+  // and what does it cost" - without this it could only ever say "Open for prices", promising
+  // something it had no way to show. getPrices already returns null for a card the fetcher has
+  // not reached, so a missing file is not an error.
+  return store.listCards().then(async result => {
+    const prices = {};
+    await Promise.all((result.cards || []).map(async c => { prices[c.slug] = await store.getPrices(c.slug); }));
+    renderDashboard(dashboard, result, prices);
+  });
 }
 
 function route() {

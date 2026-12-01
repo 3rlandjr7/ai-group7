@@ -69,38 +69,44 @@ function heading() {
     <div id="add-panel" hidden></div>`;
 }
 
-/** One card's entry. Kept plain on purpose — see the note at the top about F3. */
-function renderCard(card) {
+/** One card's entry.
+ *
+ *  Rebuilt 2026-12-01. The old tile listed every finalist by full name, repeated the stage chip
+ *  the section heading already carries, and ended with "Open for prices →" - a promise it could
+ *  not keep, because the dashboard was never given any prices and `card.prices` is always [].
+ *
+ *  A tile now answers the three things a shopper opens this page for: what am I buying, which one
+ *  is the pick, and what does it cost. Everything else is one muted line. */
+function renderCard(card, prices) {
   const finalists = Array.isArray(card.finalists) ? card.finalists : [];
-  // A card with no fetchable price is the normal case for big-box-only shortlists (decision
-  // 0003), so the dashboard says so plainly rather than leaving an empty-looking entry.
-  const priced = Array.isArray(card.prices) && card.prices.length;
-  // F3 tile (Avery's design): the title is the link to the card page, and the stage is written
-  // out as a chip so it never relies on colour alone (WCAG). encodeURIComponent because a slug
-  // is hand-written too.
+  const rows = (prices?.finalists?.rows || []).filter(r => r.status === 'ok' && typeof r.price === 'number');
+  const cheapest = rows.sort((a, b) => a.price - b.price)[0];
+  // The pick, stated the same way the card page states it (decision 0005: a default, not a verdict).
+  const pick = card.default_pick || (finalists[0] && finalists[0].name) || '';
+  const money = r => new Intl.NumberFormat('en-US', { style: 'currency', currency: r.currency || 'USD' }).format(r.price);
+  const outOf = (prices?.finalists?.rows || []).some(r => r.status === 'out-of-stock');
+
   return `
     <li class="dash-card">
-      <span class="stage-chip">${escapeHtml(STAGE_LABELS[card.stage] || card.stage)}</span>
       <h4><a href="#card/${encodeURIComponent(card.slug)}">${escapeHtml(card.title)}</a></h4>
+      ${pick ? `<p class="dash-pick"><span class="dash-pick-label">Pick</span> ${escapeHtml(pick)}</p>` : ''}
+      <p class="dash-price">${cheapest
+        ? `<strong>${money(cheapest)}</strong> <span class="muted">at ${escapeHtml(cheapest.store)}</span>`
+        : `<span class="muted">No price yet — big-box stores are linked, not priced</span>`}</p>
       <p class="dash-meta">
-        ${finalists.length} finalist${finalists.length === 1 ? '' : 's'}
-        · researched ${escapeHtml(card.researched_on)}
-        ${card.owner ? `· ${escapeHtml(card.owner)}` : ''}
+        ${finalists.length} finalist${finalists.length === 1 ? '' : 's'}${outOf ? ' · some out of stock' : ''}
+        · ${escapeHtml(card.researched_on)}${card.owner ? ` · ${escapeHtml(card.owner)}` : ''}
       </p>
-      <ul class="dash-finalists">
-        ${finalists.map(f => `<li>${escapeHtml(f.name)}</li>`).join('')}
-      </ul>
-      <p class="dash-price-note">${priced ? `${card.prices.length} price row${card.prices.length === 1 ? '' : 's'}` : 'Open for <strong>prices</strong> →'}</p>
     </li>`;
 }
 
 /** One stage, heading plus its cards. Returns '' for an empty stage so it is skipped entirely. */
-function renderStage(stage, cards) {
+function renderStage(stage, cards, prices) {
   if (!cards.length) return '';
   return `
     <section class="dash-stage" aria-labelledby="stage-${stage}">
       <h3 id="stage-${stage}">${escapeHtml(STAGE_LABELS[stage] || stage)} <span class="dash-count">${cards.length}</span></h3>
-      <ul class="dash-cards">${cards.map(renderCard).join('')}</ul>
+      <ul class="dash-cards">${cards.map(c => renderCard(c, prices[c.slug])).join('')}</ul>
     </section>`;
 }
 
@@ -113,7 +119,7 @@ function renderProblems(problems) {
   return `<div class="data-problems"><p><strong>Some cards could not be loaded:</strong></p>${blocks}<p>The rest of the page still works. Fix the file above and reload.</p></div>`;
 }
 
-export function renderDashboard(el, { cards, problems }) {
+export function renderDashboard(el, { cards, problems }, prices = {}) {
   if (!cards.length && !problems.length) {
     // Friendly line for visitors (Task #2), with the how-to kept underneath for the team.
     el.innerHTML = `${heading()}<p>${escapeHtml(MESSAGES.empty.noProducts)}</p>
@@ -123,7 +129,7 @@ export function renderDashboard(el, { cards, problems }) {
   // Iterate STAGES, not the data, so the stages always read in life-cycle order regardless of
   // what order the manifest happens to list cards in.
   const byStage = cards.reduce((acc, c) => { (acc[c.stage] ||= []).push(c); return acc; }, {});
-  const stages = STAGES.map(s => renderStage(s, byStage[s] || [])).join('');
+  const stages = STAGES.map(s => renderStage(s, byStage[s] || [], prices)).join('');
   el.innerHTML = `
     ${heading()}
     <p class="data-ok"><strong>${cards.length}</strong> thing${cards.length === 1 ? '' : 's'} we're shopping for. Tap one to see the research.</p>
