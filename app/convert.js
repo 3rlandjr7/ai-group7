@@ -39,8 +39,10 @@ function splitSections(md) {
     // finalist (found by running a real pasted answer through this).
     const h = raw.match(/^\s{0,3}#{1,2}\s+(.+?)\s*$/);
     if (h) {
-      // Strip any parenthetical the template shows as guidance, e.g. "Title (one line: …)".
-      const name = h[1].replace(/\s*\(.*$/, '').trim().toLowerCase();
+      // Strip any parenthetical the template shows as guidance, e.g. "Title (one line: …)", and
+      // any emphasis around the heading text: Claude writes "## **Title**" often enough that not
+      // matching it threw the whole section away and reported "No title" on a perfectly good answer.
+      const name = h[1].replace(/\s*\(.*$/, '').replace(/[*_`]/g, '').trim().toLowerCase();
       const hit = HEADINGS.find(([, re]) => re.test(name));
       current = hit ? hit[0] : null;
       if (!hit) unknown.push(h[1].trim());
