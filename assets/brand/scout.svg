@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 156" role="img" aria-label="Scout, the Shortlist shopping buddy, waving">
+  <!-- Scout, the mascot (Task #1, optional item): the bag with arms, legs and a clay bandana.
+       Redrawn from the team's PDF. Used on the 404 page.
+       Palette: #1F6F5C = color-primary, #A85A2B = color-accent, #FBFAF8 = color-bg,
+       #1B1D1F = color-text, #656B72 = color-muted. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- shadow -->
+    <ellipse cx="82" cy="148" rx="42" ry="5" fill="#656B72" fill-opacity=".2"/>
+    <!-- legs and feet -->
+    <path d="M68 112 L64 138 M96 112 L102 136" stroke="#1F6F5C" stroke-width="6"/>
+    <ellipse cx="60" cy="141" rx="9" ry="5" fill="#FBFAF8" stroke="#1F6F5C" stroke-width="4"/>
+    <ellipse cx="108" cy="139" rx="9" ry="5" fill="#FBFAF8" stroke="#1F6F5C" stroke-width="4" transform="rotate(-15 108 139)"/>
+    <!-- arms: left relaxed, right waving -->
+    <path d="M52 82 L36 96" stroke="#1F6F5C" stroke-width="6"/>
+    <circle cx="33" cy="99" r="5" fill="#1F6F5C"/>
+    <path d="M110 76 L126 58" stroke="#1F6F5C" stroke-width="6"/>
+    <circle cx="128" cy="54" r="6" fill="#1F6F5C"/>
+    <path d="M130 40 L132 34 M138 46 L144 42 M140 54 L147 54" stroke="#A85A2B" stroke-width="3"/>
+  </g>
+  <!-- the bag itself: same drawing as mark.svg (minus sparks), scaled up -->
+  <g transform="translate(30 20) scale(1.6)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 23 V17 A9 9 0 0 1 41 17 V23" stroke="#1F6F5C" stroke-width="3"/>
+    <path d="M16 23 H48 L52 56 Q52 58 50 58 H14 Q12 58 12 56 Z" fill="#FBFAF8"/>
+    <path d="M16 23 H21 L19 58 H14 Q12 58 12 56 Z" fill="#1F6F5C" fill-opacity=".55"/>
+    <path d="M16 23 H48 L52 56 Q52 58 50 58 H14 Q12 58 12 56 Z" stroke="#1F6F5C" stroke-width="2.6"/>
+    <path d="M26 37 Q29 33 32 37 M36 37 Q39 33 42 37" stroke="#1B1D1F" stroke-width="2"/>
+    <path d="M29 42 Q34 50 39 42 Z" fill="#1B1D1F" stroke="#1B1D1F" stroke-width="1.2"/>
+    <ellipse cx="34" cy="45.6" rx="2.4" ry="1.4" fill="#A85A2B"/>
+  </g>
+  <!-- bandana with its knot tails, and the S -->
+  <path d="M50 100 L114 97 L84 124 Z" fill="#A85A2B" stroke="#A85A2B" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M51 100 L36 110 L44 96 Z" fill="#A85A2B" stroke="#A85A2B" stroke-width="2" stroke-linejoin="round"/>
+  <text x="84" y="113" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="13" font-weight="800" fill="#FBFAF8">S</text>
+</svg>

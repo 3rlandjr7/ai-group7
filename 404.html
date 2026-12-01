@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Shortlist</title>
+  <!-- GOTCHA: paths are relative. That works for a missing page one level deep (…/ai-group7/oops),
+       which is the common case. For a deeper one (…/ai-group7/a/b) the styles and pictures won't
+       load and the text shows unstyled — still readable. Fixing that needs a <base> tag with the
+       final site address, which isn't decided yet (PLAN A5 / F11). -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- Page not found (Task #2). GitHub Pages shows this file automatically for a missing page.
+       The wording is also in app/messages.js (notFound) — change both together. No script here:
+       it has to work even when the thing that broke is the JavaScript. -->
+  <header class="site-header">
+    <div class="brand">
+      <a class="logo" href="./"><img src="assets/brand/logo.svg" alt="Shortlist" width="170" height="36"></a>
+      <p class="tagline">Big decisions. Short lists.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="not-found">
+      <img src="assets/brand/scout.svg" alt="Scout, the Shortlist shopping buddy, waving" width="200" height="195">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1>Well, that didn't make the list.</h1>
+      <p>We couldn't find the page you're looking for. Even good shoppers get lost sometimes.</p>
+      <a class="button" href="./">Back to Shortlist</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Group 7</p>
+  </footer>
+</body>
+</html>

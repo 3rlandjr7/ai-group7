@@ -42,6 +42,61 @@ the app without asking you.
 
 ## Entries
 
+### 2026-11-30: Brand and voice of the app (Tasks #1 and #2), placeholders for #3–#6
+- **What changed:** The site now has its brand and its own voice, taken from the teammates' PDF
+  *Shortlist — Brand and App Messages*. There's a smiling-bag logo with the tagline "Big decisions.
+  Short lists." in the header, a bag icon on the browser tab, and a page-not-found page with Scout
+  the mascot. The site also shows a friendly loading line, a friendly "no products yet" line, and a
+  friendly connection-error line. All wording lives in one file, `app/messages.js`. The About and
+  Features sections now hold clearly marked placeholders for Tasks #3–#5, and
+  `docs/TEAM-TASKS.md` tracks all six tasks and where each one will go.
+- **Why:**
+  - **The pictures were redrawn as SVG**, not cut out of the PDF. The PDF images are flat
+    pictures that go blurry when resized, and the tab icon has to be readable at 16px. The trade-off
+    is that the drawings are close to the PDF but not identical.
+  - **All wording is in one file** so the voice stays consistent. Otherwise each future component
+    would write its own "something went wrong". Messages for parts that don't exist yet (price
+    table, search) are stored there now for whoever builds those parts.
+  - **The technical error detail is kept**, one click away under "Details for the team". F2's
+    whole point is that a broken file is noticed, so the friendly line sits on top of the detail
+    instead of replacing it.
+- **Definition of Done and evidence** (checked in the browser pane against `/preview`, port 8000):
+  - [x] Logo and tab icon load. The logo image loaded at full width (300px natural width), and
+        the icon link points to `assets/brand/favicon.svg`. **The first try failed:** the logo
+        showed as a broken image because the SVG comments contained `--` (as in `--color-primary`),
+        which is not allowed inside an XML comment. After the fix, all four SVGs parse with
+        Python's XML parser.
+  - [x] Loading line: the card list was slowed down on purpose, and while it loaded the dashboard
+        showed *"Because twenty open tabs is not a shopping strategy."*, which was then replaced
+        by the cards.
+  - [x] Connection error: the card list was made to fail on purpose, and the page showed *"Looks
+        like the internet needs a coffee break…"*, with the technical detail folded away under
+        "Details for the team".
+  - [x] Empty state: with an empty card list, the page showed *"Your shortlist is looking a little
+        too short…"* and the how-to line underneath.
+  - [x] Placeholders: 8 `[Task #N — coming soon]` markers are on the page (#3 ×3, #4 ×2, #5 ×3).
+  - [x] At 375px, neither `index.html` nor `404.html` scrolls sideways. 0 console errors on
+        either page, at either width.
+  - [x] BUG-001 did not come back: at 375px the header grew to 112px, and after clicking About and
+        Features each heading sits 36px below the header.
+  - [x] No new hard-coded colours in `styles.css`. The old `#c00` on `.include-error` was replaced
+        with `var(--color-bad)`.
+- **Files touched:** new `assets/brand/{logo,mark,favicon,scout}.svg`, `app/messages.js`,
+  `404.html`, `docs/TEAM-TASKS.md`. Changed: `index.html`, `styles.css`, `app/main.js`,
+  `app/dashboard.js`, `sections/about.html`, `sections/features.html`, `docs/PLAN.md`.
+- **Not confirmed / known limits:**
+  - **The 404 page has only been checked by opening `/404.html` directly.** The local Python
+    server doesn't use it for missing pages, and GitHub Pages does. That can only be checked
+    after publishing (F11). A missing page two folders deep will show the 404 text without
+    styling, because the right fix depends on the final site address (A5).
+  - **The friendlier "couldn't load a section" message is untested.** The section loader runs
+    once as the page opens, so there was no way to make it fail without breaking a file.
+  - The "no price found" line must not replace F5's required wording "price not shown — see at
+    <store> →" (decision 0005). A note saying so is in `app/messages.js` and `docs/TEAM-TASKS.md`.
+  - The SVG files write out the palette colours as hex values, because SVG images can't read
+    `styles.css`. If the palette changes, these files need updating by hand.
+- **Reviewer verdict:** (pending)
+
 ### 2026-11-20: Live price fetcher and robots gate (F9, F10)
 - **What changed:** `tools/fetch_prices.py` reads each card's store URLs and writes current prices
   to `data/prices/<slug>.json`, gated on `robots.txt`. `.github/workflows/prices.yml` runs it

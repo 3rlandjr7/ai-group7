@@ -91,7 +91,7 @@ field; that was wrong and is corrected |
 | Q1 | What is the app called? | Team | **Shortlist** — provisional, 2026-11-19. Change in `index.html` and `README.md` if the team prefers another |
 | Q2 | Who is teammate 1–4, and which component is theirs? | Team | **answered 2026-11-20 — the question no longer applies.** The per-teammate component split was dropped at the kickoff: Avery plans the build, Camila implements it in Claude Code. See `docs/decisions/0007`. F3–F6 still have to exist; they are just not four separate owners |
 | Q3 | What is the deadline? | Instructor | dropped 2026-11-19 — not tracked here |
-| Q4 | Colours and fonts for `styles.css` | Lead | **answered** 2026-11-19 — palette applied, all pairs pass WCAG AA; system font, no web font |
+| Q4 | Colours and fonts for `styles.css` | Lead | **answered** 2026-11-19 — palette applied, all pairs pass WCAG AA; system font, no web font. **2026-11-30:** brand (Task #1) uses the same palette; the logo wordmark is system bold, so a heading font is still open. Brand, voice and placeholders for Tasks #3–#6: see `docs/TEAM-TASKS.md` |
 | Q5 | Does the repo default branch move to `main`? | Lead | **done** 2026-11-19 — default is `main`; the stray branch is deleted |
 | Q6 | Which two products does each person research? | Team | **open — the team splits this**, with one done together as a worked example. The nine in `docs/BRIEF.md` §10 are an example list, not a fixed one; a researcher may pick any considered purchase. Taken so far: dinner plates and gaming keyboard — **both Bryce, so his two are done**; Avery, Robert and Raul have not started |
 
