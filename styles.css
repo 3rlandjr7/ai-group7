@@ -58,8 +58,54 @@ main > section { padding: var(--space-xl) var(--space-l); max-width: var(--max-w
   main > section { padding: var(--space-l) var(--space-m); }
 }
 
+/* Icon badges (final-changes): a round badge beside a heading. The icon inside uses currentColor
+   (app/icons.js), so the badge's `color` decides it. Default green on beige; stories override. */
+.icon-badge { display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; margin-right: 0.6rem; border-radius: 50%; background: var(--color-primary); color: var(--color-bg); vertical-align: middle; }
+.icon-badge .icon { width: 1.1rem; height: 1.1rem; }
+h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: center; }
+#about .story-problem .icon-badge { background: var(--color-accent); }
+.loading-line { display: flex; align-items: center; gap: var(--space-s); }
+.loading-line img { width: 28px; height: 28px; }
+
+/* "Your purchases" heading with the + button (opens the add panel, app/add.js). */
+#dashboard .dash-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-s); }
+#dashboard .dash-head h2 { margin: 0; }
+.add-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; border: 0; border-radius: 99px; background: var(--color-primary); color: var(--color-bg); font: inherit; font-weight: 700; cursor: pointer; }
+.add-btn:hover, .add-btn:focus-visible { background: var(--color-text); }
+.add-btn[aria-expanded="true"] { background: var(--color-text); }
+#add-panel { margin-top: var(--space-m); padding: var(--space-m) var(--space-l); background: var(--color-surface); border-radius: var(--radius); border-top: 4px solid var(--color-accent); }
+#add-panel h3 { margin-top: var(--space-s); color: var(--color-primary); }
+#add-panel label { display: block; margin-top: var(--space-m); font-weight: 700; }
+#add-panel .hint { display: block; font-weight: 400; color: var(--color-muted); font-size: 0.85rem; }
+#add-panel input[type="text"] { width: 100%; margin-top: 0.3rem; padding: 0.55rem 0.75rem; font: inherit; border: 1px solid var(--color-muted); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text); }
+#add-panel fieldset { margin-top: var(--space-m); border: 0; padding: 0; }
+#add-panel legend { font-weight: 700; }
+#add-panel fieldset label { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0.3rem var(--space-m) 0 0; font-weight: 400; }
+#add-panel .add-error { color: var(--color-bad); font-weight: 700; }
+#add-panel textarea { width: 100%; margin-top: var(--space-s); font: 0.85rem/1.5 ui-monospace, Menlo, Consolas, monospace; padding: var(--space-s); border: 1px solid var(--color-muted); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text); }
+#add-panel .add-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-m); margin-top: var(--space-s); }
+#add-panel .add-actions .button { margin-top: 0; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+#add-panel .link-button { background: none; border: 0; padding: 0; color: var(--color-primary); text-decoration: underline; font: inherit; cursor: pointer; }
+#add-panel .tip { margin-bottom: 0; color: var(--color-muted); font-size: 0.9rem; }
+
 /* Intro (sections/hero.html): the top of the home page. */
-#hero { padding-bottom: var(--space-l); }
+#hero { padding-bottom: var(--space-l); position: relative; isolation: isolate; }
+/* Soft brand shapes like the teammates' PDFs: green top-right, clay bottom-left. Drawn with CSS
+   (not images) so they use the colour variables; kept inside the section so they can never
+   cause sideways scroll. isolation + z-index -1 keeps them behind the text. */
+#hero::before, #hero::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+#hero::before { top: 0; right: 0; width: min(38vw, 320px); aspect-ratio: 1; background: var(--color-primary); opacity: 0.12; border-radius: 62% 38% 46% 54% / 48% 56% 44% 52%; }
+#hero::after { bottom: 0; left: 0; width: min(30vw, 200px); aspect-ratio: 1.6; background: var(--color-accent); opacity: 0.12; border-radius: 0 70% 0 0 / 0 100% 0 0; }
+#hero .hero-inner { display: flex; align-items: center; gap: var(--space-l); }
+#hero .hero-text { flex: 1; }
+#hero .hero-scout { flex: none; width: 220px; height: auto; }
+@media (max-width: 600px) {
+  #hero .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: var(--space-s); }
+  #hero .hero-scout { width: 120px; align-self: center; }
+}
+/* Gentle wave on load; skipped for people who turn motion off (rule at the bottom of the file). */
+@keyframes scout-hello { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-4deg); } 60% { transform: rotate(3deg); } }
+#hero .hero-scout { animation: scout-hello 1.6s ease-in-out 0.3s 2; transform-origin: 50% 90%; }
 #hero .hero-kicker { margin: 0 0 var(--space-s); color: var(--color-accent); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
 #hero h1 { margin: 0; max-width: 22ch; font-size: clamp(1.8rem, 5vw, 3rem); color: var(--color-text); }
 #hero .hero-lead { max-width: 40rem; font-size: 1.1rem; color: var(--color-muted); }
@@ -234,4 +280,4 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px sol
   [data-design="avery"] .logo .logo-full { display: none; }
   [data-design="avery"] .logo .logo-mark { display: block; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

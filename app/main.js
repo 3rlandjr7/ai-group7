@@ -10,6 +10,11 @@ import { FakeStore } from './store.js';
 import { renderDashboard, escapeHtml } from './dashboard.js';
 import { renderCardPage } from './card.js';
 import { MESSAGES, loadingMessage } from './messages.js';
+import { wireAddPanel } from './add.js';
+
+// Loading line with the little bag beside it (final-changes: graphics). alt="" because the
+// words already say what's happening.
+const loadingHtml = () => `<p class="data-ok loading-line"><img src="assets/brand/mark.svg" alt="" width="28" height="28">${escapeHtml(loadingMessage())}</p>`;
 
 const store = new FakeStore();
 const dashboard = document.getElementById('dashboard');
@@ -24,7 +29,7 @@ function showError(el, err) {
 async function showCard(slug) {
   // data-view hides the dashboard and sections via CSS, so they keep their state underneath.
   document.body.dataset.view = 'card';
-  cardMount.innerHTML = `<p class="data-ok loading-line">${escapeHtml(loadingMessage())}</p>`;
+  cardMount.innerHTML = loadingHtml();
   // Card first, prices only if it exists: asking for prices of a made-up slug logs a 404 in the
   // console, which the "0 console errors" check would rightly flag.
   const card = await store.getCard(slug);
@@ -42,7 +47,7 @@ function showDashboard() {
   delete document.body.dataset.view;
   cardMount.innerHTML = '';
   // Something to read while cards load (Task #2). listCards caches, so returning from a card is instant.
-  dashboard.innerHTML = `<p class="data-ok loading-line">${escapeHtml(loadingMessage())}</p>`;
+  dashboard.innerHTML = loadingHtml();
   return store.listCards().then(result => renderDashboard(dashboard, result));
 }
 
@@ -53,6 +58,7 @@ function route() {
 }
 
 if (dashboard && cardMount) {
+  wireAddPanel();   // the + button; listeners are delegated, so once is enough
   addEventListener('hashchange', route);
   route();
 }

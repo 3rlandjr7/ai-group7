@@ -42,6 +42,60 @@ the app without asking you.
 
 ## Entries
 
+### 2026-11-30: Final changes: fun graphics, shorter bold wording, the + button (simple)
+- **What changed:**
+  - **Graphics.** Scout now waves beside the intro (a gentle wave on load), with soft green and
+    clay corner shapes like the teammates' PDFs. There are round icon badges beside headings: each
+    card-page section, the two stories ("!" and "✓"), the three tools and the privacy promise. A
+    little bag sits beside the loading line. Icons are inline SVG in `app/icons.js`, using
+    `currentColor`, so there are no hex values.
+  - **Wording.** Both product files were rewritten shorter, with key words in **bold**. That covers
+    the finalists' "why", the notes, the "pick this if" lines, the caveats, the thin-evidence note
+    and the reasons things were dropped. Names, sources, specs and facts are unchanged. Card text
+    may now use `**word**`: `rich()` in `app/dashboard.js` escapes the text first and then bolds
+    it, and `plain()` strips it from the copy-and-send message. The site's own wording was
+    tightened and bolded too. The dashboard now says "**2** things we're shopping for".
+    Features now marks "Spot fake sales" as *(coming soon)* and no longer says the price table
+    "marks the lowest one".
+  - **+ button (simple).** "Add a purchase" sits next to "Your purchases" and opens a panel with
+    four fields: what you're shopping for, budget, must-haves, and new or open-box. It then
+    builds a research request from the team's ONE template (`prompts/product-research.md`,
+    decision 0005) with the answers filled in, plus Copy, "Open Claude", and a tip to attach a
+    photo there. Nothing is saved and nothing is sent anywhere by the site.
+- **Why:**
+  - **Team decisions (2026-11-30):** Scout may appear in the intro, which changes Avery's
+    "loading/empty/404 only" rule, but he stays off prices, sources and the share message. Bryce's
+    card text may be rewritten shorter, and Bryce should OK it in review.
+  - **The simple + button** needs no server, no storage and no new data rule. The full version
+    (paste Claude's answer back to make a card) is parked.
+- **Definition of Done and evidence** (browser pane, `/preview`):
+  - [x] Both cards still pass `validateCard`: 0 problem boxes on the dashboard after the rewrite.
+  - [x] No `**` shows anywhere on the home page or the keyboard card (0 found). Finalist lines
+        render bold, e.g. "<strong>Only one</strong> that keeps <strong>8 kHz over wireless</strong>".
+        The share text has no `**` and is now 439 characters (was 473).
+  - [x] All 7 card-page section headings carry an icon badge, and the home page has 9 badges.
+        Scout shows in the intro (image loaded) and is **not** on the card page.
+  - [x] + button, real clicks and keys. It opens the panel. Submitting it empty shows "Tell us
+        what you're shopping for first." and puts focus back on the field. I filled it in and
+        pressed Enter, and the request contains the template's STEP 1 "SOURCES FIRST", "PRODUCT: an
+        air fryer for two people" and a BUYER line with the budget, must-haves and condition,
+        with no `<<` placeholders left. Pressing Enter on Copy showed "Copied! Now paste it into
+        Claude." Esc closed the panel and returned focus to the + button.
+  - [x] No sideways scroll at 375, 768 and 1280, with the panel open at 375. Scout is 125px wide
+        on a phone. 0 console errors.
+  - [x] No hex colours outside `:root`. Matches for `#add-panel` are the id, not a colour. None
+        in `app/*.js`. Reduced-motion now also stops Scout's wave.
+- **Found while testing:** the empty-field error first read "Invalid input: …", which is computer
+  talk next to the friendly voice. It now just says what to do.
+- **Files touched:** new `app/icons.js`, `app/add.js`. Changed: `app/dashboard.js`, `app/card.js`,
+  `app/main.js`, `sections/hero.html`, `sections/about.html`, `sections/features.html`,
+  `styles.css`, `data/cards/gaming-keyboard.json`, `data/cards/dinner-plates.json`, and the notes.
+- **Not confirmed / known limits:**
+  - Bryce hasn't seen the rewritten text yet.
+  - "Open Claude" goes to claude.ai/new, which I didn't open.
+  - The "Lowest" label on the card page still compares different products (parking-lot item 1).
+- **Reviewer verdict:** (pending)
+
 ### 2026-11-30: Intro section at the top; Contact removed
 - **What changed:** The "Hero (coming soon)" placeholder is now the intro, and it moved to the top
   of the home page, above the dashboard. It has:

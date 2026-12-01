@@ -17,7 +17,7 @@ Nothing here is broken, but each would make the site clearer or kinder to use.
    were filled, the Hero placeholder became the intro, and Contact was removed. *(Original: "Hero
    (coming soon) – Owner: [name]…" and the `[Task #N — coming soon]` blocks were visible to visitors.)* Fix: hide empty placeholders until
    the teammates' content arrives (`index.html` includes, `sections/*.html`).
-3. **Developer wording shown to shoppers:** "2 cards loaded and valid." Fix: e.g. "2 things you're
+3. ~~**Developer wording shown to shoppers.**~~ **Done 2026-11-30:** now "**2** things we're shopping for". *(Was "2 cards loaded and valid.")* Fix: e.g. "2 things you're
    shopping for" (`app/dashboard.js`).
 4. **Screen reader problems:**
    - `aria-live` on `#card` and `#dashboard` reads the whole page aloud on every change.
@@ -75,6 +75,16 @@ Avery, Robert and Raul each still owe 2 (PLAN F8, decision 0007).
   The cards describe who the app is *for*, not what it does today.
 - **The budget assumes the repo stays public** (`docs/BUDGET.md`). Making it private would end
   free Pages hosting and the free Actions minutes the price fetcher uses.
+
+## + button, full version — 2026-11-30
+
+The simple + button is built (`app/add.js`): questions, then a research request to paste into
+Claude. The **full** version is parked: paste Claude's answer back, `validateCard` checks it, and it
+becomes a card saved in the browser (`localStorage`).
+- **How hard:** medium, about the size of the card page. The tricky part is Claude's answer
+  matching the card format, which needs friendly "try again" messages.
+- **Needs Rene's OK and a decision record first:** browser-saved cards are a new kind of data
+  (decision 0001 says data is committed to the repo), and they'd only exist on that one browser.
 
 ## Avery's platform ideas
 

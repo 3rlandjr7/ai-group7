@@ -11,7 +11,7 @@
     "8000 Hz polling",
     "about $60-120"
   ],
-  "no_credible_testing": "No source on the brief's most-credible list (Consumer Reports, RTINGS, Which?, Wirecutter, Trusted Reviews, CPSC) has tested these boards. The finalists rest on hands-on reviews from established tech publications, tiered fair, plus manufacturer specs. Switch feel is a matter of taste and was not measured by anyone here.",
+  "no_credible_testing": "**No top-tier lab** (Consumer Reports, RTINGS, Which?, Wirecutter, Trusted Reviews, CPSC) has tested these boards. The picks rest on **hands-on tech reviews** (fair tier) and maker specs. **Switch feel wasn't measured.**",
   "sources": [
     { "name": "TechRadar — Logitech G316 X 98 review", "tier": "fair", "dated": "not stated", "url": "https://www.techradar.com/computing/keyboards/logitech-g316-x-98-review" },
     { "name": "TweakTown — Logitech G316 X 98 review", "tier": "fair", "dated": "not stated", "url": "https://www.tweaktown.com/reviews/11552/logitech-g316-x-98-wired-gaming-keyboard-retro-inspired-board-that-falls-a-little-short/index.html" },
@@ -26,7 +26,7 @@
   "finalists": [
     {
       "name": "Logitech G316 X 98",
-      "why": "the only finalist with more than a handful of reviews — 121 on the maker's own store plus several hands-on press reviews",
+      "why": "**Most reviewed**: 121 on Logitech's own store + several hands-on press reviews",
       "specs": {
         "layout": "98%, dial and LED display",
         "connection": "wired",
@@ -37,15 +37,15 @@
         "reviews": "121 on logitechg.com"
       },
       "notes": [
-        "TweakTown found the tactile version stiff on the larger keys and fairly loud",
-        "no switch or keycap puller in the box",
-        "TechRadar's main criticism was the lack of wireless"
+        "TweakTown: tactile version **stiff on the big keys** and **fairly loud**",
+        "**No switch or keycap puller** in the box",
+        "TechRadar's main gripe: **no wireless**"
       ],
       "stores": [{ "host": "logitechg.com", "url": "https://www.logitechg.com/en-us/shop/p/g316-x-98-gaming-keyboard" }]
     },
     {
       "name": "Keychron V5 8K",
-      "why": "cheapest board that meets every requirement; the wired-only version of the V5 Ultra, so it shares its switches and features",
+      "why": "**Cheapest** that meets every need. The **wired-only** V5 Ultra, with the same switches and features",
       "specs": {
         "layout": "96%, knob",
         "connection": "wired",
@@ -56,14 +56,14 @@
         "reviews": "1 on keychron.com"
       },
       "notes": [
-        "a tray mount with a steel plate usually feels firmer than a gasket mount",
-        "almost no customer reviews yet, and no press review of this exact model"
+        "**Tray mount + steel plate**: usually feels **firmer** than a gasket mount",
+        "**Almost no reviews** yet, and **no press review** of this exact model"
       ],
       "stores": [{ "host": "keychron.com", "url": "https://www.keychron.com/products/keychron-v5-8k-qmk-wired-custom-mechanical-keyboard" }]
     },
     {
       "name": "Keychron V5 Ultra 8K",
-      "why": "the only finalist that keeps 8 kHz polling over wireless",
+      "why": "**Only one** that keeps **8 kHz over wireless**",
       "specs": {
         "layout": "96%, knob",
         "connection": "wired, 2.4 GHz wireless, Bluetooth",
@@ -74,29 +74,29 @@
         "reviews": "2 on keychron.com, plus a Tom's Hardware review"
       },
       "notes": [
-        "Tom's Hardware calls it a solid option for a budget 8K board and praises battery life and comfort",
-        "ships at 1000 Hz — 8 kHz has to be switched on in Keychron's web app over a wired connection"
+        "Tom's Hardware: a **solid budget 8K board**; praises **battery life** and **comfort**",
+        "Ships at **1000 Hz**: switch on 8 kHz in Keychron's web app, **over a cable**"
       ],
       "stores": [{ "host": "keychron.com", "url": "https://www.keychron.com/products/keychron-v5-ultra-8k-wireless-custom-mechanical-keyboard" }]
     }
   ],
   "choose_if": [
-    { "condition": "you want to use it away from the desk, or without a cable, at any point", "pick": "Keychron V5 Ultra 8K" },
-    { "condition": "you would rather not be the first person to review a product you bought", "pick": "Logitech G316 X 98" }
+    { "condition": "you'll ever use it **away from the desk** or **without a cable**", "pick": "Keychron V5 Ultra 8K" },
+    { "condition": "you'd rather **not be the first** to review what you buy", "pick": "Logitech G316 X 98" }
   ],
   "default_pick": "Logitech G316 X 98",
   "ruled_out": [
-    { "name": "Royal Kludge S98", "why": "hot-swappable with a tactile option, but 8 kHz is not advertised" },
-    { "name": "Aula F99 Pro", "why": "8 kHz is not advertised" },
-    { "name": "Lemokey X5", "why": "1000 Hz polling only" },
-    { "name": "RK C96 HE", "why": "8 kHz and rapid trigger, but its magnetic switches are linear only" },
-    { "name": "Corsair Vanguard 96", "why": "tactile and 8 kHz, but switches are soldered in, so not hot-swappable" }
+    { "name": "Royal Kludge S98", "why": "hot-swap + tactile, but **8 kHz not advertised**" },
+    { "name": "Aula F99 Pro", "why": "**8 kHz not advertised**" },
+    { "name": "Lemokey X5", "why": "**1000 Hz only**" },
+    { "name": "RK C96 HE", "why": "8 kHz + rapid trigger, but **linear switches only**" },
+    { "name": "Corsair Vanguard 96", "why": "tactile + 8 kHz, but switches are **soldered in** (not hot-swap)" }
   ],
   "caveats": [
-    "US buyer; prices and availability differ elsewhere.",
-    "How each tactile switch feels is a matter of taste and no source here measured it. Keychron's Banana is reported to be lighter than its Brown.",
-    "The star ratings and fuller review detail on the Keychron boards could not be read.",
-    "Amazon and Best Buy are linked without prices on purpose — see decision 0003."
+    "**US buyer**: prices and stock differ elsewhere.",
+    "**Switch feel is personal** and nobody here measured it. Keychron's **Banana** is reported **lighter** than its **Brown**.",
+    "**Keychron star ratings** and full review detail **couldn't be read**.",
+    "**Amazon and Best Buy** are linked **without prices** on purpose (decision 0003)."
   ],
   "prices": []
 }
