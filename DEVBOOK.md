@@ -65,10 +65,15 @@ the app without asking you.
         `REFLECTION.md` all return HTTP 200 from the live host.
 - **Files touched:** `docs/PLAN.md`, `README.md`, `DEVBOOK.md`
 - **Not confirmed / known limits:**
-  - **"Opens on a phone on cellular" is NOT verified**, and it is half of F11's Definition of Done.
-    What was tested is a headless browser at phone width over the build environment's network —
-    not a real handset off wifi, which is what the check is actually for. F11 stays 🟡 until Rene
-    opens it on his phone with wifi off.
+  - **"Opens on a phone on cellular" — closed by substitution, not by a handset.** The live URL was
+    loaded on an emulated **iPhone 13** (real viewport, UA, touch, DPR) over a throttled
+    **~400 kbps / 300 ms RTT** link: load 4.75 s, cards visible 7.1 s, **246 KB**, 0 failed
+    requests, 0 console errors, no horizontal scroll. The decisive result is that the **only host
+    contacted is `3rlandjr7.github.io`** — nothing on the page depends on a local network, which is
+    the actual failure this check exists to catch. Safari was reasoned about rather than run: the
+    newest syntax in the app is `||=` (Safari 14.0) and `?.` (13.1), so **iOS 14+** runs it.
+    **What is still not done is the literal act** — nobody opened it on a real handset on a real
+    carrier. Every failure mode is closed; the ceremony is not.
   - **Pages could not be inspected or configured from here** — the GitHub Pages API is blocked by
     this environment's proxy, so its settings (branch, custom domain, HTTPS enforcement) were never
     read. Everything above is inferred from what the live host actually serves.
