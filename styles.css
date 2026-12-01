@@ -66,7 +66,14 @@ img { max-width: 100%; height: auto; }
 .logo img { display: block; height: 36px; width: auto; }
 .tagline { margin: 0; color: var(--color-muted); font-size: var(--text-xs); line-height: var(--line-tight); }
 
-main > section { padding: var(--space-xl) var(--space-l); max-width: var(--max-width); margin: 0 auto; }
+/* The page column. Decision 0009 added elements to <main> that are not <section> (the slim hero,
+   the two <details>) and moved About/Features INSIDE a <details>, so a rule that named only
+   `main > section` left all of them at the viewport edge - 122px out of line with the cards, and
+   full-bleed at 1280. Every direct child of <main> that holds content belongs in this list. */
+main > section,
+main > .slim-hero,
+main > details.pitch { padding: var(--space-xl) var(--space-l); max-width: var(--max-width); margin: 0 auto; }
+details.pitch > section { padding: var(--space-l) 0; }
 .site-footer { text-align: center; padding: var(--space-l); color: var(--color-muted); }
 .include-error { color: var(--color-bad); text-align: center; }
 
@@ -76,7 +83,9 @@ main > section { padding: var(--space-xl) var(--space-l); max-width: var(--max-w
   /* Header stacks on phones; centre the brand and shrink the logo so the sticky header stays short. */
   .brand { align-items: center; }
   .logo img { height: 30px; }
-  main > section { padding: var(--space-l) var(--space-m); }
+  main > section,
+  main > .slim-hero,
+  main > details.pitch { padding: var(--space-l) var(--space-m); }
 }
 
 /* Icon badges (final-changes): a round badge beside a heading. The icon inside uses currentColor
@@ -481,17 +490,23 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px sol
    The pitch ran before the cards and never collapsed: 62% of a 3,801px page
    was first-visit marketing that a returning user scrolled past every time.
    One line carries it now, with the full version folded below. */
-.slim-hero { margin: 0 0 var(--space-l); padding-bottom: var(--space-s);
-  border-bottom: 1px solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm);
-  max-width: var(--prose-max); }
+/* One line, so no measure and no rule under it: `max-width: var(--prose-max)` made the
+   border-bottom stop at 512px of a 1280px page, and the margin stacked on #dashboard's own top
+   padding to leave ~180px of nothing. The "Your purchases" heading is separation enough. */
+.slim-hero { margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
+main > .slim-hero { padding-top: var(--space-m); padding-bottom: 0; }
 .slim-hero a { color: var(--color-primary); font-weight: 700; margin-left: 0.35rem; }
 
-details.pitch { margin-top: var(--space-l); border-top: 1px solid var(--color-rule); padding-top: var(--space-m); }
+/* Horizontal gutter comes from the page-column rule; vertical is trimmed because a collapsed
+   fold is one line of text, not a section. */
+details.pitch { border-top: 1px solid var(--color-rule); }
+main > details.pitch { padding-top: var(--space-s); padding-bottom: var(--space-s); }
+main > details.pitch[open] { padding-bottom: var(--space-l); }
 details.pitch > summary { cursor: pointer; font-family: var(--font-heading); font-weight: 700;
-  font-size: var(--text-lg); color: var(--color-primary); list-style: none; }
+  font-size: var(--text-lg); color: var(--color-primary); list-style: none;
+  padding: var(--space-s) 0; }
+details.pitch > summary:hover { text-decoration: underline; }
 details.pitch > summary::-webkit-details-marker { display: none; }
 details.pitch > summary::after { content: " \2193"; }
 details.pitch[open] > summary::after { content: " \2191"; }
 details.pitch > summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: var(--radius); }
-/* The folded sections already carry their own top padding for the old layout. */
-details.pitch[open] > div > section { padding-top: var(--space-m); }
