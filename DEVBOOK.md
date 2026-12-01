@@ -71,8 +71,11 @@ the app without asking you.
         this line and the BUGLOG, never a card or the template.
   - [x] **The new rules name the real failures** — the Read? rule cites search summaries
         explicitly; the affiliate rule cites brief §3.
-  - [x] **A card demonstrates both** — `safety-razor.json` now marks two Sharpologist sources
-        `AFFILIATE:` with the products each disclosure covers, and the third `NOT READ` with why.
+  - [x] **A card demonstrates the affiliate rule** — `safety-razor.json` marks two Sharpologist
+        sources with the products each disclosure covers. **Corrected 2026-12-01:** this item also
+        claimed the card showed a `NOT READ` source. It no longer does — fixing BUG-005 meant
+        actually reading that page, so it is labelled `read`. `data/cards/_TEMPLATE.json` carries
+        the `NOT READ` example instead.
   - [x] **Nothing broke** — `validateCard`: 6 of 6 PASS; **dashboard** at 375px with
         **0 console errors**, `scrollWidth 375`, reading **"6 things we're shopping for"**.
         **Corrected 2026-12-01:** each new *card page* logs one expected
@@ -109,7 +112,7 @@ the app without asking you.
   mild-razor guide that shop browsing never surfaced. The rule earns its place.
 - **The bias was caught in the act.** The source's budget beginner pick, the **Weishi Nostalgic**,
   had to be dropped — **not on merit, but because no verified stockist carries it** (absent from
-  1,500 Maggard products). It is recorded in `ruled_out` saying exactly that, which is what `0005`
+  3,000 Maggard products checked). It is recorded in `ruled_out` saying exactly that, which is what `0005`
   asks for: the reason a product leaves the list must be visible.
 - **Definition of Done and evidence:**
   - [x] **Sources came before shops** — the finalists were fixed from the two Sharpologist guides
@@ -140,9 +143,11 @@ the app without asking you.
         not one. That pair is exactly what F5's "is the sale real?" panel exists to tell apart.
 - **Files touched:** `data/cards/safety-razor.json` (new), `data/cards/index.json`, `DEVBOOK.md`
 - **Not confirmed / known limits:**
-  - **No most-credible source exists for this card, and that is structural.** Wirecutter lives on
-    `nytimes.com`, which **blocks this crawler outright**; `consumerreports.org` returns **403**;
-    RTINGS does not cover razors. Brief §3 forbids working around either, so the card carries
+  - **No most-credible source exists for this card.** Wirecutter lives on `nytimes.com`, which
+    **blocks this crawler outright**, and RTINGS does not cover razors. **Corrected 2026-12-01:**
+    this entry also said `consumerreports.org` returns 403. It does not — it serves **HTTP 200** to
+    the project's own declared fetcher UA. CR's barrier is a **membership wall on the scores**, and
+    CR does not cover razors anyway. See BUGLOG BUG-006. Brief §3 forbids working around either, so the card carries
     `no_credible_testing`. **Two of the eight outlets the template names as most-credible are
     unreachable from this setup** — the template's tier list should probably say so.
   - **Three of the six sources are the same author.** Sharpologist is a specialist site, not a lab.
@@ -150,7 +155,7 @@ the app without asking you.
     Supply SE is both one of its picks and one of our finalists. Brief §3 says rankings must never
     depend on affiliate status; the card flags that pick as the weakest-supported of the three.
   - **Nobody shaved with anything.** Shave feel is personal, and the source's own reviewer reports
-    a nominally mild razor being *"too aggressive for my skin"*.
+    a nominally mild razor can still not suit you. **(Corrected 2026-12-01: this line originally carried a quotation that appears on no page anyone fetched - see BUGLOG BUG-005.)**
   - **The Merkur 34C HD is out of stock** at the one verified stockist.
   - **`data/prices/` is still empty.** Four storefronts are now cleared to be priced
     (`atbbq.com`, `hensonshaving.com`, `supply.co`, `maggardrazors.com`) but writing a price file
@@ -209,13 +214,14 @@ the app without asking you.
   `data/cards/multi-cooker.json` (new), `data/cards/slicing-knife.json` (new),
   `data/cards/_TEMPLATE.json` (new), `data/cards/index.json`, `DEVBOOK.md`
 - **Not confirmed / known limits:**
-  - **Consumer Reports was never read.** `consumerreports.org` returns **403** to automated
-    clients and brief §3 forbids working around that. All four CR sources are labelled
-    `NOT READ` on the card, and the `wet-dry` default pick was moved to the Shark — the only
-    finalist whose review anyone actually read. **Someone with a membership must confirm the
-    three CR placings by hand, or they should come out of the card.**
-  - **Whether CR tested this Shark is still open.** CR lists a "HydroVac Pro XL"; the card's
-    machine is the "MessMaster" WD261. This was the main question the research could not settle.
+  - **Consumer Reports — corrected 2026-12-01.** This entry said CR *"returns 403 to automated
+    clients"*. **Wrong**: CR serves **HTTP 200** to the project's own fetcher UA, and its
+    `robots.txt` allows the path. The pages were read on 2026-12-01 and the card rewritten. What
+    is true is that every **Overall Score sits behind membership**. Reading them also killed the
+    card's two CR claims — the Hoover is not named on CR's roundup at all, and CR's Tineco pick is
+    the **S9 Master**. See BUGLOG BUG-006.
+  - **The Shark question is now settled — answer: no.** CR's page is the **HydroVac Pro XL**, and
+    "MessMaster", "WD261" and "AW261" appear nowhere on it. CR did not test this machine.
   - **The Hoover finalist has no store link at all** until someone supplies a working Walmart URL.
   - **Nobody tested the 14" Mercer.** ATK tested the Renaissance 11"; AmazingRibs reviewed the
     M23011 Millennia 11-inch. The card says so rather than borrowing their praise.

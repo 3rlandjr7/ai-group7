@@ -15,7 +15,7 @@
     "6.5-8 quart",
     "about $200-280"
   ],
-  "no_credible_testing": "**No top-tier lab has tested either of these as a multi-cooker.** RTINGS compares an Instant Pot Duo Crisp 6.5QT **as an air fryer** — its page sits in RTINGS' air-fryer section and is titled *\"Which Air Fryer Is Better?\"* — and the Ninja in that comparison is the **DZ550, a different machine from the SmartLid pressure cooker here**. The words \"Ultimate Lid\" do not appear on that page, so it is **not confirmed to be this variant**. Everything below rests on **hands-on magazine reviews** (fair tier).",
+  "no_credible_testing": "**No top-tier lab has tested either of these as a multi-cooker.** RTINGS compares an Instant Pot Duo Crisp 6.5QT **as an air fryer** — its page sits in RTINGS' air-fryer section and is titled \"Which Air Fryer Is Better?\" — and the Ninja in that comparison is the **DZ550, a different machine from the SmartLid pressure cooker here**. The words \"Ultimate Lid\" do not appear on that page, so it is **not confirmed to be this variant**. Everything below rests on **hands-on magazine reviews** (fair tier).",
   "sources": [
     {
       "name": "RTINGS — Ninja Foodi DZ550 vs Instant Pot Duo Crisp 6.5QT, an AIR FRYER comparison — read 2026-12-01",
@@ -66,8 +66,8 @@
         "lid": "SmartLid — one lid, no swapping"
       },
       "notes": [
-        "Homes & Gardens tested **this exact 8-qt XL**: *\"Reaching pressure only took about 11 minutes which was slightly shorter than the 14 minutes the recipe anticipated\"*",
-        "Their real complaint: the pressure lever *\"is so loose that the lever can be positioned well past the SEAL indicator\"*",
+        "Homes & Gardens tested **this exact 8-qt XL**: \"Reaching pressure only took about 11 minutes which was slightly shorter than the 14 minutes the recipe anticipated\"",
+        "Their real complaint: the pressure lever \"is so loose that the lever can be positioned well past the SEAL indicator\"",
         "TechRadar's review of the **6.5-qt sibling** says it lacks a **meat probe** and automatic steam release **compared with the top model in the line** — unconfirmed whether that applies to this 8-qt",
         "**4.7 from 583 ratings** on the Kohl's listing screenshotted — **out of stock** when checked 2026-12-01. Kohl's could not be reached to confirm"
       ],
@@ -136,7 +136,7 @@
   "caveats": [
     "**US buyer**: prices and stock differ elsewhere.",
     "**The one head-to-head found is four years old** (Homes & Gardens, published 2022-11-17, updated 2022-11-26) and compared the **Instant Pot Pro Crisp against the Ninja 11-in-1 SmartLid** — **neither is exactly a finalist here**. Its verdict is evidence about the brands, not about these two units.",
-    "**`instantpot.com` publishes open Shopify product JSON** (read 2026-12-01), so its $219.99 is from the store's own published data. Under decision 0003 this store **may carry a live price**; wiring it into `data/prices/` is the fetcher's job.",
+    "**instantpot.com publishes open Shopify product JSON** (read 2026-12-01), so its $219.99 is from the store's own published data. Under decision 0003 this store **may carry a live price**; wiring it into data/prices/ is the fetcher's job.",
     "**Kohl's, Target and TopTenReviews could not be reached** from the build environment. The Ninja's price, ratings and stock come from the screenshot, not the page.",
     "**Reviewers and buyers disagree.** Homes & Gardens would pick the Ninja; shoppers rate it 4.7 (583) against the Instant Pot's 3.5 (153). Both point the same way, which is why the Ninja is the default.",
     "**Model names shift by region and year** — TechRadar notes the UK \"11-in-1\" is the US \"14-in-1 6.5 quart SmartLid\". Check the model before ordering.",

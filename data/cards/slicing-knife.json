@@ -38,7 +38,7 @@
   "finalists": [
     {
       "name": "Victorinox 12\" Granton Edge Slicing Knife",
-      "why": "**America's Test Kitchen's Top Pick and Winner** — *\"Every slice is perfect,\"* said one tester, and it was ATK's previous winner too",
+      "why": "**America's Test Kitchen's Top Pick and Winner** — \"Every slice is perfect,\" said one tester, and it was ATK's previous winner too",
       "specs": {
         "blade": "12 in, Granton (hollow-ground) edge",
         "blade_height": "1.5 in",
@@ -72,9 +72,9 @@
       },
       "notes": [
         "**Nobody tested this knife.** ATK tested the **Mercer Renaissance 11\"**; AmazingRibs reviewed the **Mercer M23011 Millennia 11-inch**. Neither is the M13914",
-        "ATK on the 11\" Mercer it did test: *\"we wish the blade were a touch longer\"* — which is the one point in this 14\"'s favour",
+        "ATK on the 11\" Mercer it did test: \"we wish the blade were a touch longer\" — which is the one point in this 14\"'s favour",
         "AmazingRibs on the Mercer Granton edge: it **\"creates air pockets that ensure that the meat won't stick to the blade as you slice\"**",
-        "**Price moves a lot by seller** — the Zoro and restaurant-supply figures seen are **not republished here** (zoro.com is `link-only` under decision 0003), and zoro.com could not be reached to verify any of them",
+        "**Price moves a lot by seller** — the Zoro and restaurant-supply figures seen are **not republished here** (zoro.com is link-only under decision 0003), and zoro.com could not be reached to verify any of them",
         "**0 ratings** on the Zoro listing"
       ],
       "stores": [
@@ -114,8 +114,8 @@
   "caveats": [
     "**US buyer**: prices and stock differ elsewhere.",
     "**The 14\" Mercer here is a brand-level guess, not a tested pick.** The two Mercers reviewers tested were both **11 inch** and different models.",
-    "**`atbbq.com` publishes open Shopify product JSON and its robots.txt allows it** (checked 2026-12-01: 96 Disallow rules, none covering `/products.json` or this product). Store currency is **USD**. Under decision 0003 this store **may carry a live price** — the first in this project that can. Wiring it into `data/prices/` is the fetcher's job, not this card's.",
-    "**`zoro.com` was not reachable** from the build environment, so the Mercer's price, rating and specs come from the screenshot and search results, **not from the page**.",
+    "**atbbq.com publishes open Shopify product JSON and its robots.txt allows it** (checked 2026-12-01: 96 Disallow rules, none covering /products.json or this product). Store currency is **USD**. Under decision 0003 this store **may carry a live price** — the first in this project that can. Wiring it into data/prices/ is the fetcher's job, not this card's.",
+    "**zoro.com was not reachable** from the build environment, so the Mercer's price, rating and specs come from the screenshot and search results, **not from the page**.",
     "**Order warning (decision 0005):** both candidates came from **store pages first**. ATK's coverage was found afterwards and happens to back the Victorinox."
   ],
   "prices": []

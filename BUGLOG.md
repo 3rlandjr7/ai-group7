@@ -21,6 +21,95 @@ Newest at the top. A bug isn't closed until the **Proof of fix** is filled in.
 
 ## Bugs
 
+### BUG-009 : A finalist with no store link vanished from the price table
+- **Found:** 2026-12-01, by Tester (fresh-context pass on `rene/update-products`)
+- **Severity:** high — it is the exact failure F5's Definition of Done and decision 0005 forbid,
+  and it was shipping, not hypothetical.
+- **What happened:** `wet-dry-floor-cleaner` showed **"The finalists (3)"** while *Today's prices*
+  listed only **2 rows**. The Hoover ONEPWR Streamline — whose dead `hoover.com` link had been
+  correctly removed, leaving `stores: []` — had no row at all, not even an empty one. Meanwhile a
+  `choose_if` branch points the reader straight at it. The copied share message also ended
+  `- price not shown, see ` with nothing after it, so it read as truncated (against F6).
+- **How to reproduce:** serve the repo, open `#card/wet-dry-floor-cleaner`, count rows under
+  *Today's prices* against the finalist count in the heading.
+- **Root cause:** `app/card.js` built unpriced rows with `for (const f of card.finalists) for (const
+  s of f.stores || [])`. The inner loop is the only thing that emits a row, so **zero stores meant
+  zero rows**. The comment directly above it already stated the right intent — *"a missing row
+  reads as 'worse option', which is a lie (decision 0005)"* — but the loop was written per-store
+  rather than per-finalist.
+- **Fix:** `app/card.js` — track whether a finalist produced any row and, if not, emit one with
+  `store: null`, rendered as *"price not shown — no store link for this one yet"*. The share
+  message gets the same guard.
+- **Proof of fix:** before — heading "The finalists (3)", 2 rows, Hoover absent. After — 3 rows,
+  the Hoover present with the no-store wording, and no dangling line in the share text.
+- **Test added so it can't come back:** none automated. A fixture card with every finalist at
+  `stores: []` renders headers plus three explicit rows instead of an empty body.
+- **Status:** fixed
+
+### BUG-008 : `default_pick` was never checked against the finalists
+- **Found:** 2026-12-01, by Tester
+- **Severity:** medium — latent; no card in the repo trips it.
+- **What happened:** a card whose `default_pick` names a product that is not a finalist validated
+  clean and rendered **"Not sure? Get A Product That Does Not Exist."** on the page and in the
+  copied share message.
+- **How to reproduce:** set `default_pick` on any card to a string matching no finalist and
+  validate it — it passed.
+- **Root cause:** `app/schema.js` checked only that `default_pick` was *present*. The sibling
+  check for `choose_if.pick` has existed since the start, so the gap was asymmetric — and
+  `prompts/product-research.md` v2 tells researchers the match **is** enforced, which was untrue
+  for this field.
+- **Fix:** `app/schema.js` — `default_pick` now gets the same membership check as a `choose_if`
+  pick, with the same error wording.
+- **Proof of fix:** real card → still valid. Same card with `default_pick` set to a non-finalist →
+  rejected: *`default_pick "A Product That Does Not Exist" is not one of the finalists`*.
+- **Test added so it can't come back:** the validator itself is the test.
+- **Status:** fixed
+
+### BUG-007 : Single-asterisk italics and backticks rendered as literal punctuation
+- **Found:** 2026-12-01, by Tester
+- **Severity:** medium — readability. Readers saw punctuation around every quotation.
+- **What happened:** the four new cards wrapped quotations in `*"…"*` and hostnames in backticks.
+  `rich()` (`app/dashboard.js`) handles `**bold**` only, so the rest reached the page raw:
+  *Tom's Guide: \*"it works well on all hard floor types with minimal effort"\**. The two older
+  cards were unaffected, so this arrived with this branch.
+- **How to reproduce:** open `#card/wet-dry-floor-cleaner` and read the sources bullets.
+- **Root cause:** `rich()` implements one markdown rule. BUG-002 fixed `**` inside `specs` and
+  stopped there; the same class of defect in `why`, `notes` and `caveats` was never looked for.
+- **Fix:** markers the renderer cannot handle removed from all card text (20 strings). No code
+  change — extending `rich()` is a larger change to the lead's file, and the cards do not need
+  italics. `data/cards/_TEMPLATE.json` now warns which markup works where.
+- **Proof of fix:** rendering all six cards and testing `body.innerText` for `*` or a backtick →
+  none; it was present on four cards before.
+- **Test added so it can't come back:** none automated; worth a lint over card text if more
+  cards are written.
+- **Status:** fixed
+
+### BUG-006 : "Consumer Reports returns 403 to automated clients" — wrong, and it shaped a whole card
+- **Found:** 2026-12-01, by Tester
+- **Severity:** high — it was the stated reason four `most-credible` sources were marked unread,
+  three CR placings were called unverified, and a card's `default_pick` was changed.
+- **What happened:** the cards and DEVBOOK said `consumerreports.org` *"returns 403 to automated
+  clients"*. It does not. It serves **HTTP 200** — the full 391 KB article — to the project's own
+  declared fetcher UA, and its `robots.txt` also returns 200 and **allows** the path.
+- **How to reproduce:**
+  `curl -sIL -A "ai-group7-shortlist/1.0 (student project; +https://github.com/3rlandjr7/ai-group7)" <any CR url>`
+  → `200`. Default `curl` UA → `403`.
+- **Root cause:** a 403 was seen from **one client** — bare `curl` with its default UA — and
+  generalised to "automated clients". No second UA was tried, and the project's own fetcher
+  identity was never used, even though `tools/fetch_prices.py` defines it.
+- **Fix:** all four CR pages read on 2026-12-01 and `data/cards/wet-dry-floor-cleaner.json`
+  rewritten against them; DEVBOOK corrected. **Reading them disproved the card's two CR claims:**
+  the Hoover is **not named on CR's roundup at all**, and CR's Tineco pick is the **S9 Master**,
+  not the S3. It also settled the long-open Shark question — CR's page is the **HydroVac Pro XL**
+  and never mentions MessMaster, WD261 or AW261, so **CR did not test the finalist**.
+- **What is actually true:** CR's **Overall Scores sit behind membership** ("Unlock with
+  membership"), which is a real limit and is what the card now says.
+- **Proof of fix:** `grep -c "returns 403" data/cards/*.json DEVBOOK.md` → 0 as a live claim; the
+  CR sources are labelled `read 2026-12-01` with real dates.
+- **Test added so it can't come back:** none automated. The lesson is procedural: a block seen
+  from one client is not a property of the site. Try the project's own UA before recording a wall.
+- **Status:** fixed
+
 ### BUG-005 : Quotation marks put around a paraphrase that no source ever wrote
 - **Found:** 2026-12-01, by Reviewer (fresh-context pass on `rene/update-products`)
 - **What happened:** `data/cards/safety-razor.json` quoted Sharpologist as warning that blade gap
