@@ -56,6 +56,22 @@ function requirements(card) {
 }
 
 /* C — sources. Numbered so other sections can point at them; tier label is text, not colour. */
+/** The second line of a source: whether anyone read it, whether it discloses affiliate links, and
+ *  any scope warning. These used to be written into `name`, which made the link text 163 characters
+ *  on one card. Moving them out is only safe if they are still SHOWN - they are the honesty record,
+ *  and `docs/DESIGN-BRIEF.md` §5 says these states need styling, not hiding. */
+function sourceFlags(s) {
+  const bits = [];
+  if (s.read === false) bits.push('<span class="src-flag src-unread">not read</span>');
+  else if (s.read_on) bits.push(`<span class="muted">read ${escapeHtml(s.read_on)}</span>`);
+  if (s.affiliate) {
+    const why = typeof s.affiliate === 'string' ? `: ${s.affiliate}` : '';
+    bits.push(`<span class="src-flag src-affiliate">affiliate${escapeHtml(why)}</span>`);
+  }
+  if (s.note) bits.push(`<span class="muted">${escapeHtml(s.note)}</span>`);
+  return bits.length ? `<p class="src-flags">${bits.join(' ')}</p>` : '';
+}
+
 function sources(card) {
   const warn = card.no_credible_testing
     ? `<p class="honest-note"><strong>Thin evidence:</strong> ${rich(card.no_credible_testing, (card.sources || []).length)}</p>` : '';
@@ -66,6 +82,7 @@ function sources(card) {
         ${s.url ? `<a href="${escapeHtml(s.url)}" rel="noopener" target="_blank">${escapeHtml(s.name)}</a>` : escapeHtml(s.name)}
         <span class="tier-chip tier-${escapeHtml(s.tier)}">${escapeHtml(TIER_LABELS[s.tier] || s.tier)}</span>
         <span class="muted">· ${escapeHtml(s.dated)}</span>
+        ${sourceFlags(s)}
       </div>
     </li>`).join('');
   return section('sources', 'Sources', `${warn}<ol class="source-list">${rows}</ol>`);

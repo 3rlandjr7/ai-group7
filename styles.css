@@ -358,3 +358,12 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px sol
 /* The row flashes when a footnote sends you to it. :target is no use here - the page is
    hash-routed, so the href is intercepted and never reaches the URL. */
 #card .source-list li.src-flash { background: var(--color-bg); border-radius: var(--radius); outline: 2px solid var(--color-primary); }
+
+/* ---- Source second line: read / affiliate / scope warning ------------------
+   These were inside the source NAME, which made one link 163 characters long.
+   They are the honesty record, so moving them out of the name only works if
+   they stay visible (DESIGN-BRIEF §5: these states need styling, not hiding). */
+#card .src-flags { margin: 0.15rem 0 0; font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+#card .src-flag { font-weight: 700; padding: 0 0.45rem; border-radius: 99px; border: 1px solid currentColor; }
+#card .src-unread { color: var(--color-bad); }
+#card .src-affiliate { color: var(--color-warn); }

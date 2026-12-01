@@ -97,15 +97,21 @@ function parseSources(lines, problems) {
     const readCell = rest.length > 1 ? rest[0] : '';
     const notRead = /not\s*read/i.test(readCell) || /not\s*read/i.test(kind);
     const affiliate = /affiliate/i.test(kind);
-    let label = name;
-    if (affiliate && !/affiliate/i.test(label)) label += ' (affiliate)';
-    if (notRead && !/not read/i.test(label)) label += ' — NOT READ';
-    out.push({
-      name: label,
+    // These were folded into `name` because nothing rendered them. The card now shows them on
+    // the source's second line (app/card.js sourceFlags), so they go in their own fields - one
+    // card had a 163-character link because the annotations lived in the link text.
+    const row = {
+      name,
       tier: TIERS.includes(tier) ? tier : tierCell.trim(),
       dated: dated.trim() || 'not stated',
       url: firstUrl(cells.join(' ')) || '',
-    });
+      read: !notRead,
+    };
+    if (affiliate) row.affiliate = true;
+    // schema.js refuses `read: false` with no reason, so carry whatever the table said.
+    if (notRead) row.note = (readCell.replace(/not\s*read/i, '').replace(/^[\s,:-]+/, '').trim())
+      || 'no reason given';
+    out.push(row);
   }
   if (!out.length) problems.push('No sources found. The Sources section should be the table from Step 1.');
   return out;

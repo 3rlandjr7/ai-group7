@@ -31,6 +31,11 @@ function checkSource(src, i, errors) {
   // "not stated" is allowed and expected: sites re-date pages for SEO, so we record what the
   // source claims rather than inventing precision (decision 0005).
   if (src.dated === undefined) fail(errors, p, 'missing dated — use "not stated" if the source shows no date');
+  // These used to live inside `name`, where the schema's own "missing name" check kept them
+  // honest. Now they are their own fields, so they need their own check or a researcher can
+  // quietly drop the reason a source was not read.
+  if ('read' in src && typeof src.read !== 'boolean') fail(errors, p, 'read must be true or false');
+  if (src.read === false && !src.note) fail(errors, p, 'read is false, so note must say why it could not be read');
 }
 
 function checkFinalist(f, i, errors) {

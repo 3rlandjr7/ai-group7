@@ -1,5 +1,5 @@
 {
-  "_README": "COPY this file to data/cards/<your-slug>.json, fill it in, delete this _README line, then add your slug to index.json. This file itself is never loaded by the page because it is not named in index.json. Anything in **double asterisks** renders bold in title/why/notes/caveats - but NOT in specs values, which are shown as plain text (see BUGLOG BUG-002). Follow prompts/product-research.md v2.",
+  "_README": "COPY this file to data/cards/<your-slug>.json, fill it in, delete this _README line, then add your slug to index.json. This file is never loaded by the page because it is not named in index.json. **bold** works in title/why/notes/caveats but NOT in specs values (plain text). Cite a source as [2] - it becomes a footnote marker linking to source 2. Follow prompts/product-research.md v3: put FACTS in specs with the same keys for every finalist, and keep notes for judgement only.",
   "slug": "your-slug",
   "title": "What you are buying, the key requirements, and the budget, in one line",
   "stage": "researching",
@@ -8,7 +8,7 @@
   "inputs": {
     "product": "the PRODUCT line you gave the template",
     "buyer": "the BUYER line you gave the template",
-    "template_version": "2"
+    "template_version": "3"
   },
   "requirements": [
     "the hard requirement that rules products out",
@@ -21,18 +21,25 @@
       "name": "Who published it - what it is",
       "tier": "most-credible",
       "dated": "2026-10-01",
+      "read": true,
+      "read_on": "2026-12-01",
       "url": "https://example.com/review"
     },
     {
-      "name": "Second source (AFFILIATE: discloses links for <which products>)",
+      "name": "Second source",
       "tier": "fair",
       "dated": "not stated",
+      "read": true,
+      "read_on": "2026-12-01",
+      "affiliate": "discloses links for <which products>",
       "url": "https://example.com/two"
     },
     {
-      "name": "Third source - NOT READ, <why you could not open it>. Do not quote it or take a verdict from it",
+      "name": "Third source",
       "tier": "low",
       "dated": "not stated",
+      "read": false,
+      "note": "why you could not open it - a not-read source may NOT be quoted",
       "url": "https://example.com/three"
     }
   ],
@@ -42,11 +49,11 @@
       "why": "One line on what put it on the shortlist",
       "specs": {
         "the_spec_that_matters": "its value",
-        "another": "value"
+        "another": "value",
+        "a_third": "Not published"
       },
       "notes": [
-        "what a reviewer actually complained about",
-        "a gotcha worth knowing"
+        "judgement or a warning only - never a fact a spec cell can hold[1]"
       ],
       "stores": [
         {
@@ -61,10 +68,11 @@
       "why": "One line on what put it on the shortlist",
       "specs": {
         "the_spec_that_matters": "its value",
-        "another": "value"
+        "another": "value",
+        "a_third": "Not published"
       },
       "notes": [
-        "a real drawback"
+        "judgement or a warning only - never a fact a spec cell can hold[1]"
       ],
       "stores": [
         {
