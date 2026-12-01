@@ -13,8 +13,9 @@ Nothing here is broken, but each would make the site clearer or kinder to use.
    tags Keychron V5 8K ($76.49) against a different keyboard, which reads like "best deal".
    Avery §3F means lowest price *per finalist*. Fix: group price rows under each finalist; show
    "Lowest" only when one finalist has 2+ stores. (`app/card.js` `pricesSection`)
-2. **Unfinished placeholders show on the home page.** "Hero (coming soon) – Owner: [name]…" and the
-   `[Task #N — coming soon]` blocks are visible to visitors. Fix: hide empty placeholders until
+2. ~~**Unfinished placeholders show on the home page.**~~ **Done 2026-11-30:** all task placeholders
+   were filled, the Hero placeholder became the intro, and Contact was removed. *(Original: "Hero
+   (coming soon) – Owner: [name]…" and the `[Task #N — coming soon]` blocks were visible to visitors.)* Fix: hide empty placeholders until
    the teammates' content arrives (`index.html` includes, `sections/*.html`).
 3. **Developer wording shown to shoppers:** "2 cards loaded and valid." Fix: e.g. "2 things you're
    shopping for" (`app/dashboard.js`).
@@ -53,6 +54,27 @@ Nothing here is broken, but each would make the site clearer or kinder to use.
   the story becomes literally true. Until then, don't quote it as a feature list.
 - **Re-check the privacy findings** in `docs/COMPETITORS-AND-PRIVACY.md` against the live
   Amazon, Walmart and Best Buy policies before using them outside the class project.
+
+## Product cards still owed — 2026-11-30
+
+**Only 2 of the 8 purchase cards exist** (dinner plates, gaming keyboard), and both are Bryce's.
+Avery, Robert and Raul each still owe 2 (PLAN F8, decision 0007).
+- **Good picks:** Avery's 4 demo products (`docs/AVERY-WEB-DESIGN.md` §0): LG WM4000HWA washer,
+  Ninja AF101 air fryer, TCL 55QM6K TV, Roborock Q7 M5+ vacuum. Research them the free way, with
+  the shared template `prompts/product-research.md`, not SerpApi.
+- **Prefer finalists sold by stores that publish prices openly** (Shopify / WooCommerce;
+  decision 0003). Otherwise the price table shows only "price not shown" rows, which is honest
+  but thin for a demo.
+- Each new card is one file in `data/cards/` plus its slug in `data/cards/index.json`.
+
+## From Tasks #5 and #6 — 2026-11-30
+
+- **Two of the example shoppers want features that aren't built yet:** Jordan's price alert
+  when a target price is hit (Avery §6.6, parked), and Dennis's one place for receipts, return
+  deadlines and warranties (BRIEF §F "After purchase", the bought / return-window / owned stages).
+  The cards describe who the app is *for*, not what it does today.
+- **The budget assumes the repo stays public** (`docs/BUDGET.md`). Making it private would end
+  free Pages hosting and the free Actions minutes the price fetcher uses.
 
 ## Avery's platform ideas
 

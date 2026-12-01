@@ -3,8 +3,7 @@
 Six non-coding tasks the team split up. This page tracks which have arrived and **exactly where
 each one goes on the site**, so dropping it in is a quick edit, not a redesign.
 
-Placeholders on the site are marked **`[Task #N — coming soon]`**. To find them all:
-`grep -rn "coming soon" sections/`
+**All six tasks are done.** No `[Task #N — coming soon]` placeholders are left. The Hero placeholder became the intro at the top of the page, and the empty Contact section was removed (2026-11-30).
 
 | # | Task | Status | What it produces | Where it goes |
 |---|---|---|---|---|
@@ -12,8 +11,8 @@ Placeholders on the site are marked **`[Task #N — coming soon]`**. To find the
 | 2 | Voice of the app | ✅ **Done** (2026-11-30) | Tagline, 8 loading lines, empty / error / 404 messages | `app/messages.js` (all wording in one place); tagline in the header; `404.html` |
 | 3 | Story writer | ✅ **Done** (2026-11-30) | Problem story (3 sentences), hero story (3 sentences), one sample quote | `sections/about.html` — "The problem", "How Shortlist helps", the quote block. The quote must stay labelled as a sample |
 | 4 | Competitor spy + Privacy reader | ✅ **Done** (2026-11-30) | 3 tools compared, 1 "how we're different" sentence; data 3 shopping sites collect, 2 things we won't collect | `sections/features.html` — "How we compare" (3 tools), "How Shortlist is different", "Our privacy promise". What Amazon / Walmart / Best Buy collect is in `docs/COMPETITORS-AND-PRIVACY.md`, not on the page |
-| 5 | Persona writer | ⏳ Waiting | 3 profiles: name, age, job, shopping habit, one frustration, what they want | `sections/about.html` — "Who it's for" list |
-| 6 | Budget planner | ⏳ Waiting | Every tool we need, its cost and pricing link, which free options work | **Not on the site.** Goes in a doc (e.g. `docs/BUDGET.md`) for the team and the grader |
+| 5 | Persona writer | ✅ **Done** (2026-11-30) | 3 profiles: name, age, job, shopping habit, one frustration, what they want | `sections/about.html` — "Who it's for": 3 cards (Maria, Jordan, Dennis), labelled as made-up example shoppers |
+| 6 | Budget planner | ✅ **Done** (2026-11-30) | Every tool we need, its cost and pricing link, which free options work | **Not on the site.** `docs/BUDGET.md`: total $0; keep the repo public |
 
 ## Avery's web design
 
