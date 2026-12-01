@@ -89,5 +89,11 @@ export function validateCard(card, where = 'card') {
   if (!branches.length && !card.default_pick) {
     fail(errors, where, 'needs choose_if branches, or a default_pick when no reader-fact discriminator exists');
   }
+  // `default_pick` gets the same check as a choose_if pick. Without it a card could name a
+  // product that is not a finalist and still validate: the page then printed "Not sure? Get
+  // <something that does not exist>" on the card and in the copied share message.
+  if (card.default_pick && names.length && !names.includes(card.default_pick)) {
+    fail(errors, where, `default_pick "${card.default_pick}" is not one of the finalists`);
+  }
   return { ok: errors.length === 0, errors };
 }

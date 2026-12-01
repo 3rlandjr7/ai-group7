@@ -42,6 +42,350 @@ the app without asking you.
 
 ## Entries
 
+### 2026-12-01: F14 — dark mode and the stage filter
+
+- **What changed:** A dark palette in `styles.css`, a toggle in the header, and a stage filter on
+  the dashboard.
+- **Why:** Both were the last two **Nice** items (F14) and both are small *because of earlier
+  decisions*. Dark mode is a token swap only — the first thing checked was whether any rule
+  bypasses `:root`, and `styles.css`, `sections/*.html` and `index.html` all returned **0**
+  hard-coded colours, so redefining the tokens carries the whole stylesheet. Three selectors are
+  used on purpose: the media query follows the operating system, `[data-theme="light"]` lets
+  someone force light on a dark OS, and `[data-theme="dark"]` the reverse. The
+  `:not([data-theme="light"])` guard on the media query is what makes forcing light work at all.
+- **Definition of Done and evidence:**
+  - [x] **Dark follows the OS** — Chromium with `colorScheme: light` → `body` background
+        `rgb(251,250,248)`, button reads "Dark". With `colorScheme: dark` → `rgb(21,23,26)`,
+        button reads "Light".
+  - [x] **The toggle overrides and persists** — clicking on a light OS switched the body to
+        `rgb(21,23,26)`, and it was **still dark after a reload**.
+  - [x] **Every dark pair passes WCAG AA (4.5:1)** — computed, not eyeballed, because `:root`
+        records ratios for the light palette: text `#e8e6e3` **14.42:1** on bg and **12.97:1** on
+        surface; muted `#a3abb3` 7.73 / 6.95; primary and good `#5fc5a8` 8.58; accent `#e09465`
+        7.35; warn `#e0b35f` 9.22; bad `#f08a80` 7.40. Nine of nine pass.
+  - [x] **The filter filters** — on a fixture with four populated stages the chips rendered with
+        counts (`Researching (1)`, `Shortlisted (3)`, `Decided (1)`, `Watching the price (1)`) and
+        clicking one took visible stage sections from **4 to 1**, with `aria-pressed` following.
+        "All" restored 4.
+  - [x] **Nothing regressed** — all 6 cards valid; every card page 0 console errors,
+        `scrollWidth 375`.
+- **Files touched:** `styles.css`, `index.html`, `app/main.js`, `app/dashboard.js`
+- **Not confirmed / known limits:**
+  - **The filter does not appear on the real data**, and that is deliberate: it hides itself below
+    two populated stages, and all six cards are `shortlisted`. Nine buttons where six are dead ends
+    is worse than no filter. It was proved on a fixture, not on the live dashboard.
+  - **No Tester or Reviewer pass.** Written and tested by the same person, which `AGENTS.md`'s
+    four-role rule exists to prevent.
+  - The theme choice uses `localStorage` — per-viewer only, never leaves the browser. Reads and
+    writes are wrapped because storage throws in a private window.
+- **Reviewer verdict:** (pending)
+
+### 2026-12-01: F12 — paste Claude's answer back and get a card
+
+- **What changed:** `app/convert.js` (new) turns the Markdown the shared template asks Claude for
+  into a card object; `app/add.js` gains a paste-back step that runs it, then `validateCard`, and
+  shows either a list of problems or the finished card JSON.
+- **Why:** `app/add.js` already wrote the request to paste *into* Claude; this closes the loop.
+  Teammates author Markdown, never JSON (decision 0004, and `app/schema.js`'s own header says cards
+  are *"converted from a teammate's Markdown"*), so until now a human did that conversion by hand.
+- **The design decision that unblocked it:** `docs/PARKING-LOT.md` had this parked pending a
+  decision record, because the planned version saved cards to `localStorage` — a new kind of data,
+  against decision 0001, and invisible to everyone but one browser. Handing over **JSON to commit**
+  instead keeps 0001 intact, needs no new data rule, and still removes the actual chore. No
+  decision record was needed because no decision changed.
+- **Two rules shape the converter:** it never invents a value — anything missing becomes a readable
+  problem, because a card that quietly fills a field is worse than one that refuses — and it does
+  not validate. `validateCard` is run by the caller, so `app/schema.js` stays the single place that
+  decides what a legal card is.
+- **Definition of Done and evidence:**
+  - [x] **A real answer becomes a real card** — a full sample in the template's format converted
+        with **0 problems** and passed `validateCard`, keeping `prices: []`, the typed slug and the
+        owner.
+  - [x] **It fails readably** — ten malformed inputs tried, ten readable failures: empty paste,
+        prose with no headings, one finalist, no sources table, an invented tier word, a missing
+        date, a misspelled `choose_if` pick, a wrong-case pick, no choose lines, a finalist with no
+        store.
+  - [x] **The friendly case the parking lot called the tricky part** — a wrong-case pick is
+        repaired silently (capitalisation is not worth bouncing a card for); a genuinely different
+        name is reported **with the list of finalists that do exist**, turning `schema.js`'s blunt
+        rejection into something a researcher can act on.
+  - [x] **End to end in a browser at 375px** — prose with no headings refused; the sample produced
+        `data/cards/safety-razor.json` with 3 finalists and `prices: []`; 0 console errors,
+        `scrollWidth 375`.
+- **Files touched:** `app/convert.js` (new), `app/add.js`, `docs/PARKING-LOT.md`
+- **Not confirmed / known limits:**
+  - **No Tester and no Reviewer pass.** Same gap as F14, and it matters more here: `convertPasted()`
+    builds HTML from pasted text through a hand-written `escape()`, and pasted text is the only
+    genuinely untrusted input in this app. **That escaping has not been attacked by anyone.**
+  - **No real Claude answer has been through it** — the sample was written by hand in the
+    template's format. The first genuine paste is the real test.
+  - The converter is tolerant by design (it accepts `###` or bold-bullet finalists, two shapes of
+    "choose X if" line). Tolerance means it can mis-read an unusual answer rather than refuse it.
+- **Reviewer verdict:** (pending)
+
+### 2026-12-01: Consumer Reports read properly, and three cards corrected
+
+- **What changed:** The four Consumer Reports sources on `wet-dry-floor-cleaner` were read for the
+  first time and the card rewritten against them. Two CR claims were withdrawn.
+- **Why:** The card said CR *"returns 403 to automated clients"*. That was wrong, and it was
+  load-bearing — it justified four `most-credible` sources being marked unread and a default pick
+  being changed. CR serves **HTTP 200** (the full 391 KB article) to this project's own declared
+  fetcher UA, and its `robots.txt` returns 200 and allows the path. A 403 from bare `curl` had been
+  generalised to "automated clients".
+- **What reading them actually showed** — all three corrections went *against* the card:
+  - The Hoover is **not named on CR's roundup at all**, so "CR's highest-scoring combo vacuum-mop"
+    is withdrawn.
+  - CR's Tineco pick is the **Floor One S9 Master**, not the S3 on the card.
+  - CR tested **six** models, not eight, and its published picks — Tineco S9 Master and Shark
+    AquaReach WD551 — are **neither of them finalists here**. That is what store-first research
+    cost: the lab's actual picks never entered the running.
+  - The long-open Shark question is **settled, and the answer is no**: CR's page is the HydroVac
+    **Pro XL**, and "MessMaster", "WD261" and "AW261" appear nowhere on it.
+- **Definition of Done and evidence:**
+  - [x] **CR is reachable** — `curl -L -A "<project fetcher UA>"` → **200**, 391,718 bytes, title
+        *"2 Best Combo Vacuum-Mops, Lab-Tested and Reviewed"*. Default curl UA → 403.
+  - [x] **robots.txt allows it** — 200, and `urllib.robotparser.can_fetch(projectUA, path)` → True.
+  - [x] **The claims are gone** — no card or the template asserts the 403 any more.
+  - [x] **The stored verdict is gone** — the card said a discount *"is real"*; `docs/PLAN.md` F5
+        says that verdict is not built, and the page prints *"a 'was' price is the store's own
+        claim. We haven't verified the discount."* directly beneath it. The card now says the store
+        claims a former price and nobody verified it.
+- **Files touched:** `data/cards/wet-dry-floor-cleaner.json`, `data/cards/safety-razor.json`,
+  `prompts/product-research.md`, `BUGLOG.md`, `DEVBOOK.md`
+- **Not confirmed / known limits:** **every CR Overall Score is still behind membership**
+  ("Unlock with membership"), so no CR score is quoted anywhere. Someone with an account should
+  fill them in, or those sources should come out of the card.
+- **Reviewer verdict:** (pending)
+
+### 2026-12-01: F5 exercised for the first time — four cards get live prices
+
+- **What changed:** `tools/fetch_prices.py` was run against the six cards and `data/prices/*.json`
+  committed for the four new ones.
+- **Why:** F5 and the fetcher had both been built, but no card had ever carried a real price, so
+  the price table had never rendered live data and "is the sale real?" had never been exercised.
+- **Definition of Done and evidence:**
+  - [x] **Live prices, five stores** — `atbbq.com` Victorinox **$87.00**; `hensonshaving.com`
+        Henson AL13 **$89.00**; `supply.co` Supply SE **$39.95, was $59.00**; `instantpot.com`
+        Instant Pot **$219.99**; `maggardrazors.com` Merkur 34C HD **out of stock**, correctly
+        detected and carrying no price.
+  - [x] **Both sides of "is the sale real?"** — the Supply SE row shows *"store says was $59.00"*
+        because `compare_at` is strictly higher; the Instant Pot shows **no "was" at all**, because
+        its `compare_at` **equals** its price. The fake discount is suppressed by
+        `tools/fetch_prices.py`, exactly as its header says it should be.
+  - [x] **Sorted cheapest first with the Lowest tag** — safety-razor renders Supply $39.95
+        (`Lowest`) above Henson $89.00.
+  - [x] **The last console error is gone** — every card now has a price file, so all six card pages
+        load with **0 console errors** (previously four logged a 404 for the missing file).
+  - [x] **Big-box stores return `bad-url`**, as designed: there is no product handle to read, and
+        decision 0003 forbids republishing their prices anyway.
+- **Files touched:** `data/prices/*.json` (4 new), `data/compliance-log.json`
+- **Not confirmed / known limits:**
+  - **The regenerated price files for `dinner-plates` and `gaming-keyboard` were deliberately NOT
+    committed.** `keychron.com` is unreachable from this build environment (HTTP 000 — not in the
+    allowlist), so the gate failed closed and would have replaced Bryce's working Keychron prices
+    ($76.49, was $84.99) with `skipped-by-robots`. That is an artefact of *where* this ran.
+    **Worth knowing before this runs in CI: a restricted allowlist silently downgrades good data.**
+  - For the same reason `data/compliance-log.json` initially recorded `keychron.com` as refused.
+    The entry now carries `refused_by_host: false` and `environment_limited: true`.
+  - **The UI throws away the stock fact**: the fetcher records `out-of-stock`, but `app/card.js`
+    keeps only `status === 'ok'` rows, so the Merkur renders as "price not shown — see at
+    maggardrazors.com →", sending a reader somewhere they cannot buy. First out-of-stock row in the
+    repo, so nothing exercised it before. Logged for the lead; not fixed here.
+- **Reviewer verdict:** (pending)
+
+### 2026-12-01: Research template v2 — the "Read?" column and the affiliate rule
+
+- **What changed:** `prompts/product-research.md` goes to **version 2**. Step 1's source table
+  gains a **Read?** column, and three new rules: what counts as *read*, a warning that two of the
+  outlets in its own most-credible list cannot normally be opened, and an instruction to record
+  **affiliate disclosure**. The JSON mapping table says how both travel into a card.
+  `data/cards/safety-razor.json` was relabelled to follow v2 and is the worked example.
+- **Why:** Both gaps were found by running the template for real, not by reading it. Two separate
+  failures on 2026-12-01 pointed at the same root cause — **a source can get cited without anyone
+  having read it**:
+  - Three claims in the store-first cards were taken from **search-result summaries**. One had
+    Homes & Gardens' verdict backwards; one quoted a sentence RTINGS never wrote.
+  - The safety-razor run could not open **Consumer Reports** (403) or **Wirecutter**
+    (`nytimes.com` blocks the crawler) — yet both sit in the template's own *most-credible* list,
+    so a researcher is invited to cite outlets that will not open for them.
+- **The rule that fixes it:** a source may be listed as *not read*, but then it **may not be
+  quoted and no verdict may be taken from it**. That is a cheaper rule to follow than "verify
+  everything", and it fails loudly rather than silently.
+- **The affiliate rule:** Sharpologist discloses that its Amazon, OneBlade and Supply links are
+  affiliate — and Supply SE was both one of its picks and one of our finalists. Brief §3 says
+  rankings must never depend on affiliate status, but nothing in v1 asked anyone to write the
+  disclosure down. Now the "What kind" column carries it and the card must label that finalist
+  as the weakest-supported.
+- **Definition of Done and evidence:**
+  - [x] **Version is consistent everywhere** — header, the `## Inputs` output heading and the
+        card's `inputs.template_version` all read v2; `grep "template version 1"` across the repo returns only
+        this line and the BUGLOG, never a card or the template.
+  - [x] **The new rules name the real failures** — the Read? rule cites search summaries
+        explicitly; the affiliate rule cites brief §3.
+  - [x] **A card demonstrates the affiliate rule** — `safety-razor.json` marks two Sharpologist
+        sources with the products each disclosure covers. **Corrected 2026-12-01:** this item also
+        claimed the card showed a `NOT READ` source. It no longer does — fixing BUG-005 meant
+        actually reading that page, so it is labelled `read`. `data/cards/_TEMPLATE.json` carries
+        the `NOT READ` example instead.
+  - [x] **Nothing broke** — `validateCard`: 6 of 6 PASS; **dashboard** at 375px with
+        **0 console errors**, `scrollWidth 375`, reading **"6 things we're shopping for"**.
+        **Corrected 2026-12-01:** each new *card page* logs one expected
+        `404 /data/prices/<slug>.json` until the fetcher runs — `app/store.js:64-68` documents
+        that as deliberate. See `BUGLOG.md` BUG-003.
+- **Files touched:** `prompts/product-research.md`, `data/cards/safety-razor.json`, `DEVBOOK.md`
+- **Not confirmed / known limits:**
+  - **No teammate has run v2.** It is one run old and was written by the person who tripped over
+    v1, which is not the same as being tested by someone new.
+  - **The most-credible tier list still names Consumer Reports and Wirecutter.** They were kept
+    on purpose — a teammate with a CR membership or a browser can legitimately read them — but
+    that makes the list say "credible" and the note say "you probably cannot open this", which is
+    a wart. If nobody ever reads them, they should come out of the list.
+  - **The earlier store-first cards were not re-labelled to v2**, beyond the `NOT READ` markers
+    they already carry on the Consumer Reports sources.
+  - **Nothing enforces any of this.** `app/schema.js` validates fields, not honesty — these rules
+    hold only as far as the reviewer checks them.
+- **Reviewer verdict:** (pending)
+
+### 2026-12-01: First card actually run through the shared template (F8b's real test)
+
+- **What changed:** `data/cards/safety-razor.json` — the **first card produced by
+  `prompts/product-research.md`** rather than converted from store browsing. Its own DEVBOOK entry
+  (2026-11-20) said *"the template has not yet produced a card… The first teammate to run it is
+  the real test."* This is that run. Three new storefronts cleared the decision 0003 gate; a
+  fourth was refused by it.
+- **Why:** The three cards added earlier the same day were researched **store-first** from shop
+  pages the owner had open — the exact habit `0005` exists to stop. Running one product the other
+  way round is the only way to find out whether the ordering rule changes the answer, and whether
+  the template works at all.
+- **Did sources-first change the shortlist? Yes, completely.** Shop-led searching kept returning
+  the Merkur 34C and big-retailer listings. Sources-first produced **Henson AL13, Supply Single
+  Edge SE and Merkur 34C HD** — only one name in common, and the two new ones came from a
+  mild-razor guide that shop browsing never surfaced. The rule earns its place.
+- **The bias was caught in the act.** The source's budget beginner pick, the **Weishi Nostalgic**,
+  had to be dropped — **not on merit, but because no verified stockist carries it** (absent from
+  3,000 Maggard products checked). It is recorded in `ruled_out` saying exactly that, which is what `0005`
+  asks for: the reason a product leaves the list must be visible.
+- **Definition of Done and evidence:**
+  - [x] **Sources came before shops** — the finalists were fixed from the two Sharpologist guides
+        before any storefront was opened. Recorded in the card's `inputs.template_version`.
+  - [x] **All 6 cards validate** — `validateCard` across `index.json`: 6 PASS, 0 errors, every
+        `choose_if` pick resolving to a finalist.
+  - [x] **Page unaffected** — **on the dashboard**: 0 console errors, `scrollWidth 375` at phone
+        width, reading **"6 things we're shopping for"**. **Corrected 2026-12-01:** card pages log
+        one expected price-file 404 — see `BUGLOG.md` BUG-003.
+  - [x] **Real dates on the review sources** — Sharpologist beginners `2025-01-31` (updated
+        `2026-11-12`), mild-razor guide `2021-04-23` (updated `2026-04-06`).
+  - [❌ **corrected 2026-12-01**] Three claims on this card were **not supported by any page
+        fetched** — a paraphrase set in quote marks, a quotation found nowhere, and an unsourced
+        blade-gap figure. All three are gone; see `BUGLOG.md` BUG-005.
+  - [x] **Three stores passed the 0003 gate** — `hensonshaving.com`, `supply.co` and
+        `maggardrazors.com` each returned `/products.json` as HTTP 200 JSON, `"currency":"USD"`
+        in `/meta.json`, and a `robots.txt` with no rule against `/products.json` (51 Disallow
+        rules apiece).
+  - [❌ **withdrawn 2026-12-01**] This entry claimed *"the gate refused a store"*. **It did not.**
+        `westcoastshaving.com` has **no `/products.json` rule**; `User-agent: *` gets `Allow: /`,
+        and the project's own fetcher UA returns `can_fetch = True`. What the site does disallow
+        is **ClaudeBot, anthropic-ai, Claude-Web** site-wide, and it served a Cloudflare challenge.
+        Dropping it was right under brief §3 — the stated mechanism was wrong. See `BUGLOG.md`
+        BUG-004 and `docs/PLAN.md` Q7.
+  - [x] **A real discount, and the contrast that makes the feature worth building** — Supply SE
+        reads **$39.95 with `compare_at_price` $59.00**, a former price the store claims but nobody verified. Earlier the same day
+        `instantpot.com` read **$219.99 with `compare_at_price` also $219.99** — a sale that is
+        not one. That pair is exactly what F5's "is the sale real?" panel exists to tell apart.
+- **Files touched:** `data/cards/safety-razor.json` (new), `data/cards/index.json`, `DEVBOOK.md`
+- **Not confirmed / known limits:**
+  - **No most-credible source exists for this card.** Wirecutter lives on `nytimes.com`, which
+    **blocks this crawler outright**, and RTINGS does not cover razors. **Corrected 2026-12-01:**
+    this entry also said `consumerreports.org` returns 403. It does not — it serves **HTTP 200** to
+    the project's own declared fetcher UA. CR's barrier is a **membership wall on the scores**, and
+    CR does not cover razors anyway. See BUGLOG BUG-006. Brief §3 forbids working around either, so the card carries
+    `no_credible_testing`. **Two of the eight outlets the template names as most-credible are
+    unreachable from this setup** — the template's tier list should probably say so.
+  - **Three of the six sources are the same author.** Sharpologist is a specialist site, not a lab.
+  - **Sharpologist discloses that its Amazon, OneBlade and Supply links are affiliate**, and
+    Supply SE is both one of its picks and one of our finalists. Brief §3 says rankings must never
+    depend on affiliate status; the card flags that pick as the weakest-supported of the three.
+  - **Nobody shaved with anything.** Shave feel is personal, and the source's own reviewer reports
+    a nominally mild razor can still not suit you. **(Corrected 2026-12-01: this line originally carried a quotation that appears on no page anyone fetched - see BUGLOG BUG-005.)**
+  - **The Merkur 34C HD is out of stock** at the one verified stockist.
+  - **`data/prices/` is still empty.** Four storefronts are now cleared to be priced
+    (`atbbq.com`, `hensonshaving.com`, `supply.co`, `maggardrazors.com`) but writing a price file
+    is the fetcher's job (F5/F9), and `prices` stays `[]` in every card by the template's own rule.
+  - **None of the robots.txt results are in `data/compliance-log.json`** — that file is Camila's,
+    and the `westcoastshaving.com` refusal in particular belongs there.
+  - **The template was unchanged by this entry**, but the two things this run surfaced — the
+    unreachable most-credible outlets, and no instruction to record affiliate disclosure — were
+    fixed straight after, in template **v2**. See the entry above.
+- **Reviewer verdict:** (pending)
+
+### 2026-12-01: Three purchase cards (F8), and the first store cleared for live prices
+
+- **What changed:** Three cards added — `wet-dry-floor-cleaner`, `multi-cooker`, `slicing-knife`
+  — plus `data/cards/_TEMPLATE.json`, a fill-in skeleton that validates out of the box. All three
+  were then **corrected against sources actually read**, because the first pass cited
+  search-result summaries rather than pages. Separately, `atbbq.com` was confirmed as a Shopify
+  storefront that passes the decision 0003 gate, the first store in this project cleared to carry
+  a live price.
+- **Why:** The owner picked candidates from shop pages he had open and asked for cards from them.
+  That is store-first, the order `0005` exists to prevent, so every card records the warning in
+  its `caveats` and in its new `inputs` field. The research was **not** run through
+  `prompts/product-research.md` (F8b); these cards are not evidence that the template works.
+- **The three claims that were wrong, and how:**
+  - `multi-cooker` said Homes & Gardens picked the Instant Pot. The page says the opposite —
+    *"the Ninja Foodi is the multi-cooker I'd pick for my kitchen"*. It also compares the
+    **Pro Crisp** against the **11-in-1 SmartLid**, neither of which is a finalist here, and it
+    is dated **2022-11-26**, not recent.
+  - `multi-cooker` claimed RTINGS says it has not tested the multicooker functions. **That
+    sentence is not on the page.** The page is an air-fryer comparison against a different Ninja
+    (DZ550); the words "Ultimate Lid" appear nowhere on it.
+  - `wet-dry` called the Shark "loud" per Tom's Guide. The review calls the **self-clean cycle**
+    loud — *"this process is loud and takes about a minute"* — not the machine.
+- **Definition of Done and evidence:**
+  - [x] **Every card validates** — `validateCard` on all 5 cards in `index.json`: 5 PASS, 0 errors.
+  - [x] **Every `choose_if` pick resolves to a finalist** — checked by script across all 5 cards,
+        no mismatches.
+  - [x] **Page loads with no console errors at 375px** — Chromium over `http://localhost:8000`:
+        `CONSOLE ERRORS: (none)`, `scrollWidth 375` (no sideways scroll), dashboard reads
+        **"5 things we're shopping for"**.
+  - [x] **Sources carry real dates** — went from **0 of 21** dated to **10 of 15**: ATK
+        `2025-07-09`, Tom's Guide `2025-01-26`, RTINGS `2024-09-23`, H&G Ninja `2022-02-24`,
+        TechRadar `2022-12-18` and `2021-11-24`, H&G head-to-head `2022-11-26`.
+  - [x] **A dead link was caught** — the Hoover store URL returned **404**. `hoover.com` carries
+        Streamline **spare parts only**; `BH55400V` is absent from all **447** products in its
+        catalogue. Link removed; that finalist now has no store, stated on the card.
+  - [x] **`atbbq.com` passes the 0003 gate** — `/products.json` returns HTTP 200 JSON;
+        `robots.txt` read (HTTP 200, 4,469 bytes, **96** `Disallow` rules, **none** covering
+        `/products.json` or the knife's handle); `/meta.json` gives `"currency":"USD"`. The knife
+        reads **$87.00**, `compare_at_price` empty — no sale claimed.
+  - [x] **A sale that isn't one** — `instantpot.com` lists the Duo Crisp at **$219.99** with
+        `compare_at_price` **also $219.99**. Exactly what F5's "is the sale real?" panel is for.
+  - [x] **Cards follow the repo's store convention** — `price_policy: "link-only"` added to the
+        5 big-box store entries, matching `dinner-plates`.
+- **Files touched:** `data/cards/wet-dry-floor-cleaner.json` (new),
+  `data/cards/multi-cooker.json` (new), `data/cards/slicing-knife.json` (new),
+  `data/cards/_TEMPLATE.json` (new), `data/cards/index.json`, `DEVBOOK.md`
+- **Not confirmed / known limits:**
+  - **Consumer Reports — corrected 2026-12-01.** This entry said CR *"returns 403 to automated
+    clients"*. **Wrong**: CR serves **HTTP 200** to the project's own fetcher UA, and its
+    `robots.txt` allows the path. The pages were read on 2026-12-01 and the card rewritten. What
+    is true is that every **Overall Score sits behind membership**. Reading them also killed the
+    card's two CR claims — the Hoover is not named on CR's roundup at all, and CR's Tineco pick is
+    the **S9 Master**. See BUGLOG BUG-006.
+  - **The Shark question is now settled — answer: no.** CR's page is the **HydroVac Pro XL**, and
+    "MessMaster", "WD261" and "AW261" appear nowhere on it. CR did not test this machine.
+  - **The Hoover finalist has no store link at all** until someone supplies a working Walmart URL.
+  - **Nobody tested the 14" Mercer.** ATK tested the Renaissance 11"; AmazingRibs reviewed the
+    M23011 Millennia 11-inch. The card says so rather than borrowing their praise.
+  - **`kohls.com`, `zoro.com`, `target.com`, `bestbuy.com`, `toptenreviews.com`,
+    `outsideonline.com` and `justadadapproved.com` were never reachable** from the build
+    environment, so prices, ratings and stock on those finalists come from screenshots.
+  - **`data/prices/` is still empty.** `atbbq.com` is cleared, but writing a price file is the
+    fetcher's job (F5/F9), not a card's.
+  - **The atbbq robots.txt result is not in `data/compliance-log.json`** — that file is Camila's.
+  - **All three cards are `stage: shortlisted`** by assumption; the owner has not confirmed it.
+  - **Owner is `Rene` on all three** at his instruction, which departs from `docs/PLAN.md` Q6.
+- **Reviewer verdict:** (pending)
+
 ### 2026-11-30: "Who it's for" as flip cards with cartoon shoppers
 - **What changed:** The three example shoppers are now flip cards.
   - **Front:** a cartoon of the person, their name, age and job, and a one-line nickname: "The

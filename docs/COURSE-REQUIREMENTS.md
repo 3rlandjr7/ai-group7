@@ -46,11 +46,20 @@ showing what will go and asking; never say "all tests pass" unless they were jus
 
 From `GUIDE.md`, "What to hand in":
 
-- [ ] The repo, with a commit history of **one feature per commit**
-- [ ] `docs/PLAN.md` with the assumptions and open questions **resolved**
-- [ ] `DEVBOOK.md` with an entry for **every** feature
-- [ ] `BUGLOG.md` with **every** bug found — *finding bugs is good; hiding them isn't*
-- [ ] A short reflection: **one place where the AI was wrong, and how your process caught it**
+- [x] The repo, with a commit history of **one feature per commit**
+- [ ] `docs/PLAN.md` with the assumptions and open questions **resolved** — **Q7, Q8 and Q9 are
+      still open** (AI-crawler rules in the robots gate; whether a `most-credible` source must have
+      been read; whether `inputs` is shown to the reader)
+- [x] `DEVBOOK.md` with an entry for **every** feature — caught up 2026-12-01; the four entries for
+      the fetcher run, the Consumer Reports correction, F12 and F14 had been missed
+- [x] `BUGLOG.md` with **every** bug found — BUG-001 … BUG-009
+- [x] A short reflection — **`REFLECTION.md`**: the AI put quotation marks around a sentence no
+      source had written, on the card built to demonstrate the rule against exactly that, and a
+      fresh-chat reviewer caught it by grepping every quote against the saved pages
+
+**Still owed on process:** `AGENTS.md` requires four passes per change with a **fresh chat** for
+the Tester and Reviewer. **F12 and F14 have had neither** — both were written and tested by the
+same person. F13 (bookmarklet) is not started and is a *Nice*.
 
 > The reflection is already half-written: `docs/decisions/0003` records a case where research
 > overturned Claude's own recommendation before any code existed.
@@ -99,11 +108,17 @@ what the entry would say.
 | [0004](decisions/0004-teammate-owns-a-component.md) | Each teammate owns a UI component, not just research | 2026-11-19 |
 | [0005](decisions/0005-research-stores-judgment-not-verdicts.md) | Research stores judgment, not verdicts | 2026-11-19 |
 | [0006](decisions/0006-fetcher-design.md) | Prices fetched into their own files by a zero-dependency job | 2026-11-20 |
+| [0007](decisions/0007-avery-plans-camila-builds.md) | Avery plans the page build, Camila implements it; the per-teammate component split is dropped | 2026-11-20 |
 
 **Assumptions resolved:** A2 — plain HTML/CSS is *acceptable but not required* (2026-11-19).
 
-**Still open:** see `docs/PLAN.md` §7 — who owns which component, which products each person
-researches, and the stack choice (currently plain HTML/CSS/JS, assumed not confirmed).
+**Still open:** see `docs/PLAN.md` §7 — Q7 (should the fetcher honour AI-crawler rules in
+robots.txt), Q8 (must a `most-credible` source have been read?) and Q9 (is `inputs` shown to the
+reader?), plus the stack choice (currently plain HTML/CSS/JS, assumed not confirmed).
+
+**Closed 2026-12-01:** Q2 (component ownership — dropped by decision 0007) and Q6 (which products
+each person researches — Rene cut the outstanding F8 work; six cards stand, the six owed by Avery,
+Robert and Raul are not being written).
 
 **Closed since:** the `main` branch question (default branch moved, stray branch deleted), which
 `docs/PLAN.md` survives (rewritten for the app), app name (**Shortlist**, provisional) and the

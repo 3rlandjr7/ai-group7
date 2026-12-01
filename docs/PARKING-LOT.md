@@ -57,8 +57,9 @@ Nothing here is broken, but each would make the site clearer or kinder to use.
 
 ## Product cards still owed — 2026-11-30
 
-**Only 2 of the 8 purchase cards exist** (dinner plates, gaming keyboard), and both are Bryce's.
-Avery, Robert and Raul each still owe 2 (PLAN F8, decision 0007).
+**Closed 2026-12-01 — Rene cut the scope.** Six cards exist (Bryce 2, Rene 4). The six owed by
+Avery, Robert and Raul are **not being written**; nobody is waiting on them. See `docs/PLAN.md` Q6.
+The notes below are kept only in case the scope is ever reopened.
 - **Good picks:** Avery's 4 demo products (`docs/AVERY-WEB-DESIGN.md` §0): LG WM4000HWA washer,
   Ninja AF101 air fryer, TCL 55QM6K TV, Roborock Q7 M5+ vacuum. Research them the free way, with
   the shared template `prompts/product-research.md`, not SerpApi.
@@ -78,13 +79,14 @@ Avery, Robert and Raul each still owe 2 (PLAN F8, decision 0007).
 
 ## + button, full version — 2026-11-30
 
-The simple + button is built (`app/add.js`): questions, then a research request to paste into
-Claude. The **full** version is parked: paste Claude's answer back, `validateCard` checks it, and it
-becomes a card saved in the browser (`localStorage`).
-- **How hard:** medium, about the size of the card page. The tricky part is Claude's answer
-  matching the card format, which needs friendly "try again" messages.
-- **Needs Rene's OK and a decision record first:** browser-saved cards are a new kind of data
-  (decision 0001 says data is committed to the repo), and they'd only exist on that one browser.
+**UNPARKED and built, 2026-12-01.** Paste-back ships in `app/convert.js` + `app/add.js`: paste
+Claude's answer, `validateCard` checks it, and you get card JSON.
+
+It hands over JSON to commit **instead of saving to `localStorage`**, which is what removed the
+blocker — decision 0001 says data lives in the repo, and a browser-only card exists on one device
+and is invisible to everyone else. So no new data rule and no decision record were needed.
+The "friendly try again" messages this entry called the tricky part are the bulk of the work:
+ten malformed inputs were tried and all ten fail readably.
 
 ## Avery's platform ideas
 

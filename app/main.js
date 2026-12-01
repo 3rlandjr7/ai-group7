@@ -59,6 +59,35 @@ function route() {
 
 if (dashboard && cardMount) {
   wireAddPanel();   // the + button; listeners are delegated, so once is enough
+  wireThemeToggle();
   addEventListener('hashchange', route);
   route();
+}
+
+/* Dark mode (F14). The stylesheet already follows the OS through a media query, so this only
+ * handles the override: a viewer on a light OS who wants dark, or the reverse. The choice is a
+ * per-viewer convenience, so localStorage is the right home for it - it never needs to reach
+ * another device or the repo. Wrapped because storage throws in a private window, and the page
+ * must still work when it does. */
+export function wireThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const root = document.documentElement;
+  const osDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch { /* private window: carry on */ }
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  const paint = () => {
+    const dark = root.getAttribute('data-theme') === 'dark'
+      || (!root.hasAttribute('data-theme') && osDark());
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.textContent = dark ? 'Light' : 'Dark';
+  };
+  paint();
+  btn.addEventListener('click', () => {
+    const next = btn.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch { /* not worth failing the click over */ }
+    paint();
+  });
 }

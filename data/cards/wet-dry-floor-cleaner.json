@@ -1,0 +1,162 @@
+{
+  "slug": "wet-dry-floor-cleaner",
+  "title": "Cordless wet/dry hard floor cleaner, washes and vacuums in one pass, self-cleaning, $230-380",
+  "stage": "shortlisted",
+  "researched_on": "2026-12-01",
+  "owner": "Rene",
+  "inputs": {
+    "product": "a cordless wet/dry hard floor cleaner that washes and vacuums in the same pass",
+    "buyer": "US, sealed hard floors, wants a self-cleaning cycle, about $230-380",
+    "template_version": "none - NOT produced by prompts/product-research.md. Candidates came from store pages the owner screenshotted; sources were found afterwards, which is the store-first order the template exists to prevent."
+  },
+  "requirements": [
+    "cordless",
+    "washes and vacuums in the same pass",
+    "sealed hard floors",
+    "self-cleaning cycle",
+    "about $230-380"
+  ],
+  "no_credible_testing": "**Consumer Reports has tested this category, but not these machines.** Its roundup (read 2026-12-01) says it tested **six** combo vacuum-mops and names its top choices as the **Tineco Floor One S9 Master** and the **Shark AquaReach WD551** - **neither is a finalist here**. CR does hold rating pages for the Hoover ONEPWR Streamline and the Tineco Floor One S3, but every **Overall Score is behind membership** (\"Unlock with membership\"), so no CR score is quoted on this card. The one source read end to end for a finalist is a **hands-on magazine review** (fair tier).",
+  "sources": [
+    {
+      "name": "Tom's Guide - Shark HydroVac MessMaster review, a month of use - read 2026-12-01",
+      "tier": "fair",
+      "dated": "2025-01-26",
+      "url": "https://www.tomsguide.com/home/shark-hydrovac-messmaster-wet-dry-cordless-floor-cleaner-review"
+    },
+    {
+      "name": "Consumer Reports - Best Combo Vacuum-Mops of the Year (six models lab-tested; scores behind membership) - read 2026-12-01",
+      "tier": "most-credible",
+      "dated": "2023-12-06, updated 2026-11-30",
+      "url": "https://www.consumerreports.org/appliances/mops/best-combo-vacuum-mops-of-the-year-a2555264678"
+    },
+    {
+      "name": "Consumer Reports - Hoover ONEPWR Streamline rating page (Overall Score behind membership) - read 2026-12-01",
+      "tier": "most-credible",
+      "dated": "not stated",
+      "url": "https://www.consumerreports.org/appliances/mops/hoover-onepwr-streamline-cordless-hard-floor-wet-dry-vacuum/m412342"
+    },
+    {
+      "name": "Consumer Reports - Tineco Floor One S3 rating page (Overall Score behind membership) - read 2026-12-01",
+      "tier": "most-credible",
+      "dated": "2023-11-21, updated 2026-10-30",
+      "url": "https://www.consumerreports.org/appliances/mops/tineco-floor-one-s3-smart-wet-dry-vacuum-cleaner/m412091/"
+    },
+    {
+      "name": "Consumer Reports - Shark HydroVac Pro XL rating page - a DIFFERENT Shark from the finalist here - read 2026-12-01",
+      "tier": "most-credible",
+      "dated": "2023-11-21, updated 2026-10-30",
+      "url": "https://www.consumerreports.org/appliances/mops/shark-hydrovac-pro-xl-cordless/m412088/"
+    }
+  ],
+  "finalists": [
+    {
+      "name": "Shark HydroVac MessMaster (WD261)",
+      "why": "**The only finalist whose review was actually read.** Tom's Guide, after a month of use: \"Out of all the wet and dry floor cleaners I've tested, the Shark HydroVac MessMaster has been my favorite to use\" — and the only one rated for **area rugs**",
+      "specs": {
+        "cleaning_path": "9.3 inches",
+        "bin_capacity": "0.38 gallons",
+        "weight": "8.46 lb",
+        "surfaces": "hard floors and area rugs",
+        "brush_roll_shutoff": "no",
+        "pet": "yes"
+      },
+      "notes": [
+        "Tom's Guide: \"it works well on all hard floor types with minimal effort\", and is \"a powerful beast without being taxing on battery\"",
+        "**The self-clean cycle is the loud part**, not the machine: Tom's Guide says \"this process is loud and takes about a minute\" once docked",
+        "Tom's Guide listed it at **$249** at the time of writing (January 2025)",
+        "**Runtime claims disagree** across sources — roughly 20 to 35 minutes. Nobody here timed it, and Tom's Guide gives no figure",
+        "Specs come from the **Best Buy listing screenshotted**; bestbuy.com could not be reached to confirm"
+      ],
+      "stores": [
+        {
+          "host": "bestbuy.com",
+          "url": "https://www.bestbuy.com/site/product/6582327.p",
+          "price_policy": "link-only"
+        }
+      ]
+    },
+    {
+      "name": "Hoover ONEPWR Streamline (BH55400V)",
+      "why": "Consumer Reports keeps a **rating page** for the ONEPWR Streamline, so it is a machine CR has looked at - but its **score is behind membership** and CR's published top picks are other models",
+      "specs": {
+        "runtime": "up to 30 minutes (manufacturer claim, unverified)",
+        "tanks": "dual — clean and dirty water kept separate",
+        "self_cleaning": "yes, foot-pedal cycle once docked",
+        "display": "LCD",
+        "extras": "Boost Mode, edge cleaning, LED headlights",
+        "surfaces": "sealed hard floors — hardwood, tile, luxury vinyl"
+      },
+      "notes": [
+        "**No working store link yet.** hoover.com sells Streamline **spare parts only** - the BH55400V machine is **not among its 447 products** (checked 2026-12-01), and the product page we had returned **404**",
+        "**Out of stock** at Walmart when screenshotted on 2026-12-01, **4.1 from 79 ratings**. Walmart's price is **not republished here** (decision 0003)",
+        "Walmart listings were seen at **several different prices on the same day** - check before buying. The figures are **not republished here** (decision 0003)",
+        "**CR's rating page does not state the model number**, so whether CR rated this exact BH55400V is unconfirmed"
+      ],
+      "stores": []
+    },
+    {
+      "name": "Tineco FLOOR ONE S3",
+      "why": "Consumer Reports keeps a **rating page** for the Floor One S3 - score behind membership - and it is the **cheapest** of the three",
+      "specs": {
+        "surfaces": "sealed hard floors",
+        "self_cleaning": "yes — mops, vacuums and cleans itself in one pass",
+        "sold_by": "Tineco, shipped through Target"
+      },
+      "notes": [
+        "**Out of stock** at Target when screenshotted on 2026-12-01, **310 ratings**",
+        "Target showed a sale price against a higher **'regular' price**. That is the store's own claim, **nobody verified** it ever sold at that price, and neither figure is republished here (decision 0003)",
+        "The **S3 Extreme** is a different, pricier variant — not this one",
+        "target.com could not be reached to confirm any of this",
+        "**CR's published Tineco pick is the Floor One S9 Master**, a different and pricier machine - not this S3"
+      ],
+      "stores": [
+        {
+          "host": "target.com",
+          "url": "https://www.target.com/p/tineco-floor-one-s3-blue/-/A-1012141316",
+          "price_policy": "link-only"
+        }
+      ]
+    }
+  ],
+  "choose_if": [
+    {
+      "condition": "you have **area rugs** as well as hard floors",
+      "pick": "Shark HydroVac MessMaster (WD261)"
+    },
+    {
+      "condition": "you are **replacing a mop for a whole house**, not one room",
+      "pick": "Hoover ONEPWR Streamline (BH55400V)"
+    },
+    {
+      "condition": "you are spending **under $250**",
+      "pick": "Tineco FLOOR ONE S3"
+    }
+  ],
+  "default_pick": "Shark HydroVac MessMaster (WD261)",
+  "ruled_out": [
+    {
+      "name": "Shark HydroVac AW261",
+      "why": "reported to be the **same machine in another colour, minus the LED headlights** — unverified"
+    },
+    {
+      "name": "Hoover Streamline FH46011V",
+      "why": "**corded** — this card is cordless only"
+    },
+    {
+      "name": "Tineco Floor One S3 Extreme",
+      "why": "a **pricier variant**; the plain S3 is the one CR is said to list"
+    }
+  ],
+  "caveats": [
+    "**US buyer**: prices and stock differ elsewhere.",
+    "**No prices are stored.** Walmart, Best Buy and Target are linked without prices on purpose (decision 0003) - none publishes an open price API.",
+    "**Corrected 2026-12-01.** An earlier version of this card said Consumer Reports rated the Hoover its **highest scorer** and the Tineco S3 a **top performer**. Both came from search-result summaries. Reading CR directly shows the Hoover **is not named on the roundup at all**, and CR's Tineco pick is the **S9 Master**. Those claims are withdrawn.",
+    "**The Shark question is settled, and the answer is no.** CR's page is the **HydroVac Pro XL**; the words \"MessMaster\", \"WD261\" and \"AW261\" appear nowhere on it. **CR did not test this machine.**",
+    "**CR's own top picks are not on this shortlist** - the Tineco Floor One S9 Master and Shark AquaReach WD551. That is what store-first research costs: the lab's actual picks never entered the running.",
+    "**No CR score is quoted** because every Overall Score needs a membership. A teammate with one should fill them in.",
+    "**All three were out of stock** at the stores screenshotted on 2026-12-01.",
+    "**Order warning (decision 0005):** these three came from **store pages first**, not from a source table first."
+  ],
+  "prices": []
+}

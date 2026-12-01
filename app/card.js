@@ -119,9 +119,16 @@ function priceRows(card, prices) {
   // option", which is a lie (decision 0005). Link comes from the card, since a failed row may not
   // carry a URL.
   const unpriced = [];
-  for (const f of card.finalists) for (const s of f.stores || []) {
-    const host = s.host || hostOf(s.url);
-    if (!priced.some(p => p.finalist === f.name && p.store === host)) unpriced.push({ finalist: f.name, store: host, url: s.url });
+  for (const f of card.finalists) {
+    let hasRow = priced.some(p => p.finalist === f.name);
+    for (const s of f.stores || []) {
+      const host = s.host || hostOf(s.url);
+      if (!priced.some(p => p.finalist === f.name && p.store === host)) { unpriced.push({ finalist: f.name, store: host, url: s.url }); hasRow = true; }
+    }
+    // A finalist with NO store at all used to emit no row and disappear from the table, which is
+    // worse than the blank cell 0005 forbids: the reader never learns the product exists. Give it
+    // a row that says plainly there is nowhere to buy it yet. `store: null` marks that case.
+    if (!hasRow) unpriced.push({ finalist: f.name, store: null, url: null });
   }
   return { priced, unpriced };
 }
@@ -142,7 +149,9 @@ function pricesSection(card, prices) {
   const unpricedHtml = unpriced.map(u => `
     <tr class="unpriced">
       <td data-label="Product">${escapeHtml(u.finalist)}</td>
-      <td data-label="Price" colspan="3">price not shown — <a href="${escapeHtml(u.url)}" rel="noopener" target="_blank">see at ${escapeHtml(u.store)} →</a></td>
+      <td data-label="Price" colspan="3">${u.store
+        ? `price not shown — <a href="${escapeHtml(u.url)}" rel="noopener" target="_blank">see at ${escapeHtml(u.store)} →</a>`
+        : 'price not shown — no store link for this one yet'}</td>
     </tr>`).join('');
   const notes = [];
   if (unpriced.length) notes.push(`<strong>${MESSAGES.titles.noPrice}:</strong> ${MESSAGES.empty.noPrice} We only show prices from stores that publish them openly; others are linked instead.`);
@@ -167,7 +176,10 @@ export function shareText(card, prices) {
   card.finalists.forEach((f, i) => {
     const best = priced.find(p => p.finalist === f.name);
     lines.push(`${i + 1}. ${f.name}`);
-    lines.push(best ? `- ${best.from_price ? 'from ' : ''}${money(best.price, best.currency)} at ${best.store}` : `- price not shown, see ${(f.stores || []).map(s => s.host || hostOf(s.url)).join(' / ')}`);
+    const where = (f.stores || []).map(s => s.host || hostOf(s.url)).join(' / ');
+    // Without the `where` guard this read "- price not shown, see " with nothing after it, so a
+    // pasted message looked truncated (F6 requires it to read complete).
+    lines.push(best ? `- ${best.from_price ? 'from ' : ''}${money(best.price, best.currency)} at ${best.store}` : (where ? `- price not shown, see ${where}` : `- price not shown, no store link yet`));
   });
   const picks = (card.choose_if || []).map(b => `Get ${num(b.pick) || b.pick} if ${plain(b.condition)}.`);
   if (card.default_pick) picks.push(`Not sure? Get ${num(card.default_pick) || card.default_pick}.`);

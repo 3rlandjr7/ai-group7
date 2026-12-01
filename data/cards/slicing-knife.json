@@ -1,0 +1,122 @@
+{
+  "slug": "slicing-knife",
+  "title": "Granton-edge slicing knife for roasts and brisket, 12-14 inch, $40-90",
+  "stage": "shortlisted",
+  "researched_on": "2026-12-01",
+  "owner": "Rene",
+  "inputs": {
+    "product": "a Granton-edge slicing knife for roasts and brisket",
+    "buyer": "US, 12-14 inch blade, under about $90",
+    "template_version": "none - NOT produced by prompts/product-research.md. Store-first, same as above."
+  },
+  "requirements": [
+    "Granton (hollow-ground) edge so slices release instead of sticking",
+    "12-14 inch blade",
+    "handles whole roasts and brisket",
+    "under about $90"
+  ],
+  "sources": [
+    {
+      "name": "America's Test Kitchen — The Best Slicing Knives (equipment test, Hannah Crowley & Miye Bromberg) — read 2026-12-01",
+      "tier": "most-credible",
+      "dated": "2025-07-09",
+      "url": "https://www.americastestkitchen.com/equipment-reviews/2745-the-best-slicing-knives"
+    },
+    {
+      "name": "AmazingRibs — Mercer Culinary Granton Edge Slicing Knife review (the M23011 Millennia 11-inch) — read 2026-12-01",
+      "tier": "fair",
+      "dated": "2019-03-08, updated 2026-07-09",
+      "url": "https://amazingribs.com/best-brisket-slicing-knife-review/"
+    },
+    {
+      "name": "All Things Barbecue — Victorinox 12\" Granton product data (open Shopify product JSON) — read 2026-12-01",
+      "tier": "fair",
+      "dated": "2026-12-01",
+      "url": "https://www.atbbq.com/products/victorinox-12-inch-granton-edge-slicing-knife"
+    }
+  ],
+  "finalists": [
+    {
+      "name": "Victorinox 12\" Granton Edge Slicing Knife",
+      "why": "**America's Test Kitchen's Top Pick and Winner** — \"Every slice is perfect,\" said one tester, and it was ATK's previous winner too",
+      "specs": {
+        "blade": "12 in, Granton (hollow-ground) edge",
+        "blade_height": "1.5 in",
+        "spine_thickness": "2.8 mm",
+        "weight": "11.3 oz",
+        "handle": "Fibrox",
+        "store_sku": "12021136 at All Things Barbecue"
+      },
+      "notes": [
+        "ATK: its blade was **\"long and tall enough to tackle large pieces of meat easily\"**",
+        "**ATK's full name for it** is the Victorinox Swiss Army Fibrox 12\" Granton Edge Slicing/Carving Knife — the same knife this listing sells",
+        "**$87.00** at All Things Barbecue on 2026-12-01, with **no \"was\" price claimed** — the store's own product data shows no discount",
+        "**9 reviews, 5 stars** on the All Things Barbecue listing"
+      ],
+      "stores": [
+        {
+          "host": "atbbq.com",
+          "url": "https://www.atbbq.com/products/victorinox-12-inch-granton-edge-slicing-knife"
+        }
+      ]
+    },
+    {
+      "name": "Mercer Culinary Millennia M13914, 14\" Granton",
+      "why": "**The budget alternative**, at roughly half the price, with **2 inches more blade** for whole briskets — but see the warning below: no reviewer tested this exact model",
+      "specs": {
+        "blade": "14 in, Granton edge",
+        "steel": "stamped high-carbon stainless",
+        "handle": "black Santoprene with a finger guard",
+        "certification": "NSF",
+        "model": "M13914 (Zoro item G2660953)"
+      },
+      "notes": [
+        "**Nobody tested this knife.** ATK tested the **Mercer Renaissance 11\"**; AmazingRibs reviewed the **Mercer M23011 Millennia 11-inch**. Neither is the M13914",
+        "ATK on the 11\" Mercer it did test: \"we wish the blade were a touch longer\" — which is the one point in this 14\"'s favour",
+        "AmazingRibs on the Mercer Granton edge: it **\"creates air pockets that ensure that the meat won't stick to the blade as you slice\"**",
+        "**Price moves a lot by seller** — the Zoro and restaurant-supply figures seen are **not republished here** (zoro.com is link-only under decision 0003), and zoro.com could not be reached to verify any of them",
+        "**0 ratings** on the Zoro listing"
+      ],
+      "stores": [
+        {
+          "host": "zoro.com",
+          "url": "https://zoro.com/mercer-cutlery-slicer-14-in-m13914/i/G2660953",
+          "price_policy": "link-only"
+        }
+      ]
+    }
+  ],
+  "choose_if": [
+    {
+      "condition": "you regularly slice **whole briskets**",
+      "pick": "Mercer Culinary Millennia M13914, 14\" Granton"
+    },
+    {
+      "condition": "this will be your **only** slicing knife",
+      "pick": "Victorinox 12\" Granton Edge Slicing Knife"
+    }
+  ],
+  "default_pick": "Victorinox 12\" Granton Edge Slicing Knife",
+  "ruled_out": [
+    {
+      "name": "Mercer Renaissance 11\" Granton",
+      "why": "the Mercer **ATK actually tested** — but ATK wished it were **longer**"
+    },
+    {
+      "name": "Mercer M23011 Millennia 11-inch",
+      "why": "the Mercer **AmazingRibs reviewed** — again **11 in**, short for a whole brisket"
+    },
+    {
+      "name": "Victorinox 14\" Granton (5.4723.36)",
+      "why": "same maker, longer — but **not the length ATK tested**"
+    }
+  ],
+  "caveats": [
+    "**US buyer**: prices and stock differ elsewhere.",
+    "**The 14\" Mercer here is a brand-level guess, not a tested pick.** The two Mercers reviewers tested were both **11 inch** and different models.",
+    "**atbbq.com publishes open Shopify product JSON and its robots.txt allows it** (checked 2026-12-01: 96 Disallow rules, none covering /products.json or this product). Store currency is **USD**. Under decision 0003 this store **may carry a live price** — the first in this project that can. Wiring it into data/prices/ is the fetcher's job, not this card's.",
+    "**zoro.com was not reachable** from the build environment, so the Mercer's price, rating and specs come from the screenshot and search results, **not from the page**.",
+    "**Order warning (decision 0005):** both candidates came from **store pages first**. ATK's coverage was found afterwards and happens to back the Victorinox."
+  ],
+  "prices": []
+}

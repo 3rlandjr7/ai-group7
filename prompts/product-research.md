@@ -1,6 +1,8 @@
 # The shared research template
 
-**Template version 1 — 2026-11-20.** Everyone uses this one. Don't write your own.
+**Template version 2 — 2026-12-01.** Everyone uses this one. Don't write your own.
+(v2 adds the **Read?** column and the **affiliate** rule in Step 1, after the first real run of
+this template — `data/cards/safety-razor.json` — hit both problems. See `DEVBOOK.md`.)
 
 Eight purchase cards are being written by four people. If each person invents their own prompt,
 the cards come back in eight shapes with eight different standards of evidence, and nothing can
@@ -38,7 +40,7 @@ STEP 1 — SOURCES FIRST. Do this before you look at a single shop.
 
 Find at least 3 sources about this product category. Give me a table:
 
-| Source | What kind | Tier | Dated | Link |
+| Source | What kind | Tier | Dated | Read? | Link |
 
 - "Tier" must be exactly one of these three words:
     most-credible   CPSC, Health Canada, Consumer Reports, Which?, RTINGS, Wirecutter,
@@ -49,6 +51,24 @@ Find at least 3 sources about this product category. Give me a table:
   of those, leave it out and say you did.
 - "Dated" is the date the source itself shows. If it shows none, write exactly: not stated.
   Do not guess a date and do not infer one.
+- "Read?" is the most important column. Write exactly one of:
+    read        you opened the page and read it
+    not read    you could not open it, it was paywalled, or you are going on a search-result
+                summary, a snippet, or something you already knew
+  A "not read" source may still be listed — but you may NOT quote it, and you may NOT take a
+  verdict, score or ranking from it. Say in one line why it could not be read.
+- Two outlets in the most-credible list are usually NOT openable, so watch for this:
+  **Consumer Reports** puts its scores behind membership (it answered a default curl client with
+  403 but this project's own fetcher UA with 200, so treat a block you see from one client as a
+  property of that client, not of the site), and **Wirecutter** sits on nytimes.com, which blocks
+  this crawler outright. If Claude tells you what either of
+  them concluded, it is repeating a rumour, not reading them. Either open it yourself in a
+  browser and say so, or mark it "not read". The same goes for anything else you were only shown
+  a summary of.
+- If a source discloses that its links are affiliate, write "affiliate" in the "What kind"
+  column and name which products the disclosure covers. A finalist whose only support is an
+  affiliate-linked pick is the weakest-supported one on your list, and must be labelled that way
+  on the card. Brief §3: rankings must never depend on affiliate status.
 - If no credible outlet has tested this category at all, say so in one line and use manufacturer
   specs plus clearly-labelled owner reviews. Do not promote a retailer page to "most-credible"
   to fill the gap.
@@ -133,7 +153,7 @@ OUTPUT FORMAT — give me exactly these headings, in this order
 
 ## Title            (one line: what this card is about)
 ## Researched on    (today's date, YYYY-MM-DD)
-## Inputs           (the PRODUCT and BUYER lines above, plus: template version 1)
+## Inputs           (the PRODUCT and BUYER lines above, plus: template version 2)
 ## Sources          (the Step 1 table)
 ## Finalists        (name + the one-line why, each with its stores and links)
 ## Choose X if      (the Step 4 lines, or the default)
@@ -151,7 +171,7 @@ The headings above map one-to-one onto `app/schema.js`, so conversion is mechani
 | Title | `title` | |
 | Researched on | `researched_on` | |
 | Inputs | `inputs` | Not validated, and not in the FORBIDDEN list, so it stores as-is with no schema change |
-| Sources | `sources[]` | `name`, `tier`, `dated`, `url`. Tier slugs match already — the template asks for the exact three the validator accepts |
+| Sources | `sources[]` | `name`, `tier`, `dated`, `url`. Tier slugs match already — the template asks for the exact three the validator accepts. Put **"— NOT READ, <why>"** at the end of the `name` for any source marked *not read*, and **"(affiliate)"** for any that discloses affiliate links: both must stay visible to the reader |
 | Finalists | `finalists[]` | `name`, `why`, `stores[]` (`host`, `url`, and `price_policy: "link-only"` for Amazon, Best Buy, Walmart and Target — decision 0003) |
 | Choose X if | `choose_if[]` | `condition` + `pick`; **`pick` must string-match a finalist's `name` exactly** or the card fails |
 | What I could not check | `caveats[]` | one string per gap |
