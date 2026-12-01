@@ -41,6 +41,70 @@ the app without asking you.
 ---
 
 ## Entries
+
+### 2026-12-01: First card actually run through the shared template (F8b's real test)
+
+- **What changed:** `data/cards/safety-razor.json` — the **first card produced by
+  `prompts/product-research.md`** rather than converted from store browsing. Its own DEVBOOK entry
+  (2026-11-20) said *"the template has not yet produced a card… The first teammate to run it is
+  the real test."* This is that run. Three new storefronts cleared the decision 0003 gate; a
+  fourth was refused by it.
+- **Why:** The three cards added earlier the same day were researched **store-first** from shop
+  pages the owner had open — the exact habit `0005` exists to stop. Running one product the other
+  way round is the only way to find out whether the ordering rule changes the answer, and whether
+  the template works at all.
+- **Did sources-first change the shortlist? Yes, completely.** Shop-led searching kept returning
+  the Merkur 34C and big-retailer listings. Sources-first produced **Henson AL13, Supply Single
+  Edge SE and Merkur 34C HD** — only one name in common, and the two new ones came from a
+  mild-razor guide that shop browsing never surfaced. The rule earns its place.
+- **The bias was caught in the act.** The source's budget beginner pick, the **Weishi Nostalgic**,
+  had to be dropped — **not on merit, but because no verified stockist carries it** (absent from
+  1,500 Maggard products). It is recorded in `ruled_out` saying exactly that, which is what `0005`
+  asks for: the reason a product leaves the list must be visible.
+- **Definition of Done and evidence:**
+  - [x] **Sources came before shops** — the finalists were fixed from the two Sharpologist guides
+        before any storefront was opened. Recorded in the card's `inputs.template_version`.
+  - [x] **All 6 cards validate** — `validateCard` across `index.json`: 6 PASS, 0 errors, every
+        `choose_if` pick resolving to a finalist.
+  - [x] **Page unaffected** — 0 console errors, `scrollWidth 375` at phone width, dashboard reads
+        **"6 things we're shopping for"**.
+  - [x] **Real dates on the review sources** — Sharpologist beginners `2025-01-31` (updated
+        `2026-11-12`), mild-razor guide `2021-04-23` (updated `2026-04-06`).
+  - [x] **Three stores passed the 0003 gate** — `hensonshaving.com`, `supply.co` and
+        `maggardrazors.com` each returned `/products.json` as HTTP 200 JSON, `"currency":"USD"`
+        in `/meta.json`, and a `robots.txt` with no rule against `/products.json` (51 Disallow
+        rules apiece).
+  - [x] **The gate refused a store** — `westcoastshaving.com` **disallows `/products.json`** in
+        robots.txt and returns 403 on `/meta.json`. It is **not linked or priced** in the card.
+        First time the robots gate has actually rejected anything.
+  - [x] **A real discount, and the contrast that makes the feature worth building** — Supply SE
+        reads **$39.95 with `compare_at_price` $59.00**, a genuine markdown. Earlier the same day
+        `instantpot.com` read **$219.99 with `compare_at_price` also $219.99** — a sale that is
+        not one. That pair is exactly what F5's "is the sale real?" panel exists to tell apart.
+- **Files touched:** `data/cards/safety-razor.json` (new), `data/cards/index.json`, `DEVBOOK.md`
+- **Not confirmed / known limits:**
+  - **No most-credible source exists for this card, and that is structural.** Wirecutter lives on
+    `nytimes.com`, which **blocks this crawler outright**; `consumerreports.org` returns **403**;
+    RTINGS does not cover razors. Brief §3 forbids working around either, so the card carries
+    `no_credible_testing`. **Two of the eight outlets the template names as most-credible are
+    unreachable from this setup** — the template's tier list should probably say so.
+  - **Three of the six sources are the same author.** Sharpologist is a specialist site, not a lab.
+  - **Sharpologist discloses that its Amazon, OneBlade and Supply links are affiliate**, and
+    Supply SE is both one of its picks and one of our finalists. Brief §3 says rankings must never
+    depend on affiliate status; the card flags that pick as the weakest-supported of the three.
+  - **Nobody shaved with anything.** Shave feel is personal, and the source's own reviewer reports
+    a nominally mild razor being *"too aggressive for my skin"*.
+  - **The Merkur 34C HD is out of stock** at the one verified stockist.
+  - **`data/prices/` is still empty.** Four storefronts are now cleared to be priced
+    (`atbbq.com`, `hensonshaving.com`, `supply.co`, `maggardrazors.com`) but writing a price file
+    is the fetcher's job (F5/F9), and `prices` stays `[]` in every card by the template's own rule.
+  - **None of the robots.txt results are in `data/compliance-log.json`** — that file is Camila's,
+    and the `westcoastshaving.com` refusal in particular belongs there.
+  - **The template itself is unchanged.** Running it surfaced two things worth fixing — the
+    unreachable most-credible outlets, and no instruction to record affiliate disclosure — but
+    editing `prompts/product-research.md` is a separate change, not this one.
+- **Reviewer verdict:** (pending)
+
 ### 2026-12-01: Three purchase cards (F8), and the first store cleared for live prices
 
 - **What changed:** Three cards added — `wet-dry-floor-cleaner`, `multi-cooker`, `slicing-knife`

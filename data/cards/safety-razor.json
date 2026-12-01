@@ -1,0 +1,107 @@
+{
+  "slug": "safety-razor",
+  "title": "Safety razor for a beginner, single blade, mild, under $100",
+  "stage": "shortlisted",
+  "researched_on": "2026-12-01",
+  "owner": "Rene",
+  "inputs": {
+    "product": "a safety razor for a beginner",
+    "buyer": "US, new to traditional wet shaving, wants something forgiving, under $100, new only",
+    "template_version": "1 - produced by prompts/product-research.md, sources-first. The PRODUCT and BUYER lines come from docs/BRIEF.md 10 (\"single-blade, < $100, new only\"); no shop page was opened until the finalists were already fixed."
+  },
+  "requirements": [
+    "single blade, not a multi-blade cartridge",
+    "mild / forgiving for someone learning technique",
+    "new, not vintage",
+    "under $100"
+  ],
+  "no_credible_testing": "**No top-tier lab has tested safety razors, and the two that might have are unreachable.** Wirecutter sits on `nytimes.com`, which **blocks this crawler outright**; `consumerreports.org` returns **403** to automated clients; RTINGS does not cover razors. Brief 3 says not to work around a site that blocks fetching, so none was. Every source below is a **specialist shaving publication** (fair tier) - one author's long experience, not controlled testing. **Nobody here shaved with any of these.**",
+  "sources": [
+    { "name": "Sharpologist - Best Safety Razors for Beginners (specialist shaving site) - read 2026-12-01", "tier": "fair", "dated": "2025-01-31, updated 2026-11-12", "url": "https://sharpologist.com/best-safety-razor-beginners/" },
+    { "name": "Sharpologist - What Is The Best Mild Safety Razor? - read 2026-12-01", "tier": "fair", "dated": "2021-04-23, updated 2026-04-06", "url": "https://sharpologist.com/best-mild-safety-razor/" },
+    { "name": "Sharpologist - The Art and Science of Safety Razor Head Design (blade gap and exposure) - read 2026-12-01", "tier": "fair", "dated": "not stated", "url": "https://sharpologist.com/the-art-and-science-of-safety-razor-head-design/" },
+    { "name": "Henson Shaving - AL13 product data (open Shopify product JSON, USD) - read 2026-12-01", "tier": "fair", "dated": "2026-12-01", "url": "https://hensonshaving.com/products/henson-al13-in-aircraft-aluminum" },
+    { "name": "Supply - The Single Edge SE product data (open Shopify product JSON, USD) - read 2026-12-01", "tier": "fair", "dated": "2026-12-01", "url": "https://supply.co/products/the-single-edge-se" },
+    { "name": "Maggard Razors - Merkur 34C HD product data (open Shopify product JSON, USD) - read 2026-12-01", "tier": "fair", "dated": "2026-12-01", "url": "https://maggardrazors.com/products/merkur-34c-hd-matte-chrome-heavy-duty-closed-comb-de-safety-razor" }
+  ],
+  "finalists": [
+    {
+      "name": "Henson AL13",
+      "why": "**The only razor on both Sharpologist lists** - its beginner guide and its mild-razor guide - and the one it points to for skin that reacts",
+      "specs": {
+        "type": "double edge, three piece",
+        "material": "aircraft aluminium",
+        "blade_gap": "0.68 mm (reported)",
+        "made_since": "2022",
+        "colours": "aircraft aluminium, jet black, copper, tan, steel blue; AL13-M variants too"
+      },
+      "notes": [
+        "Sharpologist: *\"Although made from lightweight aluminum most users find the build fit-and-finish of this three piece\"* razor excellent, and it has **\"garnered a significant following\"** since 2022",
+        "A second guide calls it the **most extreme sensitive-skin design** of the group, on blade gap",
+        "**$89.00** direct from Henson on 2026-12-01, **in stock**, **no \"was\" price claimed** (the Canada Red colour is $90.00)",
+        "**Blade gap is not the whole story** - Sharpologist warns gap *\"should not be taken as the sole indication of aggressiveness\"*; exposure, bar design and technique all count"
+      ],
+      "stores": [
+        { "host": "hensonshaving.com", "url": "https://hensonshaving.com/products/henson-al13-in-aircraft-aluminum" }
+      ]
+    },
+    {
+      "name": "Supply Single Edge SE",
+      "why": "**Sharpologist's mild single-edge pick** - *\"I find the Supply SE razor to be forgiving\"* - and the **cheapest** way into traditional shaving here",
+      "specs": {
+        "type": "single edge (injector-style)",
+        "blades": "Supply's own Black Label blades, $8.00 a pack from the same store",
+        "listed_as": "The Single Edge SE"
+      },
+      "notes": [
+        "**$39.95** on 2026-12-01, **in stock** - and the store's own data lists a **\"was\" price of $59.00**, so this discount **is real**, unlike many",
+        "**Proprietary blades.** It does not take standard double-edge blades, so you buy refills from Supply",
+        "**Affiliate warning:** Sharpologist states plainly that its *\"Supply links are affiliate\"*. Brief 3 says rankings must never depend on affiliate status, so treat this pick as the **weakest-supported** of the three"
+      ],
+      "stores": [
+        { "host": "supply.co", "url": "https://supply.co/products/the-single-edge-se" }
+      ]
+    },
+    {
+      "name": "Merkur 34C HD",
+      "why": "**The default of the old-school wet-shaving world** - Sharpologist calls it *\"often the first choice for many men who are exploring traditional wet shaving\"*",
+      "specs": {
+        "type": "double edge, two piece, closed comb",
+        "finish": "matte chrome, heavy duty",
+        "blades": "any standard double-edge blade"
+      },
+      "notes": [
+        "Sharpologist groups it under designs that are **\"conventional wisdom\" for beginners**, while noting a **fussier blade-changing design** than the newer razors",
+        "**$55.00** at Maggard Razors on 2026-12-01, with **no \"was\" price** - but **out of stock** there",
+        "Second-hand reports say Wirecutter has rated it highly for years. **We could not check that** - see the testing note above"
+      ],
+      "stores": [
+        { "host": "maggardrazors.com", "url": "https://maggardrazors.com/products/merkur-34c-hd-matte-chrome-heavy-duty-closed-comb-de-safety-razor" }
+      ]
+    }
+  ],
+  "choose_if": [
+    { "condition": "you get **razor burn or ingrown hairs** from your current razor", "pick": "Henson AL13" },
+    { "condition": "you are **trying traditional shaving for the first time** and don't want to spend much on finding out", "pick": "Supply Single Edge SE" },
+    { "condition": "you **travel often** and may have to buy blades wherever you are", "pick": "Merkur 34C HD" }
+  ],
+  "default_pick": "Henson AL13",
+  "ruled_out": [
+    { "name": "Weishi Nostalgic", "why": "**Named by the source as the budget beginner pick, but dropped for a reason that has nothing to do with merit** - no verified stockist carries it (absent from 1,500 Maggard products). This is the availability bias decision 0005 warns about, caught in the act" },
+    { "name": "Feather AS-D2", "why": "on Sharpologist's mild list, but **well over $100**" },
+    { "name": "Tatara Masamune", "why": "mild (0.63 mm gap, -0.13 mm exposure) but **over budget**" },
+    { "name": "OneBlade", "why": "named for beginners, but Sharpologist discloses its **OneBlade links are affiliate** and no independent test was found" },
+    { "name": "King C. Gillette", "why": "cheapest of all, but only **roundup-blog coverage**, no specialist test" }
+  ],
+  "caveats": [
+    "**US buyer**: prices and stock differ elsewhere.",
+    "**Every source is one publication.** Sharpologist is a long-running specialist site, but these are **opinion pieces built on years of use, not controlled testing**, and three of the six sources are the same author.",
+    "**Affiliate disclosure matters here.** Sharpologist states its **Amazon, OneBlade and Supply links are affiliate** - and Supply SE is both one of its picks and one of these finalists.",
+    "**One finalist is out of stock**: the Merkur 34C HD at Maggard on 2026-12-01.",
+    "**Weishi Nostalgic was lost to availability, not merit** - see ruled_out. If someone finds a stockist that publishes open product data, it should come back as a finalist.",
+    "**westcoastshaving.com was refused on purpose**: its robots.txt **disallows `/products.json`**, so decision 0003's gate rules it out as a price source. It is not linked here.",
+    "**Nobody here shaved with any of these**, and shave feel is personal - Sharpologist's own reviewer notes a razor rated mild *\"was too aggressive for my skin\"*.",
+    "**Order note (decision 0005):** unlike the other cards in this repo, this one went **sources-first**. The finalists were fixed from the Sharpologist guides **before any shop was opened**."
+  ],
+  "prices": []
+}
