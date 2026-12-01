@@ -99,3 +99,20 @@ export function wireThemeToggle() {
     paint();
   });
 }
+
+/* A link to #about or #features now points INSIDE a collapsed <details> (decision 0009). Chrome
+ * opens the section automatically when you navigate to a fragment inside it, but that behaviour is
+ * not universal and could not be tested here on Safari. Three lines of insurance beat a nav link
+ * that silently does nothing on someone's phone. */
+function openPitchForHash() {
+  const id = location.hash.slice(1);
+  if (!id) return;
+  const target = document.getElementById(id);
+  const wrap = target?.closest('details.pitch');
+  if (wrap && !wrap.open) {
+    wrap.open = true;
+    target.scrollIntoView({ block: 'start' });
+  }
+}
+addEventListener('hashchange', openPitchForHash);
+addEventListener('load', openPitchForHash);

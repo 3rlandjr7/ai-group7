@@ -32,16 +32,30 @@
   </header>
 
   <main>
-    <!-- Intro first, so a visitor learns what Shortlist is before seeing the cards. -->
-    <div data-include="sections/hero.html"></div>
+    <!-- Tool first (decision 0009). The pitch used to run before the cards and never collapsed, so
+         62% of a 3,801px page was first-visit marketing a returning user scrolled past every time.
+         One line keeps the pitch for a stranger; the long version is one click away, below. -->
+    <p class="slim-hero">
+      <strong>Shortlist</strong> narrows a purchase to 2 or 3 finalists and compares prices.
+      <a href="#about">New here? How it works &rarr;</a>
+    </p>
 
     <!-- Dashboard (F7): every purchase card under its stage. Drawn by app/dashboard.js. -->
     <section id="dashboard" aria-live="polite"></section>
     <!-- One purchase card (F3–F6, Avery's design), shown for #card/<slug>. Drawn by app/card.js. -->
     <section id="card" aria-live="polite"></section>
 
-    <div data-include="sections/about.html"></div>
-    <div data-include="sections/features.html"></div>
+    <!-- The pitch, kept in full but folded away. <details> because it needs no JS and stays
+         readable with scripts off; the content is still in the HTML for search engines. -->
+    <details class="pitch" id="about-wrap">
+      <summary>Why Shortlist exists</summary>
+      <div data-include="sections/hero.html"></div>
+      <div data-include="sections/about.html"></div>
+    </details>
+    <details class="pitch" id="features-wrap">
+      <summary>What Shortlist does, and how we compare</summary>
+      <div data-include="sections/features.html"></div>
+    </details>
     <!-- Contact was removed 2026-11-30 (team decision): no owner and nothing to put in it. -->
   </main>
 
