@@ -1,8 +1,9 @@
 # The shared research template
 
-**Template version 2 — 2026-12-01.** Everyone uses this one. Don't write your own.
-(v2 adds the **Read?** column and the **affiliate** rule in Step 1, after the first real run of
-this template — `data/cards/safety-razor.json` — hit both problems. See `DEVBOOK.md`.)
+**Template version 3 — 2026-12-01.** Everyone uses this one. Don't write your own.
+(v3 adds **Step 2b — the spec table**, which is what keeps cards short, and moves the Read?/
+affiliate annotations out of the source NAME into their own fields. v2 added the Read? column and
+the affiliate rule. See `DEVBOOK.md`.)
 
 Eight purchase cards are being written by four people. If each person invents their own prompt,
 the cards come back in eight shapes with eight different standards of evidence, and nothing can
@@ -66,7 +67,9 @@ Find at least 3 sources about this product category. Give me a table:
   browser and say so, or mark it "not read". The same goes for anything else you were only shown
   a summary of.
 - If a source discloses that its links are affiliate, write "affiliate" in the "What kind"
-  column and name which products the disclosure covers. A finalist whose only support is an
+  column and name which products the disclosure covers. **It goes in the card's `affiliate`
+  field, never in the source's name** — annotations in the name once made a link 163 characters
+  long. Same for Read?: that becomes `read` / `read_on` / `note`. A finalist whose only support is an
   affiliate-linked pick is the weakest-supported one on your list, and must be labelled that way
   on the card. Brief §3: rankings must never depend on affiliate status.
 - If no credible outlet has tested this category at all, say so in one line and use manufacturer
@@ -85,6 +88,20 @@ to be on sale. If a product did not appear in a source above, it is not a finali
 For each one give me:
 - the exact model name
 - ONE line on what put it on the shortlist, pointing at which source
+
+======================================================================
+STEP 2b — THE SPEC TABLE. This is what keeps the card short.
+======================================================================
+
+List the handful of attributes that actually matter for THIS product, and give a value for
+**every finalist, using the same key names**. Size, capacity, weight, runtime, what it is made
+of — whatever a buyer would compare.
+
+If a finalist's value is genuinely not published anywhere, write exactly: Not published.
+
+Put facts HERE, not in prose. A card whose facts sit in sentences is twice as long and its
+comparison table comes out empty. Keep prose for judgement, disagreement between sources, and
+warnings — never for a number.
 
 ======================================================================
 STEP 3 — WHERE TO BUY, NO PRICES
@@ -153,9 +170,9 @@ OUTPUT FORMAT — give me exactly these headings, in this order
 
 ## Title            (one line: what this card is about)
 ## Researched on    (today's date, YYYY-MM-DD)
-## Inputs           (the PRODUCT and BUYER lines above, plus: template version 2)
+## Inputs           (the PRODUCT and BUYER lines above, plus: template version 3)
 ## Sources          (the Step 1 table)
-## Finalists        (name + the one-line why, each with its stores and links)
+## Finalists        (name + the one-line why, the Step 2b specs, each with its stores and links)
 ## Choose X if      (the Step 4 lines, or the default)
 ## What I could not check   (the Step 5 list)
 ```
@@ -172,6 +189,8 @@ The headings above map one-to-one onto `app/schema.js`, so conversion is mechani
 | Researched on | `researched_on` | |
 | Inputs | `inputs` | Not validated, and not in the FORBIDDEN list, so it stores as-is with no schema change |
 | Sources | `sources[]` | `name`, `tier`, `dated`, `url`. Tier slugs match already — the template asks for the exact three the validator accepts. Put **"— NOT READ, <why>"** at the end of the `name` for any source marked *not read*, and **"(affiliate)"** for any that discloses affiliate links: both must stay visible to the reader |
+| Spec table | `finalists[].specs` | **Use the SAME keys for every finalist.** A key only shows on the page if the values DIFFER, so a key one finalist lacks reads "Not published" — that is honest and wanted |
+| Notes under a finalist | `finalists[].notes` | Judgement and warnings only, never facts a spec cell can hold. Max 3, max 20 words each |
 | Finalists | `finalists[]` | `name`, `why`, `stores[]` (`host`, `url`, and `price_policy: "link-only"` for Amazon, Best Buy, Walmart and Target — decision 0003) |
 | Choose X if | `choose_if[]` | `condition` + `pick`; **`pick` must string-match a finalist's `name` exactly** or the card fails |
 | What I could not check | `caveats[]` | one string per gap |

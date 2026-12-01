@@ -13,15 +13,64 @@
   ],
   "no_credible_testing": "**No top-tier lab** (Consumer Reports, RTINGS, Which?, Wirecutter, Trusted Reviews, CPSC) has tested these boards. The picks rest on **hands-on tech reviews** (fair tier) and maker specs. **Switch feel wasn't measured.**",
   "sources": [
-    { "name": "TechRadar — Logitech G316 X 98 review", "tier": "fair", "dated": "not stated", "url": "https://www.techradar.com/computing/keyboards/logitech-g316-x-98-review" },
-    { "name": "TweakTown — Logitech G316 X 98 review", "tier": "fair", "dated": "not stated", "url": "https://www.tweaktown.com/reviews/11552/logitech-g316-x-98-wired-gaming-keyboard-retro-inspired-board-that-falls-a-little-short/index.html" },
-    { "name": "Tom's Hardware — Keychron V5 Ultra 8K review", "tier": "fair", "dated": "not stated", "url": "https://www.tomshardware.com/peripherals/mechanical-keyboards/keychron-v5-ultra-8k-review" },
-    { "name": "Tom's Guide — Royal Kludge S98 review", "tier": "fair", "dated": "not stated", "url": "https://www.tomsguide.com/computing/peripherals/royal-kludge-s98-review" },
-    { "name": "Logitech G316 X 98 product page (manufacturer spec)", "tier": "fair", "dated": "not stated", "url": "https://www.logitechg.com/en-us/shop/p/g316-x-98-gaming-keyboard" },
-    { "name": "Keychron V5 8K product page (manufacturer spec)", "tier": "fair", "dated": "not stated", "url": "https://www.keychron.com/products/keychron-v5-8k-qmk-wired-custom-mechanical-keyboard" },
-    { "name": "Keychron V5 Ultra 8K product page (manufacturer spec)", "tier": "fair", "dated": "not stated", "url": "https://www.keychron.com/products/keychron-v5-ultra-8k-wireless-custom-mechanical-keyboard" },
-    { "name": "Lester Chan — G316 X owner review (personal blog)", "tier": "low", "dated": "2026-09-07", "url": "https://lesterchan.net/blog/2026/09/07/logitech-g316-x-wired-mechanical-gaming-keyboard-review/" },
-    { "name": "PCGuide — Amazon deal post", "tier": "low", "dated": "not stated", "url": "https://www.pcguide.com/deals/logitech-g316-x-98-gaming-keyboard-now-at-record-low-price-in-limited-time-amazon-deal/" }
+    {
+      "name": "TechRadar — Logitech G316 X 98 review",
+      "tier": "fair",
+      "dated": "not stated",
+      "url": "https://www.techradar.com/computing/keyboards/logitech-g316-x-98-review"
+    },
+    {
+      "name": "TweakTown — Logitech G316 X 98 review",
+      "tier": "fair",
+      "dated": "not stated",
+      "url": "https://www.tweaktown.com/reviews/11552/logitech-g316-x-98-wired-gaming-keyboard-retro-inspired-board-that-falls-a-little-short/index.html"
+    },
+    {
+      "name": "Tom's Hardware — Keychron V5 Ultra 8K review",
+      "tier": "fair",
+      "dated": "not stated",
+      "url": "https://www.tomshardware.com/peripherals/mechanical-keyboards/keychron-v5-ultra-8k-review"
+    },
+    {
+      "name": "Tom's Guide — Royal Kludge S98 review",
+      "tier": "fair",
+      "dated": "not stated",
+      "url": "https://www.tomsguide.com/computing/peripherals/royal-kludge-s98-review"
+    },
+    {
+      "name": "Logitech G316 X 98 product page",
+      "tier": "fair",
+      "dated": "not stated",
+      "url": "https://www.logitechg.com/en-us/shop/p/g316-x-98-gaming-keyboard",
+      "note": "manufacturer spec"
+    },
+    {
+      "name": "Keychron V5 8K product page",
+      "tier": "fair",
+      "dated": "not stated",
+      "url": "https://www.keychron.com/products/keychron-v5-8k-qmk-wired-custom-mechanical-keyboard",
+      "note": "manufacturer spec"
+    },
+    {
+      "name": "Keychron V5 Ultra 8K product page",
+      "tier": "fair",
+      "dated": "not stated",
+      "url": "https://www.keychron.com/products/keychron-v5-ultra-8k-wireless-custom-mechanical-keyboard",
+      "note": "manufacturer spec"
+    },
+    {
+      "name": "Lester Chan — G316 X owner review",
+      "tier": "low",
+      "dated": "2026-09-07",
+      "url": "https://lesterchan.net/blog/2026/09/07/logitech-g316-x-wired-mechanical-gaming-keyboard-review/",
+      "note": "personal blog"
+    },
+    {
+      "name": "PCGuide — Amazon deal post",
+      "tier": "low",
+      "dated": "not stated",
+      "url": "https://www.pcguide.com/deals/logitech-g316-x-98-gaming-keyboard-now-at-record-low-price-in-limited-time-amazon-deal/"
+    }
   ],
   "finalists": [
     {
@@ -41,7 +90,12 @@
         "**No switch or keycap puller** in the box",
         "TechRadar's main gripe: **no wireless**"
       ],
-      "stores": [{ "host": "logitechg.com", "url": "https://www.logitechg.com/en-us/shop/p/g316-x-98-gaming-keyboard" }]
+      "stores": [
+        {
+          "host": "logitechg.com",
+          "url": "https://www.logitechg.com/en-us/shop/p/g316-x-98-gaming-keyboard"
+        }
+      ]
     },
     {
       "name": "Keychron V5 8K",
@@ -59,7 +113,12 @@
         "**Tray mount + steel plate**: usually feels **firmer** than a gasket mount",
         "**Almost no reviews** yet, and **no press review** of this exact model"
       ],
-      "stores": [{ "host": "keychron.com", "url": "https://www.keychron.com/products/keychron-v5-8k-qmk-wired-custom-mechanical-keyboard" }]
+      "stores": [
+        {
+          "host": "keychron.com",
+          "url": "https://www.keychron.com/products/keychron-v5-8k-qmk-wired-custom-mechanical-keyboard"
+        }
+      ]
     },
     {
       "name": "Keychron V5 Ultra 8K",
@@ -77,20 +136,46 @@
         "Tom's Hardware: a **solid budget 8K board**; praises **battery life** and **comfort**",
         "Ships at **1000 Hz**: switch on 8 kHz in Keychron's web app, **over a cable**"
       ],
-      "stores": [{ "host": "keychron.com", "url": "https://www.keychron.com/products/keychron-v5-ultra-8k-wireless-custom-mechanical-keyboard" }]
+      "stores": [
+        {
+          "host": "keychron.com",
+          "url": "https://www.keychron.com/products/keychron-v5-ultra-8k-wireless-custom-mechanical-keyboard"
+        }
+      ]
     }
   ],
   "choose_if": [
-    { "condition": "you'll ever use it **away from the desk** or **without a cable**", "pick": "Keychron V5 Ultra 8K" },
-    { "condition": "you'd rather **not be the first** to review what you buy", "pick": "Logitech G316 X 98" }
+    {
+      "condition": "you'll ever use it **away from the desk** or **without a cable**",
+      "pick": "Keychron V5 Ultra 8K"
+    },
+    {
+      "condition": "you'd rather **not be the first** to review what you buy",
+      "pick": "Logitech G316 X 98"
+    }
   ],
   "default_pick": "Logitech G316 X 98",
   "ruled_out": [
-    { "name": "Royal Kludge S98", "why": "hot-swap + tactile, but **8 kHz not advertised**" },
-    { "name": "Aula F99 Pro", "why": "**8 kHz not advertised**" },
-    { "name": "Lemokey X5", "why": "**1000 Hz only**" },
-    { "name": "RK C96 HE", "why": "8 kHz + rapid trigger, but **linear switches only**" },
-    { "name": "Corsair Vanguard 96", "why": "tactile + 8 kHz, but switches are **soldered in** (not hot-swap)" }
+    {
+      "name": "Royal Kludge S98",
+      "why": "hot-swap + tactile, but **8 kHz not advertised**"
+    },
+    {
+      "name": "Aula F99 Pro",
+      "why": "**8 kHz not advertised**"
+    },
+    {
+      "name": "Lemokey X5",
+      "why": "**1000 Hz only**"
+    },
+    {
+      "name": "RK C96 HE",
+      "why": "8 kHz + rapid trigger, but **linear switches only**"
+    },
+    {
+      "name": "Corsair Vanguard 96",
+      "why": "tactile + 8 kHz, but switches are **soldered in** (not hot-swap)"
+    }
   ],
   "caveats": [
     "**US buyer**: prices and stock differ elsewhere.",

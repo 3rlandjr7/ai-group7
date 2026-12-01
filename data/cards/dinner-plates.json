@@ -7,28 +7,32 @@
   "no_credible_testing": "**No lab or testing outlet** has compared budget cream stoneware plates. Everything here is **store specs + customer reports**, so treat **durability claims as unverified** (brief §5).",
   "sources": [
     {
-      "name": "Amazon listing - Amazon Basics Glazed Stoneware Dinner Plates, 4-piece (specs, 4.7 from 106 ratings)",
+      "name": "Amazon listing - Amazon Basics Glazed Stoneware Dinner Plates, 4-piece",
       "tier": "fair",
       "dated": "read 2026-11-19",
-      "url": "https://www.amazon.com/Amazon-Basics-Stoneware-Microwave-Dishwasher-Safe/dp/B0F4JV7PPT"
+      "url": "https://www.amazon.com/Amazon-Basics-Stoneware-Microwave-Dishwasher-Safe/dp/B0F4JV7PPT",
+      "note": "specs, 4.7 from 106 ratings"
     },
     {
-      "name": "Target listing - Threshold designed with Studio McGee, 4pc 10.75 in. (specs, 3.3 from 6 ratings)",
+      "name": "Target listing - Threshold designed with Studio McGee, 4pc 10.75 in.",
       "tier": "fair",
       "dated": "read 2026-11-19",
-      "url": "https://www.target.com/p/4pc-10-75-34-stoneware-dinner-plate-set-cream-threshold-8482-designed-with/-/A-88677901"
+      "url": "https://www.target.com/p/4pc-10-75-34-stoneware-dinner-plate-set-cream-threshold-8482-designed-with/-/A-88677901",
+      "note": "specs, 3.3 from 6 ratings"
     },
     {
-      "name": "Walmart listing - Better Homes & Gardens Sawyer Cream (specs, 3.8 from 12 ratings, plus the on-page comparison chart naming Murphy and Collins)",
+      "name": "Walmart listing - Better Homes & Gardens Sawyer Cream",
       "tier": "fair",
       "dated": "read 2026-11-19",
-      "url": "https://www.walmart.com/ip/5451392709"
+      "url": "https://www.walmart.com/ip/5451392709",
+      "note": "specs, 3.8 from 12 ratings, plus the on-page comparison chart naming Murphy and Collins"
     },
     {
-      "name": "Customer reviews on the Target listing - colour reported as pink/peach rather than cream (3 stars, returned); printed pattern smudged (1 star); 66% would recommend",
+      "name": "Customer reviews on the Target listing",
       "tier": "low",
       "dated": "read 2026-11-19",
-      "url": "https://www.target.com/p/4pc-10-75-34-stoneware-dinner-plate-set-cream-threshold-8482-designed-with/-/A-88677901"
+      "url": "https://www.target.com/p/4pc-10-75-34-stoneware-dinner-plate-set-cream-threshold-8482-designed-with/-/A-88677901",
+      "note": "colour reported as pink/peach rather than cream (3 stars, returned); printed pattern smudged (1 star); 66% would recommend"
     }
   ],
   "finalists": [

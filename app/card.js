@@ -56,9 +56,28 @@ function requirements(card) {
 }
 
 /* C — sources. Numbered so other sections can point at them; tier label is text, not colour. */
+/** The second line of a source: whether anyone read it, whether it discloses affiliate links, and
+ *  any scope warning. These used to be written into `name`, which made the link text 163 characters
+ *  on one card. Moving them out is only safe if they are still SHOWN - they are the honesty record,
+ *  and `docs/DESIGN-BRIEF.md` §5 says these states need styling, not hiding. */
+function sourceFlags(s) {
+  const bits = [];
+  if (s.read === false) bits.push('<span class="src-flag src-unread">not read</span>');
+  else if (s.read_on) bits.push(`<span class="muted">read ${escapeHtml(s.read_on)}</span>`);
+  if (s.affiliate) {
+    // Say WHOSE links these are. The bare word "affiliate" on our own page reads as a disclosure
+    // about us, and the hero four sections up promises "No ads, no affiliate links" - so the page
+    // appeared to contradict itself. The flag describes the SOURCE, never Shortlist.
+    const why = typeof s.affiliate === 'string' ? ` on ${s.affiliate}` : '';
+    bits.push(`<span class="src-flag src-affiliate">this source earns commission${escapeHtml(why)}</span>`);
+  }
+  if (s.note) bits.push(`<span class="muted">${escapeHtml(s.note)}</span>`);
+  return bits.length ? `<p class="src-flags">${bits.join(' ')}</p>` : '';
+}
+
 function sources(card) {
   const warn = card.no_credible_testing
-    ? `<p class="honest-note"><strong>Thin evidence:</strong> ${rich(card.no_credible_testing)}</p>` : '';
+    ? `<p class="honest-note"><strong>Thin evidence:</strong> ${rich(card.no_credible_testing, (card.sources || []).length)}</p>` : '';
   const rows = card.sources.map((s, i) => `
     <li id="src-${i + 1}">
       <span class="src-num">${i + 1}</span>
@@ -66,6 +85,7 @@ function sources(card) {
         ${s.url ? `<a href="${escapeHtml(s.url)}" rel="noopener" target="_blank">${escapeHtml(s.name)}</a>` : escapeHtml(s.name)}
         <span class="tier-chip tier-${escapeHtml(s.tier)}">${escapeHtml(TIER_LABELS[s.tier] || s.tier)}</span>
         <span class="muted">· ${escapeHtml(s.dated)}</span>
+        ${sourceFlags(s)}
       </div>
     </li>`).join('');
   return section('sources', 'Sources', `${warn}<ol class="source-list">${rows}</ol>`);
@@ -73,11 +93,12 @@ function sources(card) {
 
 /* D — finalists */
 function finalists(card) {
+  const nSrc = (card.sources || []).length;
   const items = card.finalists.map(f => `
     <li class="finalist">
       <h4>${escapeHtml(f.name)}</h4>
-      <p class="why">${rich(f.why)}</p>
-      ${Array.isArray(f.notes) && f.notes.length ? `<p class="muted small">Sources say</p><ul>${f.notes.map(n => `<li>${rich(n)}</li>`).join('')}</ul>` : ''}
+      <p class="why">${rich(f.why, nSrc)}</p>
+      ${Array.isArray(f.notes) && f.notes.length ? `<ul class="finalist-notes">${f.notes.map(n => `<li>${rich(n, nSrc)}</li>`).join('')}</ul>` : ''}
       <p class="store-links">${(f.stores || []).map(s => `<a href="${escapeHtml(s.url)}" rel="noopener" target="_blank">See at ${escapeHtml(s.host || hostOf(s.url))} →</a>`).join(' ')}</p>
     </li>`).join('');
   return section('finalists', `The finalists (${card.finalists.length})`, `<ul class="finalist-grid">${items}</ul>`);
@@ -101,9 +122,13 @@ function differences(card) {
         <tbody>${differing.map(k => `<tr><th scope="row">${escapeHtml(label(k))}</th>${fs.map(f => `<td${val(f, k) === 'Not published' ? ' class="muted"' : ''}>${escapeHtml(val(f, k))}</td>`).join('')}</tr>`).join('')}</tbody>
       </table></div>` : '<p class="muted">The published specs are the same for every finalist.</p>';
   } else {
-    table = '<p class="muted">The sources for this card don\'t publish specs we can line up side by side, so the differences below come from the research notes.</p>';
+    // Only promise notes if there ARE notes. dinner-plates has neither specs nor notes, and this
+    // line used to tell the reader the differences were "below" when nothing was.
+    const anyNotes = fs.some(f => (f.notes || []).length);
+    table = `<p class="empty-note">The sources for this card don't publish specs we can line up side by side${anyNotes ? ', so the differences below come from the research notes' : '. No one has added research notes for it either'}.</p>`;
   }
-  const branches = (card.choose_if || []).map(b => `<li>Pick <strong>${escapeHtml(b.pick)}</strong> if ${rich(b.condition)}.</li>`).join('');
+  const nSrc = (card.sources || []).length;
+  const branches = (card.choose_if || []).map(b => `<li>Pick <strong>${escapeHtml(b.pick)}</strong> if ${rich(b.condition, nSrc)}.</li>`).join('');
   const fallback = card.default_pick ? `<li>Not sure? Get <strong>${escapeHtml(card.default_pick)}</strong>.</li>` : '';
   return section('diff', 'What makes them different', `${table}
     <ul class="choose-list">${branches}${fallback}</ul>
@@ -172,10 +197,12 @@ export function shareText(card, prices) {
   // Avery's target is 600 characters. Product names are the long part, so each one is written
   // once and the "choose" lines refer back to it by number ("Get 2 if…").
   const num = name => card.finalists.findIndex(f => f.name === name) + 1;
-  const lines = [`Shortlist: ${card.title}`, ''];
+  // Everything that reaches the clipboard goes through plain(): a ** or a [n] in a title or a
+  // finalist name would otherwise land verbatim in someone's text message.
+  const lines = [`Shortlist: ${plain(card.title)}`, ''];
   card.finalists.forEach((f, i) => {
     const best = priced.find(p => p.finalist === f.name);
-    lines.push(`${i + 1}. ${f.name}`);
+    lines.push(`${i + 1}. ${plain(f.name)}`);
     const where = (f.stores || []).map(s => s.host || hostOf(s.url)).join(' / ');
     // Without the `where` guard this read "- price not shown, see " with nothing after it, so a
     // pasted message looked truncated (F6 requires it to read complete).
@@ -224,16 +251,36 @@ function share(card, prices) {
 
 /* H — notes: what is uncertain, and what was considered and dropped. */
 function notes(card) {
+  const nSrc = (card.sources || []).length;
   const caveats = Array.isArray(card.caveats) ? card.caveats : card.caveats ? [card.caveats] : [];
   const dropped = Array.isArray(card.ruled_out) ? card.ruled_out : [];
   if (!caveats.length && !dropped.length) return '';
   return section('notes', 'Notes', `
-    ${caveats.length ? `<p class="muted small">Good to know</p><ul>${caveats.map(c => `<li>${rich(c)}</li>`).join('')}</ul>` : ''}
-    ${dropped.length ? `<p class="muted small">Dropped, and why</p><ul>${dropped.map(d => `<li><strong>${escapeHtml(d.name)}</strong>: ${rich(d.why)}</li>`).join('')}</ul>` : ''}`);
+    ${caveats.length ? `<p class="muted small">Good to know</p><ul class="notes-list">${caveats.map(c => `<li>${rich(c, nSrc)}</li>`).join('')}</ul>` : ''}
+    ${dropped.length ? `<p class="muted small">Dropped, and why</p><ul class="notes-list">${dropped.map(d => `<li><strong>${escapeHtml(d.name)}</strong>: ${rich(d.why, nSrc)}</li>`).join('')}</ul>` : ''}`);
 }
 
 /** Wires the copy button and live counter. Done here in JS because included HTML can't carry
  *  its own <script> (CLAUDE.md). */
+/** Footnote markers scroll to their source instead of following the href.
+ *
+ *  The href is real so the link is keyboard-reachable and shows a target on hover, but this page
+ *  is hash-routed (`#card/<slug>`), so letting the browser follow `#src-1` replaces the route and
+ *  throws the reader back to the dashboard - which is exactly what happened the first time this
+ *  was tested. preventDefault, scroll, and flash the row instead. */
+function wireFootnotes(el) {
+  el.addEventListener('click', e => {
+    const a = e.target.closest('.fnote');
+    if (!a) return;
+    e.preventDefault();
+    const row = el.querySelector(a.getAttribute('href').replace('#', '#'));
+    if (!row) return;
+    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    row.classList.add('src-flash');
+    setTimeout(() => row.classList.remove('src-flash'), 1600);
+  });
+}
+
 function wireShare(el) {
   const box = el.querySelector('#share-text');
   const btn = el.querySelector('#share-copy');
@@ -292,4 +339,5 @@ export function renderCardPage(el, card, prices) {
     ${notes(card)}
   </article>`;
   wireShare(el);
+  wireFootnotes(el);
 }

@@ -19,54 +19,69 @@
   "no_credible_testing": "**Consumer Reports has tested this category, but not these machines.** Its roundup (read 2026-12-01) says it tested **six** combo vacuum-mops and names its top choices as the **Tineco Floor One S9 Master** and the **Shark AquaReach WD551** - **neither is a finalist here**. CR does hold rating pages for the Hoover ONEPWR Streamline and the Tineco Floor One S3, but every **Overall Score is behind membership** (\"Unlock with membership\"), so no CR score is quoted on this card. The one source read end to end for a finalist is a **hands-on magazine review** (fair tier).",
   "sources": [
     {
-      "name": "Tom's Guide - Shark HydroVac MessMaster review, a month of use - read 2026-12-01",
+      "name": "Tom's Guide - Shark HydroVac MessMaster review, a month of use",
       "tier": "fair",
       "dated": "2025-01-26",
-      "url": "https://www.tomsguide.com/home/shark-hydrovac-messmaster-wet-dry-cordless-floor-cleaner-review"
+      "url": "https://www.tomsguide.com/home/shark-hydrovac-messmaster-wet-dry-cordless-floor-cleaner-review",
+      "read": true,
+      "read_on": "2026-12-01"
     },
     {
-      "name": "Consumer Reports - Best Combo Vacuum-Mops of the Year (six models lab-tested; scores behind membership) - read 2026-12-01",
+      "name": "Consumer Reports - Best Combo Vacuum-Mops of the Year",
       "tier": "most-credible",
       "dated": "2023-12-06, updated 2026-11-30",
-      "url": "https://www.consumerreports.org/appliances/mops/best-combo-vacuum-mops-of-the-year-a2555264678"
+      "url": "https://www.consumerreports.org/appliances/mops/best-combo-vacuum-mops-of-the-year-a2555264678",
+      "read": true,
+      "read_on": "2026-12-01",
+      "note": "six models lab-tested; scores behind membership"
     },
     {
-      "name": "Consumer Reports - Hoover ONEPWR Streamline rating page (Overall Score behind membership) - read 2026-12-01",
+      "name": "Consumer Reports - Hoover ONEPWR Streamline rating page",
       "tier": "most-credible",
       "dated": "not stated",
-      "url": "https://www.consumerreports.org/appliances/mops/hoover-onepwr-streamline-cordless-hard-floor-wet-dry-vacuum/m412342"
+      "url": "https://www.consumerreports.org/appliances/mops/hoover-onepwr-streamline-cordless-hard-floor-wet-dry-vacuum/m412342",
+      "read": true,
+      "read_on": "2026-12-01",
+      "note": "Overall Score behind membership"
     },
     {
-      "name": "Consumer Reports - Tineco Floor One S3 rating page (Overall Score behind membership) - read 2026-12-01",
+      "name": "Consumer Reports - Tineco Floor One S3 rating page",
       "tier": "most-credible",
       "dated": "2023-11-21, updated 2026-10-30",
-      "url": "https://www.consumerreports.org/appliances/mops/tineco-floor-one-s3-smart-wet-dry-vacuum-cleaner/m412091/"
+      "url": "https://www.consumerreports.org/appliances/mops/tineco-floor-one-s3-smart-wet-dry-vacuum-cleaner/m412091/",
+      "read": true,
+      "read_on": "2026-12-01",
+      "note": "Overall Score behind membership"
     },
     {
-      "name": "Consumer Reports - Shark HydroVac Pro XL rating page - a DIFFERENT Shark from the finalist here - read 2026-12-01",
+      "name": "Consumer Reports - Shark HydroVac Pro XL rating page",
       "tier": "most-credible",
       "dated": "2023-11-21, updated 2026-10-30",
-      "url": "https://www.consumerreports.org/appliances/mops/shark-hydrovac-pro-xl-cordless/m412088/"
+      "url": "https://www.consumerreports.org/appliances/mops/shark-hydrovac-pro-xl-cordless/m412088/",
+      "read": true,
+      "read_on": "2026-12-01",
+      "note": "a DIFFERENT Shark from the finalist here"
     }
   ],
   "finalists": [
     {
       "name": "Shark HydroVac MessMaster (WD261)",
-      "why": "**The only finalist whose review was actually read.** Tom's Guide, after a month of use: \"Out of all the wet and dry floor cleaners I've tested, the Shark HydroVac MessMaster has been my favorite to use\" — and the only one rated for **area rugs**",
+      "why": "The only finalist whose review was actually read: Tom's Guide's favourite wet/dry cleaner after a month of use[1]",
       "specs": {
+        "surfaces": "hard floors and area rugs",
         "cleaning_path": "9.3 inches",
         "bin_capacity": "0.38 gallons",
         "weight": "8.46 lb",
-        "surfaces": "hard floors and area rugs",
+        "runtime": "20-35 min (sources disagree, untimed here)",
+        "self_cleaning": "yes, about a minute and loud",
         "brush_roll_shutoff": "no",
-        "pet": "yes"
+        "pet": "yes",
+        "in_stock": "out of stock 2026-12-01",
+        "ratings": "4.0 from 79 (Best Buy)"
       },
       "notes": [
-        "Tom's Guide: \"it works well on all hard floor types with minimal effort\", and is \"a powerful beast without being taxing on battery\"",
-        "**The self-clean cycle is the loud part**, not the machine: Tom's Guide says \"this process is loud and takes about a minute\" once docked",
-        "Tom's Guide listed it at **$249** at the time of writing (January 2025)",
-        "**Runtime claims disagree** across sources — roughly 20 to 35 minutes. Nobody here timed it, and Tom's Guide gives no figure",
-        "Specs come from the **Best Buy listing screenshotted**; bestbuy.com could not be reached to confirm"
+        "Works on all hard floor types with minimal effort, and is easy on the battery[1]",
+        "Tom's Guide listed it at $249 in January 2025 - an editorial figure, not a current price[1]"
       ],
       "stores": [
         {
@@ -78,37 +93,47 @@
     },
     {
       "name": "Hoover ONEPWR Streamline (BH55400V)",
-      "why": "Consumer Reports keeps a **rating page** for the ONEPWR Streamline, so it is a machine CR has looked at - but its **score is behind membership** and CR's published top picks are other models",
+      "why": "Consumer Reports keeps a rating page for it[3], so CR has looked at the machine - but the score needs a membership",
       "specs": {
-        "runtime": "up to 30 minutes (manufacturer claim, unverified)",
-        "tanks": "dual — clean and dirty water kept separate",
+        "surfaces": "sealed hard floors - hardwood, tile, luxury vinyl",
+        "cleaning_path": "Not published",
+        "bin_capacity": "Not published",
+        "weight": "Not published",
+        "runtime": "up to 30 min (maker claim, unverified)",
         "self_cleaning": "yes, foot-pedal cycle once docked",
+        "brush_roll_shutoff": "Not published",
+        "pet": "Not published",
+        "in_stock": "out of stock 2026-12-01",
+        "ratings": "4.1 from 79 (Walmart)",
+        "tanks": "dual, clean and dirty kept separate",
         "display": "LCD",
-        "extras": "Boost Mode, edge cleaning, LED headlights",
-        "surfaces": "sealed hard floors — hardwood, tile, luxury vinyl"
+        "extras": "Boost Mode, edge cleaning, LED headlights"
       },
       "notes": [
-        "**No working store link yet.** hoover.com sells Streamline **spare parts only** - the BH55400V machine is **not among its 447 products** (checked 2026-12-01), and the product page we had returned **404**",
-        "**Out of stock** at Walmart when screenshotted on 2026-12-01, **4.1 from 79 ratings**. Walmart's price is **not republished here** (decision 0003)",
-        "Walmart listings were seen at **several different prices on the same day** - check before buying. The figures are **not republished here** (decision 0003)",
-        "**CR's rating page does not state the model number**, so whether CR rated this exact BH55400V is unconfirmed"
+        "No working store link: hoover.com sells Streamline spare parts only, and the BH55400V is not among its 447 products",
+        "Walmart showed several different prices on the same day - check before buying",
+        "CR's rating page does not give a model number, so whether it rated this exact BH55400V is unconfirmed[3]"
       ],
       "stores": []
     },
     {
       "name": "Tineco FLOOR ONE S3",
-      "why": "Consumer Reports keeps a **rating page** for the Floor One S3 - score behind membership - and it is the **cheapest** of the three",
+      "why": "Consumer Reports keeps a rating page for it[4] - score behind membership - and it is the cheapest of the three",
       "specs": {
         "surfaces": "sealed hard floors",
-        "self_cleaning": "yes — mops, vacuums and cleans itself in one pass",
+        "cleaning_path": "Not published",
+        "bin_capacity": "Not published",
+        "weight": "Not published",
+        "runtime": "Not published",
+        "self_cleaning": "yes, mops and vacuums in one pass",
+        "brush_roll_shutoff": "Not published",
+        "pet": "Not published",
+        "in_stock": "out of stock 2026-12-01",
+        "ratings": "310 ratings (Target)",
         "sold_by": "Tineco, shipped through Target"
       },
       "notes": [
-        "**Out of stock** at Target when screenshotted on 2026-12-01, **310 ratings**",
-        "Target showed a sale price against a higher **'regular' price**. That is the store's own claim, **nobody verified** it ever sold at that price, and neither figure is republished here (decision 0003)",
-        "The **S3 Extreme** is a different, pricier variant — not this one",
-        "target.com could not be reached to confirm any of this",
-        "**CR's published Tineco pick is the Floor One S9 Master**, a different and pricier machine - not this S3"
+        "Target showed a sale price against a higher regular price - the store's own claim, unverified"
       ],
       "stores": [
         {
@@ -149,14 +174,15 @@
     }
   ],
   "caveats": [
-    "**US buyer**: prices and stock differ elsewhere.",
-    "**No prices are stored.** Walmart, Best Buy and Target are linked without prices on purpose (decision 0003) - none publishes an open price API.",
-    "**Corrected 2026-12-01.** An earlier version of this card said Consumer Reports rated the Hoover its **highest scorer** and the Tineco S3 a **top performer**. Both came from search-result summaries. Reading CR directly shows the Hoover **is not named on the roundup at all**, and CR's Tineco pick is the **S9 Master**. Those claims are withdrawn.",
-    "**The Shark question is settled, and the answer is no.** CR's page is the **HydroVac Pro XL**; the words \"MessMaster\", \"WD261\" and \"AW261\" appear nowhere on it. **CR did not test this machine.**",
-    "**CR's own top picks are not on this shortlist** - the Tineco Floor One S9 Master and Shark AquaReach WD551. That is what store-first research costs: the lab's actual picks never entered the running.",
-    "**No CR score is quoted** because every Overall Score needs a membership. A teammate with one should fill them in.",
-    "**All three were out of stock** at the stores screenshotted on 2026-12-01.",
-    "**Order warning (decision 0005):** these three came from **store pages first**, not from a source table first."
+    "US buyer: prices and stock differ elsewhere.",
+    "No prices are stored. Walmart, Best Buy and Target are linked without prices on purpose (decision 0003) - none publishes an open price API.",
+    "Specs and ratings come from the store listings screenshotted on 2026-12-01. bestbuy.com, walmart.com and target.com could not be reached to confirm any of them.",
+    "Corrected 2026-12-01: an earlier version said CR rated the Hoover its highest scorer and the Tineco S3 a top performer. Reading CR[2] shows the Hoover is not named on the roundup at all, and CR's Tineco pick is the S9 Master. Both claims withdrawn.",
+    "The Shark question is settled, and the answer is no: CR's page is the HydroVac Pro XL[5], and \"MessMaster\", \"WD261\" and \"AW261\" appear nowhere on it.",
+    "CR's own top picks are on neither this shortlist nor any store checked - the Tineco S9 Master and Shark AquaReach WD551[2]. That is what store-first research cost.",
+    "No CR score is quoted anywhere: every Overall Score needs a membership. A teammate with one should fill them in.",
+    "All three were out of stock at the stores screenshotted on 2026-12-01.",
+    "Order warning (decision 0005): these three came from store pages first, not from a source table first."
   ],
   "prices": []
 }
