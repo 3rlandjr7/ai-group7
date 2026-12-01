@@ -94,6 +94,7 @@ function renderCard(card, prices) {
       <p class="dash-price">${cheapest
         ? `<strong>${money(cheapest)}</strong> <span class="muted">at ${escapeHtml(cheapest.store)}</span>`
         : `<span class="muted">No price — linked only</span>`}</p>
+      <p class="dash-cta">${cheapest ? 'Compare prices' : 'See the research'} &rarr;</p>
       <p class="dash-meta">
         ${finalists.length} finalist${finalists.length === 1 ? '' : 's'}${outOf ? ' · some out of stock' : ''}
         · ${escapeHtml(card.researched_on)}${card.owner ? ` · ${escapeHtml(card.owner)}` : ''}
