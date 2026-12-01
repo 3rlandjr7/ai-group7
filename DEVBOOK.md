@@ -42,6 +42,41 @@ the app without asking you.
 
 ## Entries
 
+### 2026-11-30: "Who it's for" as flip cards with cartoon shoppers
+- **What changed:** The three example shoppers are now flip cards.
+  - **Front:** a cartoon of the person, their name, age and job, and a one-line nickname: "The
+    busy nurse who shops on her break", "The tech nerd who doesn't trust sales", "The shop
+    teacher with a drawer full of receipts".
+  - **Back:** hovering, tapping or tabbing to a card flips it to their full story (habit,
+    frustration, what they want). The words are unchanged from Task #5.
+  - **The cartoons** are new SVG drawings in `assets/brand/people/`: Maria in green scrubs with a
+    stethoscope, Jordan in a clay hoodie with headphones, Dennis with grey hair, a moustache
+    and glasses.
+- **Why:**
+  - **The user asked** for the stories to show when you hover, with a character and a short
+    description up front.
+  - **Hover alone would leave phones and keyboard users out**, so focus also flips the card
+    (`tabindex="0"` + `:focus-within`).
+  - **It's CSS only**, because section files can't carry `<script>`.
+  - **Both faces stay in the page**, so screen readers read the whole story without flipping.
+- **Definition of Done and evidence** (browser pane, `/preview`):
+  - [x] All 3 drawings load (150px natural width each) and parse as valid SVG.
+  - [x] At 1280 the 3 cards sit side by side at equal heights (377px), so nothing jumps when
+        they flip.
+  - [x] A real mouse hover flipped Jordan's card, keyboard focus flipped Maria's, and a real
+        tap on a narrow screen focused and flipped Maria's.
+  - [x] The story text is still in the page with the card unflipped (screen readers).
+  - [x] No sideways scroll at 375 and 768; cards stack on narrow screens; 0 console errors.
+  - [x] Reduced-motion users get an instant swap (the global transition-off rule).
+- **Files touched:** `sections/about.html`, `styles.css`, new
+  `assets/brand/people/{maria,jordan,dennis}.svg`.
+- **Not confirmed / known limits:**
+  - On a phone, a card stays flipped until you tap somewhere else.
+  - The nicknames are new wording, not from the teammates' document.
+  - The skin and hair colours in the drawings are illustration-only and not part of the site
+    palette.
+- **Reviewer verdict:** (pending)
+
 ### 2026-11-30: Final changes: fun graphics, shorter bold wording, the + button (simple)
 - **What changed:**
   - **Graphics.** Scout now waves beside the intro (a gentle wave on load), with soft green and

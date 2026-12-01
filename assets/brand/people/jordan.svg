@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Cartoon of Jordan in a clay-coloured hoodie with headphones around the neck">
+  <!-- Example shopper Jordan (Task #5), drawn for the "Who it's for" flip cards. Made up.
+       Brand colours: #A85A2B clay, #F2EFE9 soft beige, #1B1D1F charcoal.
+       Skin tone and the darker hoodie shade are illustration-only, not part of the site palette. -->
+  <defs><clipPath id="j-c"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+  <g clip-path="url(#j-c)">
+    <circle cx="60" cy="60" r="60" fill="#F2EFE9"/>
+    <path d="M18 120 Q18 88 60 86 Q102 88 102 120 Z" fill="#A85A2B"/>
+    <path d="M36 94 Q60 108 84 94" fill="none" stroke="#8A4722" stroke-width="5" stroke-linecap="round"/>
+    <rect x="52" y="68" width="16" height="20" fill="#8D5524"/>
+    <path d="M41 84 Q60 100 79 84" fill="none" stroke="#1B1D1F" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="41" cy="84" r="7" fill="#1B1D1F"/>
+    <circle cx="79" cy="84" r="7" fill="#1B1D1F"/>
+    <circle cx="60" cy="52" r="23" fill="#8D5524"/>
+    <g fill="#1B1D1F">
+      <circle cx="42" cy="40" r="9"/><circle cx="50" cy="32" r="9"/><circle cx="60" cy="29" r="9"/>
+      <circle cx="70" cy="32" r="9"/><circle cx="78" cy="40" r="9"/>
+    </g>
+    <circle cx="51" cy="54" r="2.4" fill="#1B1D1F"/>
+    <circle cx="69" cy="54" r="2.4" fill="#1B1D1F"/>
+    <path d="M53 63 Q60 67 67 62" fill="none" stroke="#1B1D1F" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

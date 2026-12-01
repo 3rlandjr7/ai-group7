@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Cartoon of Maria, a nurse in green scrubs with a stethoscope">
+  <!-- Example shopper Maria (Task #5), drawn for the "Who it's for" flip cards. Made up.
+       Brand colours: #1F6F5C deep green, #F2EFE9 soft beige, #1B1D1F charcoal, #FBFAF8 warm white.
+       Skin and hair tones are illustration-only and are not part of the site palette. -->
+  <defs><clipPath id="m-c"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+  <g clip-path="url(#m-c)">
+    <circle cx="60" cy="60" r="60" fill="#F2EFE9"/>
+    <circle cx="60" cy="24" r="10" fill="#3B2A20"/>
+    <circle cx="60" cy="49" r="27" fill="#3B2A20"/>
+    <path d="M18 120 Q18 88 60 86 Q102 88 102 120 Z" fill="#1F6F5C"/>
+    <rect x="52" y="68" width="16" height="20" fill="#C68B59"/>
+    <path d="M51 87 L60 99 L69 87 Z" fill="#C68B59"/>
+    <path d="M42 90 Q41 110 60 110 Q79 110 78 90" fill="none" stroke="#1B1D1F" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="60" cy="110" r="3.5" fill="#FBFAF8" stroke="#1B1D1F" stroke-width="2"/>
+    <circle cx="60" cy="52" r="23" fill="#C68B59"/>
+    <path d="M37 50 Q38 27 60 27 Q82 27 83 50 Q74 37 60 39 Q46 37 37 50 Z" fill="#3B2A20"/>
+    <circle cx="51" cy="54" r="2.4" fill="#1B1D1F"/>
+    <circle cx="69" cy="54" r="2.4" fill="#1B1D1F"/>
+    <path d="M52 63 Q60 69 68 63" fill="none" stroke="#1B1D1F" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

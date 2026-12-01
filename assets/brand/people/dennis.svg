@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Cartoon of Dennis with grey hair, a moustache and glasses, in a collared shirt">
+  <!-- Example shopper Dennis (Task #5), drawn for the "Who it's for" flip cards. Made up.
+       Brand colours: #656B72 muted gray, #F2EFE9 soft beige, #FBFAF8 warm white, #1B1D1F charcoal.
+       Skin and hair tones are illustration-only and are not part of the site palette. -->
+  <defs><clipPath id="d-c"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+  <g clip-path="url(#d-c)">
+    <circle cx="60" cy="60" r="60" fill="#F2EFE9"/>
+    <path d="M18 120 Q18 88 60 86 Q102 88 102 120 Z" fill="#656B72"/>
+    <rect x="52" y="68" width="16" height="20" fill="#F1C9A5"/>
+    <path d="M47 86 L60 98 L52 84 Z M73 86 L60 98 L68 84 Z" fill="#FBFAF8"/>
+    <circle cx="60" cy="52" r="23" fill="#F1C9A5"/>
+    <path d="M37 54 Q34 30 60 29 Q86 30 83 54 Q80 42 72 40 Q60 44 48 40 Q40 42 37 54 Z" fill="#C9C9C9"/>
+    <circle cx="51" cy="53" r="6.5" fill="none" stroke="#1B1D1F" stroke-width="2"/>
+    <circle cx="69" cy="53" r="6.5" fill="none" stroke="#1B1D1F" stroke-width="2"/>
+    <path d="M57.5 53 H62.5" stroke="#1B1D1F" stroke-width="2"/>
+    <circle cx="51" cy="53" r="2.2" fill="#1B1D1F"/>
+    <circle cx="69" cy="53" r="2.2" fill="#1B1D1F"/>
+    <path d="M50 63 Q60 58 70 63 Q60 66 50 63 Z" fill="#C9C9C9"/>
+    <path d="M54 68 Q60 71 66 68" fill="none" stroke="#1B1D1F" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

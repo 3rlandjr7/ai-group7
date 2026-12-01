@@ -25,41 +25,76 @@
 
   <!-- Task #5 (Persona writer), word for word from "Shortlist — Task #5 Personas & Task #6 Budget"
        (30 Nov 2026). One shopper per part of Shortlist: research, price checks, after-purchase
-       tracking. The label must stay: these people are made up, like the sample quote. -->
+       tracking. The label must stay: these people are made up, like the sample quote.
+       Flip cards: the front shows a cartoon, the name and a one-line nickname; hovering, tapping
+       or tabbing to a card flips it to the story. CSS only (:hover / :focus-within), because
+       section files can't carry <script> (CLAUDE.md). tabindex="0" is what lets a phone tap or
+       the keyboard "focus" the card. Both faces stay in the page, so screen readers read the
+       whole story without needing to flip anything. -->
   <h3><span class="icon-badge"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/></svg></span>Who it's for</h3>
-  <p class="persona-note">Example shoppers, made up for this project.</p>
+  <p class="persona-note">Example shoppers, made up for this project. Hover or tap a card.</p>
   <div class="persona-grid">
-    <article class="persona">
-      <h4>Maria Delgado</h4>
-      <p class="persona-meta">41 · ER nurse</p>
-      <p class="persona-label">Shopping habit</p>
-      <p>Buys a few big home items a year (a washer, new dinner plates), researching <strong>on her phone during breaks</strong>.</p>
-      <p class="persona-label">What frustrates them online</p>
-      <p>Every "best of" list she finds is a <strong>sponsored listicle</strong>, and <strong>they all disagree</strong>.</p>
-      <p class="persona-label">What they want from Shortlist</p>
-      <p>A <strong>short list from sources she can trust</strong>, with the <strong>cheapest store today</strong>, so she can decide in one break.</p>
+    <article class="persona" tabindex="0" aria-label="Maria Delgado: The busy nurse who shops on her break. Show their story">
+      <div class="persona-inner">
+        <div class="persona-front">
+          <img src="assets/brand/people/maria.svg" alt="" width="120" height="120">
+          <h4>Maria Delgado</h4>
+          <p class="persona-meta">41 · ER nurse</p>
+          <p class="persona-nick">The busy nurse who shops on her break</p>
+          <p class="persona-cue" aria-hidden="true">Hover or tap for their story ↻</p>
+        </div>
+        <div class="persona-back">
+          <h4>Maria Delgado</h4>
+          <p class="persona-label">Shopping habit</p>
+          <p>Buys a few big home items a year (a washer, new dinner plates), researching <strong>on her phone during breaks</strong>.</p>
+          <p class="persona-label">What frustrates them online</p>
+          <p>Every "best of" list she finds is a <strong>sponsored listicle</strong>, and <strong>they all disagree</strong>.</p>
+          <p class="persona-label">What they want from Shortlist</p>
+          <p>A <strong>short list from sources she can trust</strong>, with the <strong>cheapest store today</strong>, so she can decide in one break.</p>
+        </div>
+      </div>
     </article>
 
-    <article class="persona">
-      <h4>Jordan Lee</h4>
-      <p class="persona-meta">24 · IT help-desk technician</p>
-      <p class="persona-label">Shopping habit</p>
-      <p>Buys tech and gaming gear, and waits for sales with <strong>a dozen tabs open</strong>.</p>
-      <p class="persona-label">What frustrates them online</p>
-      <p><strong>"Sales" that aren't real</strong>: the list price goes up right before the discount.</p>
-      <p class="persona-label">What they want from Shortlist</p>
-      <p>An <strong>honest "is this sale real?" answer</strong> and an <strong>alert when the price hits his target</strong>.</p>
+    <article class="persona" tabindex="0" aria-label="Jordan Lee: The tech nerd who doesn't trust sales. Show their story">
+      <div class="persona-inner">
+        <div class="persona-front">
+          <img src="assets/brand/people/jordan.svg" alt="" width="120" height="120">
+          <h4>Jordan Lee</h4>
+          <p class="persona-meta">24 · IT help-desk technician</p>
+          <p class="persona-nick">The tech nerd who doesn't trust sales</p>
+          <p class="persona-cue" aria-hidden="true">Hover or tap for their story ↻</p>
+        </div>
+        <div class="persona-back">
+          <h4>Jordan Lee</h4>
+          <p class="persona-label">Shopping habit</p>
+          <p>Buys tech and gaming gear, and waits for sales with <strong>a dozen tabs open</strong>.</p>
+          <p class="persona-label">What frustrates them online</p>
+          <p><strong>"Sales" that aren't real</strong>: the list price goes up right before the discount.</p>
+          <p class="persona-label">What they want from Shortlist</p>
+          <p>An <strong>honest "is this sale real?" answer</strong> and an <strong>alert when the price hits his target</strong>.</p>
+        </div>
+      </div>
     </article>
 
-    <article class="persona">
-      <h4>Dennis Okafor</h4>
-      <p class="persona-meta">67 · Retired high-school shop teacher</p>
-      <p class="persona-label">Shopping habit</p>
-      <p>Buys tools and appliances in person, and keeps <strong>paper receipts in a kitchen drawer</strong>.</p>
-      <p class="persona-label">What frustrates them online</p>
-      <p><strong>Missing return windows</strong>, and <strong>not finding the receipt or warranty</strong> when something breaks.</p>
-      <p class="persona-label">What they want from Shortlist</p>
-      <p><strong>One place</strong> that keeps the <strong>receipt, return deadline and warranty</strong> for everything he buys.</p>
+    <article class="persona" tabindex="0" aria-label="Dennis Okafor: The shop teacher with a drawer full of receipts. Show their story">
+      <div class="persona-inner">
+        <div class="persona-front">
+          <img src="assets/brand/people/dennis.svg" alt="" width="120" height="120">
+          <h4>Dennis Okafor</h4>
+          <p class="persona-meta">67 · Retired high-school shop teacher</p>
+          <p class="persona-nick">The shop teacher with a drawer full of receipts</p>
+          <p class="persona-cue" aria-hidden="true">Hover or tap for their story ↻</p>
+        </div>
+        <div class="persona-back">
+          <h4>Dennis Okafor</h4>
+          <p class="persona-label">Shopping habit</p>
+          <p>Buys tools and appliances in person, and keeps <strong>paper receipts in a kitchen drawer</strong>.</p>
+          <p class="persona-label">What frustrates them online</p>
+          <p><strong>Missing return windows</strong>, and <strong>not finding the receipt or warranty</strong> when something breaks.</p>
+          <p class="persona-label">What they want from Shortlist</p>
+          <p><strong>One place</strong> that keeps the <strong>receipt, return deadline and warranty</strong> for everything he buys.</p>
+        </div>
+      </div>
     </article>
   </div>
 </section>
