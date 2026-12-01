@@ -1,0 +1,52 @@
+# Parking lot — ideas saved for later
+
+Things we agreed are worth doing but are **not** being built now. Pick from here when there's
+time. Newest group at the top.
+
+## Design review of Avery's design — 2026-11-30
+
+Found by going through every page at phone and computer sizes after the card page was built.
+Nothing here is broken, but each would make the site clearer or kinder to use.
+
+### Should fix (could confuse or mislead)
+1. **"Lowest" marks the cheapest *product*, not the cheapest *store*.** On the keyboard card it
+   tags Keychron V5 8K ($76.49) against a different keyboard, which reads like "best deal".
+   Avery §3F means lowest price *per finalist*. Fix: group price rows under each finalist; show
+   "Lowest" only when one finalist has 2+ stores. (`app/card.js` `pricesSection`)
+2. **Unfinished placeholders show on the home page.** "Hero (coming soon) – Owner: [name]…" and the
+   `[Task #N — coming soon]` blocks are visible to visitors. Fix: hide empty placeholders until
+   the teammates' content arrives (`index.html` includes, `sections/*.html`).
+3. **Developer wording shown to shoppers:** "2 cards loaded and valid." Fix: e.g. "2 things you're
+   shopping for" (`app/dashboard.js`).
+4. **Screen reader problems:**
+   - `aria-live` on `#card` and `#dashboard` reads the whole page aloud on every change.
+   - The page has no `<h1>`.
+   - Focus stays on `<body>` after opening a card.
+   - Links that open a new tab don't say so.
+
+   Fix: drop `aria-live` from the big regions, move focus to the card title, add an `<h1>`, and
+   add "(opens in new tab)" for screen readers.
+
+### Quick polish
+5. **Each tile says "Shortlisted" twice:** once in the group heading and again in the chip. Use the
+   tile space for the cheapest price instead ("from $76.49 at keychron.com").
+6. **Two date styles:** "2026-11-19" vs "Nov 30, 2026, 4:30 PM". Use one friendly style everywhere.
+7. **Tall sticky header on phones** (logo, tagline and menu on separate rows). Make it one row so
+   there's more room for content.
+8. **"not stated" repeats 8 times** in the keyboard's source list. Show it once in lighter text, or
+   leave the date out when there isn't one.
+9. **The long "Thin evidence" paragraph** pushes sources down on phones. Show the first line with
+   "Read more".
+
+### Bigger ideas
+10. **Jump links on the card page** (Sources · Finalists · Prices · Share) for phones.
+11. **Footnote numbers beside each claim, linking to its source** (Avery §7.3). Needs card
+    authors to record which source backs each note, so the research template changes first, not
+    just the design.
+12. **Keep your place:** coming back from a card jumps to the top of the dashboard.
+
+## Avery's platform ideas
+
+Next.js, database, Vercel, SerpApi price search, typing in products, editing cards, demo
+snapshots. See the **⏸ PARKED** table at the top of `docs/AVERY-WEB-DESIGN.md`. They need a team
+decision with Rene first (they conflict with decisions 0001 and 0003).

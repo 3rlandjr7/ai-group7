@@ -1,0 +1,278 @@
+// The purchase card page: one product you are shopping for, opened from the dashboard.
+//
+// This is Avery's design (docs/AVERY-WEB-DESIGN.md §3) built on the card data we already have.
+// It covers PLAN F3–F6 in one place: header, sources, finalists, "what makes them different"
+// (F4), today's prices (F5) and the copy-and-send message (F6). One module rather than four
+// files because, under decision 0007, one person builds them and they share every helper.
+//
+// Two voices (Avery §7.4): this page is research content, so the words are plain. No jokes and
+// no Scout here; the friendly lines only appear as supporting text under required wording.
+// No verdicts either (decision 0005): "Lowest" is a fact about prices, and the only "pick" shown
+// is the card's own choose_if / default_pick lines.
+
+import { STAGE_LABELS, escapeHtml } from './dashboard.js';
+import { MESSAGES } from './messages.js';
+
+const TIER_LABELS = { 'most-credible': 'Most credible', 'fair': 'Fair', 'low': 'Low (anecdotal)' };
+
+const money = (n, cur = 'USD') => {
+  try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur }).format(n); }
+  catch { return `$${Number(n).toFixed(2)}`; } // an unknown currency code must not blank the row
+};
+
+// Every price shows when it was checked (Avery §3F, BRIEF §4). Local time, because the reader
+// wants "how long ago did someone look", not UTC.
+const when = iso => {
+  const d = new Date(iso);
+  return isNaN(d) ? 'time not recorded' : d.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+};
+
+const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
+
+function section(id, title, body) {
+  return `<section class="card-section" aria-labelledby="cs-${id}"><h3 id="cs-${id}">${title}</h3>${body}</section>`;
+}
+
+/* A — header */
+function header(card, prices) {
+  const checked = prices?.updated_at ? ` · prices checked ${escapeHtml(when(prices.updated_at))}` : '';
+  return `
+    <a class="back-link" href="#">← All purchases</a>
+    <span class="stage-chip">${escapeHtml(STAGE_LABELS[card.stage] || card.stage)}</span>
+    <h2 id="card-title">${escapeHtml(card.title)}</h2>
+    <p class="card-meta">Researched ${escapeHtml(card.researched_on)}${card.owner ? ` by ${escapeHtml(card.owner)}` : ''}${checked}</p>`;
+}
+
+/* B — requirements. Only some cards record them; a card without any simply skips the section
+   rather than showing invented content. */
+function requirements(card) {
+  if (!Array.isArray(card.requirements) || !card.requirements.length) return '';
+  return section('needs', 'What I need', `<ul class="chip-list">${card.requirements.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>`);
+}
+
+/* C — sources. Numbered so other sections can point at them; tier label is text, not colour. */
+function sources(card) {
+  const warn = card.no_credible_testing
+    ? `<p class="honest-note"><strong>Thin evidence:</strong> ${escapeHtml(card.no_credible_testing)}</p>` : '';
+  const rows = card.sources.map((s, i) => `
+    <li id="src-${i + 1}">
+      <span class="src-num">${i + 1}</span>
+      <div>
+        ${s.url ? `<a href="${escapeHtml(s.url)}" rel="noopener" target="_blank">${escapeHtml(s.name)}</a>` : escapeHtml(s.name)}
+        <span class="tier-chip tier-${escapeHtml(s.tier)}">${escapeHtml(TIER_LABELS[s.tier] || s.tier)}</span>
+        <span class="muted">· ${escapeHtml(s.dated)}</span>
+      </div>
+    </li>`).join('');
+  return section('sources', 'Where this comes from', `${warn}<ol class="source-list">${rows}</ol>`);
+}
+
+/* D — finalists */
+function finalists(card) {
+  const items = card.finalists.map(f => `
+    <li class="finalist">
+      <h4>${escapeHtml(f.name)}</h4>
+      <p><strong>Why it's here:</strong> ${escapeHtml(f.why)}</p>
+      ${Array.isArray(f.notes) && f.notes.length ? `<p class="muted small">What sources say:</p><ul>${f.notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>` : ''}
+      <p class="store-links">${(f.stores || []).map(s => `<a href="${escapeHtml(s.url)}" rel="noopener" target="_blank">See at ${escapeHtml(s.host || hostOf(s.url))} →</a>`).join(' ')}</p>
+    </li>`).join('');
+  return section('finalists', `The finalists (${card.finalists.length})`, `<ul class="finalist-grid">${items}</ul>`);
+}
+
+/* E — what makes them different (F4). Only spec rows whose values differ; a spec one finalist
+   lacks reads "Not published", never blank (BRIEF §4). */
+function differences(card) {
+  const fs = card.finalists;
+  let table = '';
+  if (fs.length < 2) {
+    table = `<p class="empty-note"><strong>${MESSAGES.titles.notEnoughToCompare}.</strong> ${MESSAGES.empty.notEnoughToCompare}</p>`;
+  } else if (fs.some(f => f.specs)) {
+    const keys = [...new Set(fs.flatMap(f => Object.keys(f.specs || {})))];
+    const val = (f, k) => (f.specs && f.specs[k] != null ? String(f.specs[k]) : 'Not published');
+    const differing = keys.filter(k => new Set(fs.map(f => val(f, k))).size > 1);
+    const label = k => k.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+    table = differing.length ? `
+      <div class="table-wrap"><table class="diff-table">
+        <thead><tr><th scope="col">What differs</th>${fs.map(f => `<th scope="col">${escapeHtml(f.name)}</th>`).join('')}</tr></thead>
+        <tbody>${differing.map(k => `<tr><th scope="row">${escapeHtml(label(k))}</th>${fs.map(f => `<td${val(f, k) === 'Not published' ? ' class="muted"' : ''}>${escapeHtml(val(f, k))}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>` : '<p class="muted">The published specs are the same for every finalist.</p>';
+  } else {
+    table = '<p class="muted">The sources for this card don\'t publish specs we can line up side by side, so the differences below come from the research notes.</p>';
+  }
+  const branches = (card.choose_if || []).map(b => `<li>Choose <strong>${escapeHtml(b.pick)}</strong> if ${escapeHtml(b.condition)}.</li>`).join('');
+  const fallback = card.default_pick ? `<li>If you don't know which, get <strong>${escapeHtml(card.default_pick)}</strong>.</li>` : '';
+  return section('diff', 'What makes them different', `${table}
+    <ul class="choose-list">${branches}${fallback}</ul>
+    <p class="muted small">A summary of the sources above, not a ruling.</p>`);
+}
+
+/** Price rows split into priced (sorted cheapest first) and unpriced. Kept separate from the
+ *  HTML so the share message (G) uses exactly the same numbers as the table (F). */
+function priceRows(card, prices) {
+  const rows = prices?.finalists?.rows || [];
+  const priced = rows.filter(r => r.status === 'ok' && typeof r.price === 'number').sort((a, b) => a.price - b.price);
+  // A finalist store with no usable row still gets its own line: a missing row reads as "worse
+  // option", which is a lie (decision 0005). Link comes from the card, since a failed row may not
+  // carry a URL.
+  const unpriced = [];
+  for (const f of card.finalists) for (const s of f.stores || []) {
+    const host = s.host || hostOf(s.url);
+    if (!priced.some(p => p.finalist === f.name && p.store === host)) unpriced.push({ finalist: f.name, store: host, url: s.url });
+  }
+  return { priced, unpriced };
+}
+
+/* F — today's price at each store (F5) */
+function pricesSection(card, prices) {
+  const { priced, unpriced } = priceRows(card, prices);
+  const pricedHtml = priced.map((r, i) => {
+    const stale = r.price_checked_at && r.checked_at && r.price_checked_at < r.checked_at;
+    return `
+    <tr>
+      <td data-label="Product">${escapeHtml(r.finalist)}${i === 0 ? ' <span class="lowest-tag">Lowest</span>' : ''}</td>
+      <td data-label="Store"><a href="${escapeHtml(r.url || '#')}" rel="noopener" target="_blank">${escapeHtml(r.store)}</a></td>
+      <td data-label="Price" class="num">${r.from_price ? 'from ' : ''}${money(r.price, r.currency)}${r.was ? `<br><span class="muted small">store says was <s>${money(r.was, r.currency)}</s></span>` : ''}</td>
+      <td data-label="Checked" class="muted small">${escapeHtml(when(r.price_checked_at || r.checked_at))}${stale ? `<br><span class="stale">${MESSAGES.drafts.stalePrice}</span>` : ''}</td>
+    </tr>`;
+  }).join('');
+  const unpricedHtml = unpriced.map(u => `
+    <tr class="unpriced">
+      <td data-label="Product">${escapeHtml(u.finalist)}</td>
+      <td data-label="Price" colspan="3">price not shown — <a href="${escapeHtml(u.url)}" rel="noopener" target="_blank">see at ${escapeHtml(u.store)} →</a></td>
+    </tr>`).join('');
+  const notes = [];
+  if (unpriced.length) notes.push(`<strong>${MESSAGES.titles.noPrice}:</strong> ${MESSAGES.empty.noPrice} We only show prices from stores that publish them openly; others are linked instead.`);
+  if (priced.some(r => r.was)) notes.push(`<strong>${MESSAGES.titles.saleUnknown}:</strong> a "was" price is the store's own claim. We haven't verified the discount.`);
+  if (!prices) notes.push(`No prices have been checked for this card yet.`);
+  return section('prices', "Today's price at each store", `
+    <div class="table-wrap"><table class="price-table">
+      <thead><tr><th scope="col">Product</th><th scope="col">Store</th><th scope="col">Price</th><th scope="col">Checked</th></tr></thead>
+      <tbody>${pricedHtml}${unpricedHtml}</tbody>
+    </table></div>
+    ${notes.map(n => `<p class="muted small">${n}</p>`).join('')}`);
+}
+
+/** Plain-text message (F6, BRIEF §6, Avery §3G). No markdown, numbered items, short dash lines.
+ *  Built from card data with a template: the same input always gives the same text. */
+export function shareText(card, prices) {
+  const { priced } = priceRows(card, prices);
+  // Avery's target is 600 characters. Product names are the long part, so each one is written
+  // once and the "choose" lines refer back to it by number ("Get 2 if…").
+  const num = name => card.finalists.findIndex(f => f.name === name) + 1;
+  const lines = [`Shortlist: ${card.title}`, ''];
+  card.finalists.forEach((f, i) => {
+    const best = priced.find(p => p.finalist === f.name);
+    lines.push(`${i + 1}. ${f.name}`);
+    lines.push(best ? `- ${best.from_price ? 'from ' : ''}${money(best.price, best.currency)} at ${best.store}` : `- price not shown, see ${(f.stores || []).map(s => s.host || hostOf(s.url)).join(' / ')}`);
+  });
+  const picks = (card.choose_if || []).map(b => `Get ${num(b.pick) || b.pick} if ${b.condition}.`);
+  if (card.default_pick) picks.push(`Not sure? Get ${num(card.default_pick) || card.default_pick}.`);
+  if (picks.length) lines.push('', ...picks);
+  lines.push('', prices?.updated_at ? `Prices checked ${when(prices.updated_at)}. Prices may change.` : 'Prices may change.');
+  return lines.join('\n');
+}
+
+/** Splits text into pieces of at most `size` characters, breaking at a space or line break so
+ *  no word is cut in half. Used to show a long message 600 characters at a time. */
+function pieces(text, size) {
+  const out = [];
+  let rest = text;
+  while (rest.length > size) {
+    let cut = Math.max(rest.lastIndexOf(' ', size), rest.lastIndexOf('\n', size));
+    if (cut <= 0) cut = size; // one enormous word: cut it rather than loop forever
+    out.push(rest.slice(0, cut));
+    rest = rest.slice(cut);
+  }
+  out.push(rest);
+  return out;
+}
+
+/* G — the share box. Shows the first 600 characters (Avery's target); if the message is longer,
+   a "…" button reveals the next 600 each click until it's all shown. Copy always copies the
+   WHOLE message — BRIEF §6 says one complete message, never split. "Edit" swaps the preview for
+   a text box so the reader can change it before copying (Avery §3G). */
+function share(card, prices) {
+  const text = shareText(card, prices);
+  return section('share', 'Send it to someone', `
+    <p class="muted small">Plain text, ready to paste into a message.</p>
+    <div class="share-preview" id="share-preview"></div>
+    <label for="share-text" class="visually-hidden">Edit the message</label>
+    <textarea id="share-text" rows="10" hidden>${escapeHtml(text)}</textarea>
+    <div class="share-actions">
+      <button type="button" class="button" id="share-copy">${MESSAGES.share.copy}</button>
+      <button type="button" class="link-button" id="share-edit">Edit</button>
+      <span id="share-count" class="muted small" aria-live="polite"></span>
+      <span id="share-status" class="muted small" aria-live="polite"></span>
+    </div>`);
+}
+
+/* H — notes: what is uncertain, and what was considered and dropped. */
+function notes(card) {
+  const caveats = Array.isArray(card.caveats) ? card.caveats : card.caveats ? [card.caveats] : [];
+  const dropped = Array.isArray(card.ruled_out) ? card.ruled_out : [];
+  if (!caveats.length && !dropped.length) return '';
+  return section('notes', 'Notes', `
+    ${caveats.length ? `<p class="muted small">Things to know</p><ul>${caveats.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>` : ''}
+    ${dropped.length ? `<p class="muted small">Considered and dropped</p><ul>${dropped.map(d => `<li><strong>${escapeHtml(d.name)}</strong>: ${escapeHtml(d.why)}</li>`).join('')}</ul>` : ''}`);
+}
+
+/** Wires the copy button and live counter. Done here in JS because included HTML can't carry
+ *  its own <script> (CLAUDE.md). */
+function wireShare(el) {
+  const box = el.querySelector('#share-text');
+  const btn = el.querySelector('#share-copy');
+  const edit = el.querySelector('#share-edit');
+  const preview = el.querySelector('#share-preview');
+  const count = el.querySelector('#share-count');
+  const status = el.querySelector('#share-status');
+  if (!box || !btn) return;
+  const limit = MESSAGES.share.limit;
+
+  // Preview: show `shown` pieces of the text, plus a "…" button while any are left.
+  let shown = 1;
+  function drawPreview() {
+    const parts = pieces(box.value, limit);
+    preview.textContent = parts.slice(0, shown).join('');
+    if (shown < parts.length) {
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'more-dots';
+      more.textContent = '…';
+      more.setAttribute('aria-label', `Show more of the message (part ${shown + 1} of ${parts.length})`);
+      more.addEventListener('click', () => { shown++; drawPreview(); preview.querySelector('.more-dots')?.focus(); });
+      preview.append(more);
+    }
+    count.textContent = `${box.value.length} characters${box.value.length > limit ? ` (over ${limit}; tap … to read the rest)` : ''}`;
+  }
+  box.addEventListener('input', () => { shown = 1; drawPreview(); });
+  drawPreview();
+
+  // Edit swaps the preview for the full text box; Done swaps back.
+  edit.addEventListener('click', () => {
+    const editing = box.hidden;
+    box.hidden = !editing;
+    preview.hidden = editing;
+    edit.textContent = editing ? 'Done' : 'Edit';
+    if (editing) box.focus(); else drawPreview();
+  });
+
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(box.value); status.textContent = MESSAGES.share.copied; }
+    // Clipboard needs https or localhost; fall back to selecting the text so it's one Ctrl+C away.
+    catch { box.hidden = false; preview.hidden = true; edit.textContent = 'Done'; box.select(); status.textContent = MESSAGES.share.copyFailed; }
+  });
+}
+
+/** Draws one card. `prices` is data/prices/<slug>.json, or null if never fetched. */
+export function renderCardPage(el, card, prices) {
+  el.innerHTML = `<article aria-labelledby="card-title">
+    ${header(card, prices)}
+    ${requirements(card)}
+    ${sources(card)}
+    ${finalists(card)}
+    ${differences(card)}
+    ${pricesSection(card, prices)}
+    ${share(card, prices)}
+    ${notes(card)}
+  </article>`;
+  wireShare(el);
+}

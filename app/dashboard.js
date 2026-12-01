@@ -12,7 +12,8 @@ import { STAGES } from './schema.js';
 import { MESSAGES } from './messages.js';
 
 // Stage ids are kebab-case in the data; headings are for humans.
-const STAGE_LABELS = {
+// Exported so the card page (app/card.js) uses the same words instead of a second copy.
+export const STAGE_LABELS = {
   'idea': 'Idea',
   'researching': 'Researching',
   'shortlisted': 'Shortlisted',
@@ -25,7 +26,8 @@ const STAGE_LABELS = {
 };
 
 // Card data is hand-written and may contain anything, so never interpolate it raw.
-function escapeHtml(s) {
+// Exported so main.js and card.js share this one copy.
+export function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
@@ -35,9 +37,13 @@ function renderCard(card) {
   // A card with no fetchable price is the normal case for big-box-only shortlists (decision
   // 0003), so the dashboard says so plainly rather than leaving an empty-looking entry.
   const priced = Array.isArray(card.prices) && card.prices.length;
+  // F3 tile (Avery's design): the title is the link to the card page, and the stage is written
+  // out as a chip so it never relies on colour alone (WCAG). encodeURIComponent because a slug
+  // is hand-written too.
   return `
     <li class="dash-card">
-      <h4>${escapeHtml(card.title)}</h4>
+      <span class="stage-chip">${escapeHtml(STAGE_LABELS[card.stage] || card.stage)}</span>
+      <h4><a href="#card/${encodeURIComponent(card.slug)}">${escapeHtml(card.title)}</a></h4>
       <p class="dash-meta">
         ${finalists.length} finalist${finalists.length === 1 ? '' : 's'}
         · researched ${escapeHtml(card.researched_on)}
@@ -46,7 +52,7 @@ function renderCard(card) {
       <ul class="dash-finalists">
         ${finalists.map(f => `<li>${escapeHtml(f.name)}</li>`).join('')}
       </ul>
-      <p class="dash-price-note">${priced ? `${card.prices.length} price row${card.prices.length === 1 ? '' : 's'}` : 'No prices shown — these stores are linked, not priced'}</p>
+      <p class="dash-price-note">${priced ? `${card.prices.length} price row${card.prices.length === 1 ? '' : 's'}` : 'Prices: open the card to see each store'}</p>
     </li>`;
 }
 
