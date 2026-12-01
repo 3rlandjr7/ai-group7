@@ -84,6 +84,73 @@ Newest at the top. A bug isn't closed until the **Proof of fix** is filled in.
   cards are written.
 - **Status:** fixed
 
+### BUG-011 : Decision 0009's new page elements never got the page gutter, so the home page rendered unstyled
+
+- **Found:** 2026-12-01, by Rene, looking at the live site after the merge — *"the new changes look
+  bad"*. No automated check caught it, because every check asked about console errors and overflow,
+  and none asked whether the content was in the right place.
+- **What happened:** On `main`, measured at 1280px with `getBoundingClientRect()`:
+
+  | Element | Left edge | Width |
+  |---|---|---|
+  | `#dashboard` content | 122px | 1100 |
+  | `.slim-hero` | **0px** | 512 |
+  | `details.pitch` | **0px** | **1280 (full bleed)** |
+
+  Everything decision 0009 added sat 122px out of line with the cards. Opening a fold was worse:
+  the headline, the problem/helps cards, the three personas and the comparison grid were all flush
+  against the left edge and the mascot illustration was clipped off the right.
+- **Root cause:** `styles.css:69` put the page's gutter, max-width and centering on **`main >
+  section`** alone. 0009 added `main > p.slim-hero` and `main > details.pitch`, and moved
+  About/Features out of `main > section` into the folds, so none of them matched the selector any
+  more. A second mistake hid the first: the rule written to patch it,
+  `details.pitch[open] > div > section`, **matched nothing at all** — the include script in
+  `index.html` *replaces* each `<div data-include>` with the section itself, so the real shape is
+  `details.pitch > section`. The patch silently did nothing, which is why the fold looked broken
+  even though CSS had been written for it.
+- **Fix:** `styles.css` — the page column now names every direct child of `<main>` that holds
+  content, in one rule, with `details.pitch > section` supplying vertical rhythm only (horizontal
+  comes from the `<details>`, or the content would be inset twice). Vertical padding trimmed on the
+  slim hero and the collapsed folds, which `--space-xl` had turned into ~210px and ~150px of dead
+  air. `.slim-hero` lost its `max-width`, which had made its `border-bottom` stop at 512px of a
+  1280px page — a rule crossing two-fifths of the page and stopping.
+- **Proof of fix:** asserted, not eyeballed — the content edge of `.slim-hero`, both
+  `details.pitch > summary`, all three `details.pitch > section` and `#dashboard h2` all measure
+  **122px**; `details.pitch` width 1100, not 1280; no illustration past the viewport; slim-hero to
+  "Your purchases" gap **70px**, was ~180. 42 page/width/theme combinations clean.
+- **Lesson:** a selector that matches nothing fails silently. The CSS written for the fold was never
+  checked against the live DOM, only against the markup in `index.html` — and the include script
+  changes that markup before the browser sees it.
+
+### BUG-010 : Dashboard tiles printed one product's price under a different product's name
+
+- **Found:** 2026-12-01, while reviewing the home page as a user. Shipped to `main` in PR #11 and
+  survived every check we ran, because no check compared the price to the pick.
+- **What happened:** A tile showed **`PICK Logitech G316 X 98`** and, on the line directly beneath
+  it, **`$76.49 at keychron.com`**. That $76.49 is the **Keychron V5 8K**, a different finalist; the
+  Logitech row is `bad-url` and has no price at all. Same on the pressure cooker: `PICK Ninja Foodi
+  SmartLid XL` above `$219.99 at instantpot.com`, which is the **Instant Pot Duo Crisp**. And on the
+  razor: `PICK Henson AL13` above `$39.95 at supply.co`, another razor entirely. **Three of the four
+  priced tiles** stated a price the recommended product does not have.
+- **Why it matters:** nothing on the tile said the price belonged to a different product, so the
+  only available reading is that the pick costs that much. On a site whose whole claim is honesty
+  about prices and sources, this is the worst kind of defect — confidently wrong, and on the page
+  everyone sees first.
+- **Root cause:** `app/dashboard.js` sorted *all* priced rows and took `[0]`, then rendered it under
+  the pick with no attribution. The tile rebuild asked "what does it cost" and answered with the
+  cheapest number available, never checking whose it was.
+- **Fix:** prefer the pick's own priced row. When the pick has no price — usually because the
+  fetcher could not read its store URL — still show the cheapest, but **name the product**:
+  *"$76.49 for the Keychron V5 8K"*. Long finalist names are clipped to 26 characters with the full
+  name in the `title` attribute, because the untruncated version wrapped the tile to three lines.
+- **Proof of fix:** asserted per card against `data/prices/<slug>.json` — for all six, the price
+  shown either comes from a row whose `finalist` equals the pick, or the tile names the other
+  product. `gaming-keyboard` now reads *"$76.49 for the Keychron V5 8K"*; `multi-cooker` reads
+  *"$219.99 for the Instant Pot Duo Crisp 6.5…"*; `safety-razor` now shows the Henson's own
+  **$89.00 at hensonshaving.com** instead of another razor's $39.95.
+- **Lesson:** "0 console errors, no overflow" says nothing about whether the page is telling the
+  truth. Every number on screen needs a check that ties it back to the data it claims to come from.
+
 ### BUG-006 : "Consumer Reports returns 403 to automated clients" — wrong, and it shaped a whole card
 - **Found:** 2026-12-01, by Tester
 - **Severity:** high — it was the stated reason four `most-credible` sources were marked unread,

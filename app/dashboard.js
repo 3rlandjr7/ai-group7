@@ -84,17 +84,36 @@ function renderCard(card, prices) {
   // The pick, stated the same way the card page states it (decision 0005: a default, not a verdict).
   const pick = card.default_pick || (finalists[0] && finalists[0].name) || '';
   const money = r => new Intl.NumberFormat('en-US', { style: 'currency', currency: r.currency || 'USD' }).format(r.price);
+  const clip = (t, n) => (t.length > n ? t.slice(0, n - 1).replace(/[,\s]+$/, '') + '…' : t);
   const outOf = (prices?.finalists?.rows || []).some(r => r.status === 'out-of-stock');
+
+  // BUG-010. This line used to print the cheapest row across ALL finalists directly under the
+  // pick, with nothing saying which product it belonged to. On 2 of the 6 cards that was a
+  // different product: "Pick Logitech G316 X 98" sat above "$76.49 at keychron.com" (the Keychron
+  // V5), and "Pick Ninja Foodi" above "$219.99 at instantpot.com" (the Instant Pot). A reader can
+  // only read that as the pick's price, so the tile stated a price the pick does not have.
+  //
+  // Prefer the pick's own row. When the pick has no price - usually because the fetcher could not
+  // read its store URL - still show the cheapest, but NAME the product, so the number is never
+  // silently attributed to the pick.
+  const forPick = rows.find(r => r.finalist === pick);
+  const shown = forPick || cheapest;
+  const priceLine = !shown
+    ? '<span class="muted">No price — linked only</span>'
+    : forPick
+      ? `<strong>${money(shown)}</strong> <span class="muted">at ${escapeHtml(shown.store)}</span>`
+      // Finalist names run long ("Instant Pot Duo Crisp 6.5 qt, Ultimate Lid, 13-in-1"), and the
+      // full name wrapped this line to three rows on the tile. Clip it and keep the whole thing in
+      // the title attribute; the store is one tap away on the card page.
+      : `<strong>${money(shown)}</strong> <span class="muted" title="${escapeHtml(shown.finalist)} at ${escapeHtml(shown.store)}">for the ${escapeHtml(clip(shown.finalist, 26))}</span>`;
 
   return `
     <li class="dash-card">
       <h4><a href="#card/${encodeURIComponent(card.slug)}">${escapeHtml(card.name || card.title)}</a></h4>
       ${card.subtitle || card.budget ? `<p class="dash-sub">${escapeHtml(card.subtitle || '')}${card.budget ? ` <span class="dash-budget">${escapeHtml(card.budget)}</span>` : ''}</p>` : ''}
       ${pick ? `<p class="dash-pick" title="${escapeHtml(pick)}"><span class="dash-pick-label">Pick</span> <span class="dash-pick-name">${escapeHtml(pick)}</span></p>` : ''}
-      <p class="dash-price">${cheapest
-        ? `<strong>${money(cheapest)}</strong> <span class="muted">at ${escapeHtml(cheapest.store)}</span>`
-        : `<span class="muted">No price — linked only</span>`}</p>
-      <p class="dash-cta">${cheapest ? 'Compare prices' : 'See the research'} &rarr;</p>
+      <p class="dash-price">${priceLine}</p>
+      <p class="dash-cta">${shown ? 'Compare prices' : 'See the research'} &rarr;</p>
       <p class="dash-meta">
         ${finalists.length} finalist${finalists.length === 1 ? '' : 's'}${outOf ? ' · some out of stock' : ''}
         · ${escapeHtml(card.researched_on)}${card.owner ? ` · ${escapeHtml(card.owner)}` : ''}

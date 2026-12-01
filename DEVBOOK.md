@@ -42,6 +42,44 @@ the app without asking you.
 
 ## Entries
 
+### 2026-12-01: Home page — repair decision 0009's layout, and stop tiles quoting the wrong price
+
+- **What changed:** `styles.css` and `app/dashboard.js`. Two defects found by looking at the merged
+  site as a user, not by any check we run.
+- **The layout (BUG-011).** 0009 left every element it added 122px out of line with the cards, and
+  the folded sections ran full-bleed to the viewport edge; opened, the whole marketing page sat
+  flush left with the mascot clipped off the right. Cause: `styles.css:69` gave the page gutter to
+  `main > section` only, and 0009's elements are not `section`s. The rule meant to patch it,
+  `details.pitch[open] > div > section`, **matched nothing** — the include script replaces each
+  `<div data-include>` with the section, so the real shape is `details.pitch > section`. The page
+  column now names every direct child of `<main>` that holds content, in one rule.
+- **The price (BUG-010).** Tiles printed the cheapest price across *all* finalists directly under
+  the PICK line, unattributed. **Three of four priced tiles** named a price the pick does not have
+  — `PICK Logitech G316 X 98` over `$76.49 at keychron.com` (that is the Keychron V5), `PICK Ninja
+  Foodi` over the Instant Pot's `$219.99`, `PICK Henson AL13` over another razor's `$39.95`. Now
+  the tile prefers the pick's own row, and when the pick has no price it names the product the
+  number belongs to: *"$76.49 for the Keychron V5 8K"*.
+- **Why it matters:** the second one is not a styling bug. Nothing on the tile said the price was
+  another product's, so the only available reading was that the pick cost that much — on the page
+  everyone sees first, on a site whose whole claim is honesty about prices.
+- **Definition of Done and evidence:**
+  - [x] **Content edges all measure 122px** — `.slim-hero`, both fold summaries, all three sections
+        inside the opened folds, and `#dashboard h2`. Asserted with `getBoundingClientRect()`, not
+        eyeballed.
+  - [x] **`details.pitch` width 1100, not 1280** — no full bleed.
+  - [x] **No illustration past the right edge** when both folds are open.
+  - [x] **Slim hero → "Your purchases" gap 70px**, from ~180px. Home page 1,207 → **1,127px**.
+  - [x] **Price attribution checked per card** against `data/prices/<slug>.json`: for all six, the
+        price shown comes from the pick's own row, or the tile names the other product.
+  - [x] **42 page/width/theme combinations** (home + 6 cards × 375/768/1280 × light/dark): 0 console
+        errors, no page overflow, no table overflow, card sections still in 0008's order.
+- **Not done:** no fresh-chat Tester or Reviewer pass. `AGENTS.md` asks for both, and BUG-010 is
+  exactly the defect class an author's own checks miss — it shipped to `main` and passed every
+  check we had.
+- **What this says about our checks:** "0 console errors, no overflow" was true of the broken page
+  *and* of a page quoting the wrong price. Neither check asks whether content is in the right place
+  or whether a number is the number it claims to be. Both are now asserted.
+
 ### 2026-12-01: Card page — sections ordered by what the reader needs (decision 0008)
 
 - **What changed:** `app/card.js` only. "Pick X if…" became its own section, **"Which one is for
