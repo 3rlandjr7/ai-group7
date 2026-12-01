@@ -1,0 +1,85 @@
+{
+  "slug": "multi-cooker",
+  "title": "Pressure cooker + air fryer in one machine, single lid, 6.5-8 qt, $200-280",
+  "stage": "shortlisted",
+  "researched_on": "2026-12-01",
+  "owner": "Rene",
+  "requirements": [
+    "pressure cooks and air fries in the same machine",
+    "a single lid — no swapping lids mid-recipe",
+    "6.5-8 quart",
+    "about $200-280"
+  ],
+  "no_credible_testing": "**No top-tier lab has tested either of these as a multi-cooker.** RTINGS lab-tests air fryers and rated an Instant Pot Duo Crisp 6.5QT, but it says plainly it **has not tested the multicooker functions** — and the Ninja it compared against was a **dual-zone air fryer (DZ401/DZ550), not the SmartLid pressure cooker here**. Everything below rests on **hands-on magazine reviews** (fair tier) and buyer reports.",
+  "sources": [
+    { "name": "RTINGS — Ninja Foodi DZ550 vs Instant Pot Duo Crisp 6.5QT (air-fryer lab comparison)", "tier": "most-credible", "dated": "not stated", "url": "https://www.rtings.com/air-fryer/tools/compare/ninja-foodi-dz550-vs-instant-pot-duo-crisp-6-5qt/44939/97133" },
+    { "name": "Homes & Gardens — Ninja Foodi 14-in-1 8-qt XL review (hands-on test of this exact size)", "tier": "fair", "dated": "not stated", "url": "https://homesandgardens.com/reviews/ninja-foodi-14-in-1-8-qt-xl-review" },
+    { "name": "TechRadar — Instant Pot Duo Crisp with Ultimate Lid review", "tier": "fair", "dated": "not stated", "url": "https://www.techradar.com/reviews/instant-pot-duo-crisp-with-ultimate-lid" },
+    { "name": "TechRadar — Ninja Foodi 11-in-1 SmartLid review (the 6.5-qt sibling of this machine)", "tier": "fair", "dated": "not stated", "url": "https://www.techradar.com/reviews/ninja-foodi-11-in-1-smartlid-multi-cooker" },
+    { "name": "Homes & Gardens — Instant Pot vs Ninja Foodi head-to-head", "tier": "fair", "dated": "not stated", "url": "https://www.homesandgardens.com/shopping/instant-pot-vs-ninja-foodi" },
+    { "name": "TopTenReviews — Instant Pot vs Ninja Foodi", "tier": "fair", "dated": "not stated", "url": "https://www.toptenreviews.com/instant-pot-vs-ninja-foodi-multi-cookers" },
+    { "name": "Best Buy customer reviews — Ninja Foodi 14-in-1 8qt XL (buyer reports, not a test)", "tier": "low", "dated": "not stated", "url": "https://www.bestbuy.com/site/reviews/ninja-foodi-14-in-1-8qt-xl-pressure-cooker-steam-fryer-with-smartlid-stainless-black/6471102" }
+  ],
+  "finalists": [
+    {
+      "name": "Ninja Foodi SmartLid XL, 8 qt, 14-in-1",
+      "why": "**The lid never comes off**: the air-fry lid stays attached while it pressure cooks, which is the reason reviewers prefer it over swapping two lids",
+      "specs": {
+        "capacity": "8 qt, serves 8-10",
+        "power": "1760 W",
+        "functions": "14",
+        "lid": "SmartLid — one lid, no swapping",
+        "includes": "8-qt nonstick pot, 5-qt Cook & Crisp basket, deluxe reversible rack"
+      },
+      "notes": [
+        "Homes & Gardens tested **this exact 8-qt XL**: reached pressure in **about 11 minutes**, faster than the 14 the recipe expected",
+        "Their real complaint: the **pressure lever is loose** and can sit well past the SEAL mark",
+        "Best Buy buyers like the single lid but call it **bulky and heavy**; at least one unit **failed after a month**",
+        "TechRadar reviewed the **6.5-qt sibling** and noted it has **no meat probe**",
+        "**4.7 from 583 ratings** on the Kohl's listing screenshotted — **out of stock** when checked 2026-12-01"
+      ],
+      "stores": [
+        { "host": "kohls.com", "url": "https://www.kohls.com/product/prd-5158640/ninja-foodi-smartlid-xl-pressure-cooker-8-qt-14-in-1.jsp" }
+      ]
+    },
+    {
+      "name": "Instant Pot Duo Crisp 6.5 qt, Ultimate Lid, 13-in-1",
+      "why": "**Cheaper, and Homes & Gardens' winner** for best multicooker air fryer — also a single lid, and it fits a smaller counter",
+      "specs": {
+        "capacity": "6.5 qt",
+        "functions": "13",
+        "lid": "One Ultimate Lid — single lid",
+        "extras": "app connectivity, automatic shut-off, timer"
+      },
+      "notes": [
+        "RTINGS rated a **Duo Crisp 6.5QT a weaker air fryer** than the dual-zone Ninja it compared — but that is **air-frying only**, and **not this Ultimate Lid variant** for certain",
+        "Listed between **$199.99 and $219.99** across Target and Best Buy on the same day",
+        "**3.5 stars from 153 ratings** on the Target listing screenshotted — far below the Ninja's 4.7",
+        "**Out of stock** at Target when checked 2026-12-01"
+      ],
+      "stores": [
+        { "host": "target.com", "url": "https://www.target.com/p/instant-pot-6-5-qt-duo-crisp-13-in-1-air-fryer-pressure-cooker-38-slow-cooker-with-one-ultimate-lid/-/A-82647383" },
+        { "host": "instantpot.com", "url": "https://instantpot.com/products/instant-pot-duo-crisp-6-5qt-ultimate-lid-smart-multi-cooker-and-air-fryer" }
+      ]
+    }
+  ],
+  "choose_if": [
+    { "condition": "you **cook for six or more** people at a time", "pick": "Ninja Foodi SmartLid XL, 8 qt, 14-in-1" },
+    { "condition": "your **counter space is tight** — this thing lives out permanently", "pick": "Instant Pot Duo Crisp 6.5 qt, Ultimate Lid, 13-in-1" }
+  ],
+  "default_pick": "Ninja Foodi SmartLid XL, 8 qt, 14-in-1",
+  "ruled_out": [
+    { "name": "Ninja Foodi DZ401 / DZ550", "why": "**dual-zone air fryers, not pressure cookers** — these are the Ninjas RTINGS actually tested, and they are a different product" },
+    { "name": "Instant Pot Pro Crisp", "why": "**8 qt only**, and reviewers describe the Pro Crisp line as **swapping two lids**, which this card rules out" },
+    { "name": "Ninja Foodi SmartLid 6.5 qt", "why": "same machine one size down; kept the **8 qt** for the capacity requirement" }
+  ],
+  "caveats": [
+    "**US buyer**: prices and stock differ elsewhere.",
+    "**No prices are stored.** Kohl's and Target are linked without prices (decision 0003). `instantpot.com` uses the `/products/` URL shape of a **Shopify** store, which 0003 **would** allow prices from — the check could not be run from here (the sandbox network refused the host), so it is **unverified**.",
+    "**Buyers and reviewers disagree sharply.** Homes & Gardens picks the Instant Pot; shoppers rate the Ninja **4.7 (583)** against the Instant Pot's **3.5 (153)**. The default pick follows the buyers, because the review win was for the category rather than a head-to-head of these two units.",
+    "**Both were out of stock** on 2026-12-01.",
+    "**Model names shift by region and year** — the UK 11-in-1 is the US 14-in-1, and Instant Pot sells Duo Crisp, Pro Crisp and Ultimate Lid variants. Check the model before ordering.",
+    "**Order warning (decision 0005):** both candidates came from **store pages first**, not from a source table first."
+  ],
+  "prices": []
+}
