@@ -43,7 +43,7 @@
   --color-rule: #e2ded4;
 
   /* Long prose only - never tables or the finalist grid, which need the full width. */
-  --prose-max: 68ch;
+  --prose-max: 58ch;   /* ~75 rendered characters: Inter's average glyph is narrower than its "0", so 68ch came out at 87 */
 }
 
 /* Anchor targets must clear the sticky header. Without this, clicking a nav link puts the
@@ -64,7 +64,7 @@ img { max-width: 100%; height: auto; }
    attributes so the header doesn't jump when the SVG arrives. */
 .brand { display: flex; flex-direction: column; }
 .logo img { display: block; height: 36px; width: auto; }
-.tagline { margin: 0; color: var(--color-muted); font-size: 0.8rem; line-height: 1.2; }
+.tagline { margin: 0; color: var(--color-muted); font-size: var(--text-xs); line-height: var(--line-tight); }
 
 main > section { padding: var(--space-xl) var(--space-l); max-width: var(--max-width); margin: 0 auto; }
 .site-footer { text-align: center; padding: var(--space-l); color: var(--color-muted); }
@@ -151,7 +151,7 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
    (the story) and nothing jumps when it flips. Hover (mouse), focus (tap on a phone, or Tab on a
    keyboard) both turn it. backface-visibility hides the face pointing away. With reduced motion
    on, the transition is switched off at the bottom of this file, so it swaps instantly instead. */
-#about .persona { perspective: 1000px; border-radius: var(--radius); font-size: 0.95rem; cursor: pointer; }
+#about .persona { perspective: 1000px; border-radius: var(--radius); font-size: var(--text-sm); cursor: pointer; }
 #about .persona:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 #about .persona-inner { display: grid; height: 100%; transform-style: preserve-3d; transition: transform 0.5s ease; }
 #about .persona:hover .persona-inner, #about .persona:focus-within .persona-inner { transform: rotateY(180deg); }
@@ -419,3 +419,11 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px sol
 /* Wider minimum so three finalists do not become three cramped columns. */
 #card .finalist-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 #card .notes-list { max-width: var(--prose-max); }
+
+/* ---- Home page measure ----------------------------------------------------
+   Same fix as the card page: long prose gets a measure, everything that needs
+   the full width (grids, the hero illustration, cards) is left alone. At 1280
+   these ran to 113 characters a line; comfortable is 45-75. */
+#about > p, #features > p, #hero p, #about .sample-quote p,
+#about .problem li, #features li, .dash-intro { max-width: var(--prose-max); }
+#about li, #features li, #about .promise-list li { max-width: var(--prose-max); }
