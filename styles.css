@@ -294,3 +294,55 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px sol
   [data-design="avery"] .logo .logo-mark { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+
+/* ---- Dark mode (F14) ------------------------------------------------------
+   Only the tokens change: nothing outside :root hard-codes a colour, so every
+   rule in this file follows automatically.
+
+   Three selectors on purpose:
+     - the media query follows the operating system, which is what most people want;
+     - [data-theme="light"] lets someone force light on a dark OS;
+     - [data-theme="dark"] forces dark on a light OS.
+   The guard on the media query is what makes the "force light" case work.
+
+   Every pair below was measured against its background, not eyeballed
+   (WCAG AA needs 4.5:1 for normal text):
+     text   #e8e6e3 on bg 14.42:1, on surface 12.97:1
+     muted  #a3abb3 on bg  7.73:1, on surface  6.95:1
+     primary/good #5fc5a8 8.58:1   accent #e09465 7.35:1
+     warn   #e0b35f 9.22:1         bad    #f08a80 7.40:1 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #15171a;
+    --color-surface: #1e2125;
+    --color-text: #e8e6e3;
+    --color-muted: #a3abb3;
+    --color-primary: #5fc5a8;
+    --color-accent: #e09465;
+    --color-good: #5fc5a8;
+    --color-warn: #e0b35f;
+    --color-bad: #f08a80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --color-bg: #15171a;
+  --color-surface: #1e2125;
+  --color-text: #e8e6e3;
+  --color-muted: #a3abb3;
+  --color-primary: #5fc5a8;
+  --color-accent: #e09465;
+  --color-good: #5fc5a8;
+  --color-warn: #e0b35f;
+  --color-bad: #f08a80;
+  color-scheme: dark;
+}
+
+/* ---- Stage filter (F14) --------------------------------------------------- */
+.stage-filter { display: flex; flex-wrap: wrap; gap: var(--space-s); margin: 0 0 var(--space-m); padding: 0; list-style: none; }
+.stage-filter button { font: inherit; font-size: 0.85rem; cursor: pointer; padding: 0.25rem 0.75rem; border-radius: 99px;
+  border: 1px solid var(--color-muted); background: transparent; color: var(--color-text); }
+.stage-filter button[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); font-weight: 700; }
+.theme-toggle { font: inherit; font-size: 0.85rem; cursor: pointer; background: transparent; color: var(--color-text);
+  border: 1px solid var(--color-muted); border-radius: 99px; padding: 0.2rem 0.7rem; }

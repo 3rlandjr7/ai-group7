@@ -109,6 +109,39 @@ export function renderDashboard(el, { cards, problems }) {
   el.innerHTML = `
     ${heading()}
     <p class="data-ok"><strong>${cards.length}</strong> thing${cards.length === 1 ? '' : 's'} we're shopping for. Tap one to see the research.</p>
+    ${stageFilter(byStage)}
     ${stages}
     ${renderProblems(problems)}`;
+  wireStageFilter(el);
+}
+
+/** F14. Only stages that actually have cards get a button - nine buttons where six are dead ends
+ *  is worse than no filter. Hidden entirely below two stages, where filtering means nothing. */
+function stageFilter(byStage) {
+  const present = STAGES.filter(s => (byStage[s] || []).length);
+  if (present.length < 2) return '';
+  const btn = (val, label, on) =>
+    `<li><button type="button" data-stage="${escapeHtml(val)}" aria-pressed="${on}">${escapeHtml(label)}</button></li>`;
+  return `<ul class="stage-filter" aria-label="Filter by stage">
+    ${btn('all', 'All', 'true')}
+    ${present.map(s => btn(s, `${STAGE_LABELS[s] || s} (${byStage[s].length})`, 'false')).join('')}
+  </ul>`;
+}
+
+/** Shows and hides whole stage sections. Deliberately NOT a re-render: the filter is a view of
+ *  what is already on screen, so nothing is refetched and the card tiles keep their DOM. */
+function wireStageFilter(el) {
+  const bar = el.querySelector('.stage-filter');
+  if (!bar) return;
+  bar.addEventListener('click', e => {
+    const hit = e.target.closest('button[data-stage]');
+    if (!hit) return;
+    const want = hit.dataset.stage;
+    bar.querySelectorAll('button[data-stage]').forEach(b =>
+      b.setAttribute('aria-pressed', String(b === hit)));
+    el.querySelectorAll('.dash-stage').forEach(sec => {
+      const id = (sec.getAttribute('aria-labelledby') || '').replace(/^stage-/, '');
+      sec.hidden = want !== 'all' && id !== want;
+    });
+  });
 }
