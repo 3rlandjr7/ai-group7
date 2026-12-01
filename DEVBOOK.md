@@ -42,6 +42,43 @@ the app without asking you.
 
 ## Entries
 
+### 2026-11-30: Tasks #3 and #4: the story, competitors and privacy promise
+- **What changed:** The About section now tells Jordan's story: the laptop bought at a "25% off"
+  that wasn't, and how Shortlist would have helped. It also has a sample customer quote, clearly
+  labelled. The Features section now has "How we compare" (Google Shopping, PayPal Honey,
+  CamelCamelCamel: what each does well and doesn't), "How Shortlist is different", and "Our
+  privacy promise" (no precise location, no payment details). The full research, including what
+  Amazon, Walmart and Best Buy may collect, is in `docs/COMPETITORS-AND-PRIVACY.md`.
+- **Why:**
+  - **It fills the placeholders** made during Tasks #1/#2, so nothing moved around.
+  - **The quote keeps its "Sample customer, not a real review" label**, because Avery's brief says
+    never to present an invented quote as real.
+  - **The tool names are text only**, with no company logos (they're other companies' trademarks).
+  - **The privacy-policy details stay off the page.** They're an AI-assisted summary nobody has
+    re-checked, so the page shouldn't make claims about other companies on that basis.
+  - **No Scout here.** The PDF shows Scout with a laptop and a shield, but Avery's rule keeps Scout
+    to loading, empty and 404 moments.
+  - **The privacy promise is reworded for shoppers** ("We won't track exactly where you are")
+    from the PDF's note to the team ("Do not continuously track…"). The meaning is unchanged.
+- **Definition of Done and evidence** (browser pane, `/preview`):
+  - [x] No `[Task #3` or `[Task #4` text left on the page. The 3 `[Task #5` placeholders remain.
+  - [x] The quote footer reads "Sample customer, not a real review".
+  - [x] 3 comparison boxes and 2 privacy promises render. There is no `<script>` in either
+        section file.
+  - [x] No sideways scroll at 375, 768 and 1280. At 375 the two story boxes and the three tool
+        boxes stack (each 343px wide).
+  - [x] 0 console errors.
+  - [x] BUG-001 is still fixed: clicking About and Features puts each heading about 95px below
+        the header, so neither hides under it.
+  - [x] Contrast: the clay "The problem" heading on beige is 4.4:1. It is large bold text, which
+        only needs 3:1. All other new pairs were already checked (4.69 and above).
+- **Files touched:** `sections/about.html`, `sections/features.html`, `styles.css`, new
+  `docs/COMPETITORS-AND-PRIVACY.md`, `docs/TEAM-TASKS.md`, `docs/PARKING-LOT.md`.
+- **Not confirmed / known limits:** the hero story describes features that are still parked
+  (the questions up front, the "is the sale real?" verdict). The competitor and privacy facts are
+  the teammates' summary and haven't been re-checked against live sources.
+- **Reviewer verdict:** (pending)
+
 ### 2026-11-30: Avery's web design: card page and clickable tiles (F3–F6), design switch
 - **What changed:** Clicking a product on the dashboard now opens its own page (`#card/<slug>`).
   The page follows Avery's design (`docs/AVERY-WEB-DESIGN.md` §3), with these sections:

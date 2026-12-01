@@ -45,6 +45,15 @@ Nothing here is broken, but each would make the site clearer or kinder to use.
     just the design.
 12. **Keep your place:** coming back from a card jumps to the top of the dashboard.
 
+## From Tasks #3 and #4 — 2026-11-30
+
+- **The "How Shortlist helps" story describes features that aren't built yet**: answering a few
+  questions about budget and use first, and checking whether a sale is real. It's fine as a story
+  about where we're headed. When the parked platform work or the "is the sale real?" verdict lands,
+  the story becomes literally true. Until then, don't quote it as a feature list.
+- **Re-check the privacy findings** in `docs/COMPETITORS-AND-PRIVACY.md` against the live
+  Amazon, Walmart and Best Buy policies before using them outside the class project.
+
 ## Avery's platform ideas
 
 Next.js, database, Vercel, SerpApi price search, typing in products, editing cards, demo

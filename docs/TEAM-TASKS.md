@@ -10,8 +10,8 @@ Placeholders on the site are marked **`[Task #N — coming soon]`**. To find the
 |---|---|---|---|---|
 | 1 | Brand designer | ✅ **Done** (2026-11-30) | Logo, app icon, mascot Scout, palette | `assets/brand/` (`logo.svg`, `mark.svg`, `favicon.svg`, `scout.svg`), shown in the header and the tab; Scout on `404.html` |
 | 2 | Voice of the app | ✅ **Done** (2026-11-30) | Tagline, 8 loading lines, empty / error / 404 messages | `app/messages.js` (all wording in one place); tagline in the header; `404.html` |
-| 3 | Story writer | ⏳ Waiting | Problem story (3 sentences), hero story (3 sentences), one sample quote | `sections/about.html` — "The problem", "How Shortlist helps", the quote block. The quote must stay labelled as a sample |
-| 4 | Competitor spy + Privacy reader | ⏳ Waiting | 3 tools compared, 1 "how we're different" sentence; data 3 shopping sites collect, 2 things we won't collect | `sections/features.html` — "How we're different" and "Our privacy promise". The full comparison and privacy notes go in a doc, not on the page |
+| 3 | Story writer | ✅ **Done** (2026-11-30) | Problem story (3 sentences), hero story (3 sentences), one sample quote | `sections/about.html` — "The problem", "How Shortlist helps", the quote block. The quote must stay labelled as a sample |
+| 4 | Competitor spy + Privacy reader | ✅ **Done** (2026-11-30) | 3 tools compared, 1 "how we're different" sentence; data 3 shopping sites collect, 2 things we won't collect | `sections/features.html` — "How we compare" (3 tools), "How Shortlist is different", "Our privacy promise". What Amazon / Walmart / Best Buy collect is in `docs/COMPETITORS-AND-PRIVACY.md`, not on the page |
 | 5 | Persona writer | ⏳ Waiting | 3 profiles: name, age, job, shopping habit, one frustration, what they want | `sections/about.html` — "Who it's for" list |
 | 6 | Budget planner | ⏳ Waiting | Every tool we need, its cost and pricing link, which free options work | **Not on the site.** Goes in a doc (e.g. `docs/BUDGET.md`) for the team and the grader |
 
