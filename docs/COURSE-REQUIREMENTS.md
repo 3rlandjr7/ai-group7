@@ -109,6 +109,7 @@ what the entry would say.
 | [0005](decisions/0005-research-stores-judgment-not-verdicts.md) | Research stores judgment, not verdicts | 2026-11-19 |
 | [0006](decisions/0006-fetcher-design.md) | Prices fetched into their own files by a zero-dependency job | 2026-11-20 |
 | [0007](decisions/0007-avery-plans-camila-builds.md) | Avery plans the page build, Camila implements it; the per-teammate component split is dropped | 2026-11-20 |
+| [0008](decisions/0008-card-sections-ordered-by-reader-need.md) | Card sections ordered by what the reader needs, not by how the research was done | 2026-12-01 |
 
 **Assumptions resolved:** A2 — plain HTML/CSS is *acceptable but not required* (2026-11-19).
 
