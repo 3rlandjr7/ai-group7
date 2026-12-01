@@ -119,7 +119,10 @@ function differences(card) {
         <tbody>${differing.map(k => `<tr><th scope="row">${escapeHtml(label(k))}</th>${fs.map(f => `<td${val(f, k) === 'Not published' ? ' class="muted"' : ''}>${escapeHtml(val(f, k))}</td>`).join('')}</tr>`).join('')}</tbody>
       </table></div>` : '<p class="muted">The published specs are the same for every finalist.</p>';
   } else {
-    table = '<p class="muted">The sources for this card don\'t publish specs we can line up side by side, so the differences below come from the research notes.</p>';
+    // Only promise notes if there ARE notes. dinner-plates has neither specs nor notes, and this
+    // line used to tell the reader the differences were "below" when nothing was.
+    const anyNotes = fs.some(f => (f.notes || []).length);
+    table = `<p class="empty-note">The sources for this card don't publish specs we can line up side by side${anyNotes ? ', so the differences below come from the research notes' : '. No one has added research notes for it either'}.</p>`;
   }
   const nSrc = (card.sources || []).length;
   const branches = (card.choose_if || []).map(b => `<li>Pick <strong>${escapeHtml(b.pick)}</strong> if ${rich(b.condition, nSrc)}.</li>`).join('');
@@ -191,10 +194,12 @@ export function shareText(card, prices) {
   // Avery's target is 600 characters. Product names are the long part, so each one is written
   // once and the "choose" lines refer back to it by number ("Get 2 if…").
   const num = name => card.finalists.findIndex(f => f.name === name) + 1;
-  const lines = [`Shortlist: ${card.title}`, ''];
+  // Everything that reaches the clipboard goes through plain(): a ** or a [n] in a title or a
+  // finalist name would otherwise land verbatim in someone's text message.
+  const lines = [`Shortlist: ${plain(card.title)}`, ''];
   card.finalists.forEach((f, i) => {
     const best = priced.find(p => p.finalist === f.name);
-    lines.push(`${i + 1}. ${f.name}`);
+    lines.push(`${i + 1}. ${plain(f.name)}`);
     const where = (f.stores || []).map(s => s.host || hostOf(s.url)).join(' / ');
     // Without the `where` guard this read "- price not shown, see " with nothing after it, so a
     // pasted message looked truncated (F6 requires it to read complete).
@@ -248,8 +253,8 @@ function notes(card) {
   const dropped = Array.isArray(card.ruled_out) ? card.ruled_out : [];
   if (!caveats.length && !dropped.length) return '';
   return section('notes', 'Notes', `
-    ${caveats.length ? `<p class="muted small">Good to know</p><ul>${caveats.map(c => `<li>${rich(c, nSrc)}</li>`).join('')}</ul>` : ''}
-    ${dropped.length ? `<p class="muted small">Dropped, and why</p><ul>${dropped.map(d => `<li><strong>${escapeHtml(d.name)}</strong>: ${rich(d.why, nSrc)}</li>`).join('')}</ul>` : ''}`);
+    ${caveats.length ? `<p class="muted small">Good to know</p><ul class="notes-list">${caveats.map(c => `<li>${rich(c, nSrc)}</li>`).join('')}</ul>` : ''}
+    ${dropped.length ? `<p class="muted small">Dropped, and why</p><ul class="notes-list">${dropped.map(d => `<li><strong>${escapeHtml(d.name)}</strong>: ${rich(d.why, nSrc)}</li>`).join('')}</ul>` : ''}`);
 }
 
 /** Wires the copy button and live counter. Done here in JS because included HTML can't carry

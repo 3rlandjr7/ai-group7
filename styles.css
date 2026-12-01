@@ -23,6 +23,27 @@
   --space-xl: 4rem;
   --radius: 12px;
   --max-width: 1100px;
+
+  /* Type scale. Before this there were no size tokens at all and the card page used ten
+     different size/weight pairs, which is the main reason it read as unstyled. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --line-tight: 1.25;
+  --line-base: 1.6;
+
+  /* Two border tokens on purpose. WCAG 1.4.11 asks 3:1 for a UI COMPONENT boundary (inputs,
+     buttons, chips) - that is --color-control. A hairline between table rows is decorative, so
+     holding it to 3:1 would make the page look like a spreadsheet; that is --color-rule.
+     Measured: control 3.24:1 on surface / 3.56:1 on bg. */
+  --color-control: #8a8477;
+  --color-rule: #e2ded4;
+
+  /* Long prose only - never tables or the finalist grid, which need the full width. */
+  --prose-max: 68ch;
 }
 
 /* Anchor targets must clear the sticky header. Without this, clicking a nav link puts the
@@ -76,7 +97,7 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
 #add-panel { margin-top: var(--space-m); padding: var(--space-m) var(--space-l); background: var(--color-surface); border-radius: var(--radius); border-top: 4px solid var(--color-accent); }
 #add-panel h3 { margin-top: var(--space-s); color: var(--color-primary); }
 #add-panel label { display: block; margin-top: var(--space-m); font-weight: 700; }
-#add-panel .hint { display: block; font-weight: 400; color: var(--color-muted); font-size: 0.85rem; }
+#add-panel .hint { display: block; font-weight: 400; color: var(--color-muted); font-size: var(--text-sm); }
 #add-panel input[type="text"] { width: 100%; margin-top: 0.3rem; padding: 0.55rem 0.75rem; font: inherit; border: 1px solid var(--color-muted); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text); }
 #add-panel fieldset { margin-top: var(--space-m); border: 0; padding: 0; }
 #add-panel legend { font-weight: 700; }
@@ -86,7 +107,7 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
 #add-panel .add-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-m); margin-top: var(--space-s); }
 #add-panel .add-actions .button { margin-top: 0; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
 #add-panel .link-button { background: none; border: 0; padding: 0; color: var(--color-primary); text-decoration: underline; font: inherit; cursor: pointer; }
-#add-panel .tip { margin-bottom: 0; color: var(--color-muted); font-size: 0.9rem; }
+#add-panel .tip { margin-bottom: 0; color: var(--color-muted); font-size: var(--text-sm); }
 
 /* Intro (sections/hero.html): the top of the home page. */
 #hero { padding-bottom: var(--space-l); position: relative; isolation: isolate; }
@@ -106,9 +127,9 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
 /* Gentle wave on load; skipped for people who turn motion off (rule at the bottom of the file). */
 @keyframes scout-hello { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-4deg); } 60% { transform: rotate(3deg); } }
 #hero .hero-scout { animation: scout-hello 1.6s ease-in-out 0.3s 2; transform-origin: 50% 90%; }
-#hero .hero-kicker { margin: 0 0 var(--space-s); color: var(--color-accent); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+#hero .hero-kicker { margin: 0 0 var(--space-s); color: var(--color-accent); font-weight: 700; font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.05em; }
 #hero h1 { margin: 0; max-width: 22ch; font-size: clamp(1.8rem, 5vw, 3rem); color: var(--color-text); }
-#hero .hero-lead { max-width: 40rem; font-size: 1.1rem; color: var(--color-muted); }
+#hero .hero-lead { max-width: 40rem; font-size: var(--text-lg); color: var(--color-muted); }
 
 /* About: Task #3 story (sections/about.html). Problem and hero sit side by side like the PDF:
    clay edge = what went wrong, green edge = how Shortlist helps. auto-fit stacks them on phones. */
@@ -120,11 +141,11 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
 #about .story-hero { border-color: var(--color-primary); }
 #about .story-hero h3 { color: var(--color-primary); }
 #about .sample-quote { margin: var(--space-l) 0; padding: var(--space-m) var(--space-l); border-left: 4px solid var(--color-primary); background: var(--color-surface); border-radius: 0 var(--radius) var(--radius) 0; }
-#about .sample-quote p { margin: 0; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-primary); line-height: 1.4; }
-#about .sample-quote footer { margin-top: var(--space-s); color: var(--color-muted); font-size: 0.9rem; }
+#about .sample-quote p { margin: 0; font-family: var(--font-heading); font-size: var(--text-lg); font-weight: 700; color: var(--color-primary); line-height: 1.4; }
+#about .sample-quote footer { margin-top: var(--space-s); color: var(--color-muted); font-size: var(--text-sm); }
 
 /* About: Task #5 personas. Three made-up shoppers, 3 across on a computer, stacked on phones. */
-#about .persona-note { margin-top: 0; color: var(--color-muted); font-size: 0.9rem; font-style: italic; }
+#about .persona-note { margin-top: 0; color: var(--color-muted); font-size: var(--text-sm); font-style: italic; }
 #about .persona-grid { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 /* Flip cards. Both faces sit in the same grid cell, so the card is as tall as its longer face
    (the story) and nothing jumps when it flips. Hover (mouse), focus (tap on a phone, or Tab on a
@@ -138,20 +159,20 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
 #about .persona-front { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-top: 4px solid var(--color-primary); }
 #about .persona-front img { width: 120px; height: 120px; margin-bottom: var(--space-s); }
 #about .persona-back { transform: rotateY(180deg); border-top: 4px solid var(--color-accent); }
-#about .persona .persona-nick { font-family: var(--font-heading); font-weight: 800; font-size: 1.05rem; color: var(--color-text); line-height: 1.3; }
-#about .persona .persona-cue { margin: var(--space-s) 0 0; font-size: 0.8rem; color: var(--color-primary); font-weight: 700; }
-#about .persona h4 { margin: 0; font-family: var(--font-heading); font-size: 1.15rem; color: var(--color-primary); }
+#about .persona .persona-nick { font-family: var(--font-heading); font-weight: 800; font-size: var(--text-base); color: var(--color-text); line-height: 1.3; }
+#about .persona .persona-cue { margin: var(--space-s) 0 0; font-size: var(--text-xs); color: var(--color-primary); font-weight: 700; }
+#about .persona h4 { margin: 0; font-family: var(--font-heading); font-size: var(--text-lg); color: var(--color-primary); }
 #about .persona p { margin: 0 0 var(--space-s); }
-#about .persona .persona-meta { color: var(--color-muted); font-size: 0.9rem; }
-#about .persona .persona-label { margin-bottom: 0.15rem; font-size: 0.8rem; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+#about .persona .persona-meta { color: var(--color-muted); font-size: var(--text-sm); }
+#about .persona .persona-label { margin-bottom: 0.15rem; font-size: var(--text-xs); font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 
 /* Features: Task #4 (sections/features.html). Three tool boxes that stack on phones. */
 #features .compare-grid { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 #features .compare-card { background: var(--color-surface); border-radius: var(--radius); padding: var(--space-m); }
-#features .compare-card h4 { margin: 0 0 var(--space-s); font-family: var(--font-heading); font-size: 1.1rem; }
-#features .compare-card ul { margin: 0 0 var(--space-s); padding-left: 1.1rem; font-size: 0.9rem; }
+#features .compare-card h4 { margin: 0 0 var(--space-s); font-family: var(--font-heading); font-size: var(--text-lg); }
+#features .compare-card ul { margin: 0 0 var(--space-s); padding-left: 1.1rem; font-size: var(--text-sm); }
 /* The labels are words, not just icons or colour, so they read the same for everyone. */
-#features .compare-label { margin: var(--space-s) 0 0.25rem; font-size: 0.8rem; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+#features .compare-label { margin: var(--space-s) 0 0.25rem; font-size: var(--text-xs); font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 #features .callout { background: var(--color-surface); border-left: 4px solid var(--color-primary); padding: var(--space-m); border-radius: 0 var(--radius) var(--radius) 0; }
 #features .promise-list li { margin-bottom: var(--space-s); }
 
@@ -166,7 +187,7 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
 
 /* Data layer status and errors (F2). A broken card has to be visible, not silent — the whole
    point of validating is that someone notices. */
-.data-ok { color: var(--color-muted); font-size: 0.9rem; }
+.data-ok { color: var(--color-muted); font-size: var(--text-sm); }
 .data-problems { border-left: 4px solid var(--color-bad); background: var(--color-surface); padding: var(--space-m); border-radius: 0 var(--radius) var(--radius) 0; }
 .data-problems code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em; }
 .data-problems ul { margin: var(--space-s) 0; }
@@ -177,18 +198,18 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
 #dashboard .dash-stage { margin-top: var(--space-l); }
 #dashboard .dash-stage h3 { display: flex; align-items: center; gap: var(--space-s); margin: 0 0 var(--space-m); color: var(--color-primary); }
 /* The count sits in the heading because a stage name without a number answers half the question. */
-#dashboard .dash-count { background: var(--color-primary); color: var(--color-bg); font-size: 0.8rem; border-radius: var(--radius); padding: 0 var(--space-s); }
+#dashboard .dash-count { background: var(--color-primary); color: var(--color-bg); font-size: var(--text-xs); border-radius: var(--radius); padding: 0 var(--space-s); }
 #dashboard .dash-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 #dashboard .dash-card { background: var(--color-surface); border-radius: var(--radius); padding: var(--space-m); }
 #dashboard .dash-card h4 { margin: 0 0 var(--space-s); font-family: var(--font-heading); line-height: 1.3; }
-#dashboard .dash-meta { margin: 0 0 var(--space-s); color: var(--color-muted); font-size: 0.85rem; }
-#dashboard .dash-finalists { margin: 0 0 var(--space-s); padding-left: 1.1rem; font-size: 0.9rem; }
-#dashboard .dash-price-note { margin: 0; color: var(--color-muted); font-size: 0.8rem; }
+#dashboard .dash-meta { margin: 0 0 var(--space-s); color: var(--color-muted); font-size: var(--text-sm); }
+#dashboard .dash-finalists { margin: 0 0 var(--space-s); padding-left: 1.1rem; font-size: var(--text-sm); }
+#dashboard .dash-price-note { margin: 0; color: var(--color-muted); font-size: var(--text-xs); }
 #dashboard .dash-card h4 a { color: var(--color-text); }
 #dashboard .dash-card h4 a:hover, #dashboard .dash-card h4 a:focus-visible { color: var(--color-primary); }
 
 /* Stage chip (F3): the stage written out as text, so it never relies on colour alone. */
-.stage-chip { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.6rem; border-radius: 99px; background: var(--color-primary); color: var(--color-bg); }
+.stage-chip { display: inline-block; font-size: var(--text-xs); font-weight: 700; padding: 0.1rem 0.6rem; border-radius: 99px; background: var(--color-primary); color: var(--color-bg); }
 #dashboard .stage-chip { margin-bottom: var(--space-s); }
 
 /* ---------- Purchase card page (F3–F6, Avery's design: docs/AVERY-WEB-DESIGN.md §3) ----------
@@ -197,22 +218,22 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
 [data-view="card"] main > :not(#card) { display: none; }
 #card:empty { display: none; }   /* otherwise its section padding leaves a gap on the dashboard */
 #card .back-link { display: block; width: fit-content; margin-bottom: var(--space-m); color: var(--color-primary); }
-#card h2 { margin: var(--space-s) 0; font-size: 1.8rem; }
-#card .card-meta { color: var(--color-muted); font-size: 0.9rem; margin: 0; }
+#card h2 { margin: var(--space-s) 0; font-size: var(--text-xl); }
+#card .card-meta { color: var(--color-muted); font-size: var(--text-sm); margin: 0; }
 #card .card-section { margin-top: var(--space-l); padding: var(--space-m) var(--space-l); background: var(--color-surface); border-radius: var(--radius); }
 #card .card-section h3 { margin-top: var(--space-s); color: var(--color-primary); }
 #card .muted { color: var(--color-muted); }
-#card .small { font-size: 0.85rem; }
+#card .small { font-size: var(--text-sm); }
 #card .chip-list { display: flex; flex-wrap: wrap; gap: var(--space-s); list-style: none; padding: 0; margin: 0; }
-#card .chip-list li { background: var(--color-bg); border-radius: 99px; padding: 0.15rem 0.75rem; font-size: 0.9rem; }
-#card .honest-note { border-left: 4px solid var(--color-accent); background: var(--color-bg); padding: var(--space-s) var(--space-m); border-radius: 0 var(--radius) var(--radius) 0; font-size: 0.9rem; }
+#card .chip-list li { background: var(--color-bg); border-radius: 99px; padding: 0.15rem 0.75rem; font-size: var(--text-sm); }
+#card .honest-note { border-left: 4px solid var(--color-accent); background: var(--color-bg); padding: var(--space-s) var(--space-m); border-radius: 0 var(--radius) var(--radius) 0; font-size: var(--text-sm); }
 
 /* Sources (C): numbered so claims can point back to them; tier written as text. */
 #card .source-list { list-style: none; padding: 0; margin: 0; }
 #card .source-list li { display: flex; gap: var(--space-s); padding: var(--space-s) 0; border-bottom: 1px solid var(--color-bg); overflow-wrap: anywhere; }
-#card .src-num { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--color-bg); color: var(--color-primary); font-weight: 700; font-size: 0.8rem; display: grid; place-items: center; }
+#card .src-num { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--color-bg); color: var(--color-primary); font-weight: 700; font-size: var(--text-xs); display: grid; place-items: center; }
 /* Tier chips: text on --color-bg, each pair already checked for AA in :root (verdict colours). */
-#card .tier-chip { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0 0.5rem; border-radius: 99px; background: var(--color-bg); border: 1px solid currentColor; white-space: nowrap; }
+#card .tier-chip { display: inline-block; font-size: var(--text-xs); font-weight: 700; padding: 0 0.5rem; border-radius: 99px; background: var(--color-bg); border: 1px solid currentColor; white-space: nowrap; }
 #card .tier-most-credible { color: var(--color-good); }
 #card .tier-fair { color: var(--color-warn); }
 #card .tier-low { color: var(--color-bad); }
@@ -221,18 +242,18 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
 #card .finalist-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 #card .finalist { background: var(--color-bg); border-radius: var(--radius); padding: var(--space-m); }
 #card .finalist h4 { margin: 0 0 var(--space-s); font-family: var(--font-heading); }
-#card .finalist ul { padding-left: 1.1rem; font-size: 0.9rem; }
+#card .finalist ul { padding-left: 1.1rem; font-size: var(--text-sm); }
 #card .store-links a { color: var(--color-primary); margin-right: var(--space-s); }
 
 /* Tables (E, F). Narrow columns + wrapping so nothing scrolls sideways at 375px; .table-wrap is
    the safety net if a long unbroken word sneaks in. */
 #card .table-wrap { overflow-x: auto; }
-#card table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--color-bg); border-radius: var(--radius); }
+#card table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); background: var(--color-bg); border-radius: var(--radius); }
 #card th, #card td { text-align: left; vertical-align: top; padding: var(--space-s); border-bottom: 1px solid var(--color-surface); overflow-wrap: anywhere; }
-#card thead th { color: var(--color-muted); font-size: 0.8rem; }
+#card thead th { color: var(--color-muted); font-size: var(--text-xs); }
 #card .num { white-space: nowrap; }
 #card table a, #card .source-list a { color: var(--color-primary); }
-#card .lowest-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 0 0.45rem; border-radius: 99px; background: var(--color-good); color: var(--color-bg); }
+#card .lowest-tag { display: inline-block; font-size: var(--text-xs); font-weight: 700; padding: 0 0.45rem; border-radius: 99px; background: var(--color-good); color: var(--color-bg); }
 #card .unpriced td { color: var(--color-muted); font-style: italic; }
 #card .stale { color: var(--color-warn); font-style: normal; }
 #card .choose-list { padding-left: 1.1rem; }
@@ -240,10 +261,10 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
 #card .diff-table th { overflow-wrap: normal; hyphens: auto; }
 
 /* Share box (G) */
-#card textarea { width: 100%; font: 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; padding: var(--space-s); border: 1px solid var(--color-muted); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text); }
+#card textarea { width: 100%; font: var(--text-sm)/1.5 ui-monospace, Menlo, Consolas, monospace; padding: var(--space-s); border: 1px solid var(--color-muted); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text); }
 /* Message preview: first 600 characters, then a "…" button for the next part. */
-#card .share-preview { white-space: pre-wrap; font: 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; padding: var(--space-s) var(--space-m); border: 1px solid var(--color-muted); border-radius: var(--radius); background: var(--color-bg); overflow-wrap: anywhere; }
-#card .more-dots { display: inline-block; margin-left: 0.25rem; padding: 0 0.6rem; border: 1px solid var(--color-primary); border-radius: 99px; background: var(--color-surface); color: var(--color-primary); font: 700 1rem/1.4 var(--font-body); cursor: pointer; }
+#card .share-preview { white-space: pre-wrap; font: var(--text-sm)/1.5 ui-monospace, Menlo, Consolas, monospace; padding: var(--space-s) var(--space-m); border: 1px solid var(--color-muted); border-radius: var(--radius); background: var(--color-bg); overflow-wrap: anywhere; }
+#card .more-dots { display: inline-block; margin-left: 0.25rem; padding: 0 0.6rem; border: 1px solid var(--color-primary); border-radius: 99px; background: var(--color-surface); color: var(--color-primary); font: 700 var(--text-base)/1.4 var(--font-body); cursor: pointer; }
 #card .more-dots:hover { background: var(--color-primary); color: var(--color-bg); }
 #card .link-button { background: none; border: 0; padding: 0; color: var(--color-primary); text-decoration: underline; font: inherit; cursor: pointer; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -252,14 +273,14 @@ h3:has(> .icon-badge), h4:has(> .icon-badge) { display: flex; align-items: cente
 
 @media (max-width: 600px) {
   #card .card-section { padding: var(--space-s) var(--space-m); }
-  #card h2 { font-size: 1.4rem; }
-  #card th, #card td { padding: 0.35rem; font-size: 0.85rem; }
+  #card h2 { font-size: var(--text-xl); }
+  #card th, #card td { padding: 0.35rem; font-size: var(--text-sm); }
   /* Price table on phones: four columns don't fit in 375px without breaking words mid-way, so
      each row becomes a small block with its labels written in (from data-label in card.js). */
   #card .price-table thead { display: none; }
   #card .price-table tr { display: block; padding: var(--space-s) 0; border-bottom: 1px solid var(--color-surface); }
   #card .price-table td { display: block; border: 0; padding: 0.15rem var(--space-s); }
-  #card .price-table td::before { content: attr(data-label); display: inline-block; min-width: 5rem; color: var(--color-muted); font-size: 0.8rem; font-style: normal; }
+  #card .price-table td::before { content: attr(data-label); display: inline-block; min-width: 5rem; color: var(--color-muted); font-size: var(--text-xs); font-style: normal; }
   #card .price-table .num { white-space: normal; }
 }
 
@@ -323,6 +344,8 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px sol
     --color-good: #5fc5a8;
     --color-warn: #e0b35f;
     --color-bad: #f08a80;
+    --color-control: #6f737a;   /* 3.39:1 on surface, 3.77:1 on bg */
+    --color-rule: #2e3238;
     color-scheme: dark;
   }
 }
@@ -336,15 +359,17 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px sol
   --color-good: #5fc5a8;
   --color-warn: #e0b35f;
   --color-bad: #f08a80;
+  --color-control: #6f737a;   /* 3.39:1 on surface, 3.77:1 on bg */
+  --color-rule: #2e3238;
   color-scheme: dark;
 }
 
 /* ---- Stage filter (F14) --------------------------------------------------- */
 .stage-filter { display: flex; flex-wrap: wrap; gap: var(--space-s); margin: 0 0 var(--space-m); padding: 0; list-style: none; }
-.stage-filter button { font: inherit; font-size: 0.85rem; cursor: pointer; padding: 0.25rem 0.75rem; border-radius: 99px;
+.stage-filter button { font: inherit; font-size: var(--text-sm); cursor: pointer; padding: 0.25rem 0.75rem; border-radius: 99px;
   border: 1px solid var(--color-muted); background: transparent; color: var(--color-text); }
 .stage-filter button[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); font-weight: 700; }
-.theme-toggle { font: inherit; font-size: 0.85rem; cursor: pointer; background: transparent; color: var(--color-text);
+.theme-toggle { font: inherit; font-size: var(--text-sm); cursor: pointer; background: transparent; color: var(--color-text);
   border: 1px solid var(--color-muted); border-radius: 99px; padding: 0.2rem 0.7rem; }
 
 /* ---- Footnote markers (Avery §7.3: provenance beside every claim) ----------
@@ -363,7 +388,34 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px sol
    These were inside the source NAME, which made one link 163 characters long.
    They are the honesty record, so moving them out of the name only works if
    they stay visible (DESIGN-BRIEF §5: these states need styling, not hiding). */
-#card .src-flags { margin: 0.15rem 0 0; font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+#card .src-flags { margin: 0.15rem 0 0; font-size: var(--text-xs); display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
 #card .src-flag { font-weight: 700; padding: 0 0.45rem; border-radius: 99px; border: 1px solid currentColor; }
 #card .src-unread { color: var(--color-bad); }
 #card .src-affiliate { color: var(--color-warn); }
+
+/* ---- Card page polish -----------------------------------------------------
+   Two classes the page emits had NO rule at all, which is a large part of why
+   it read as unstyled: .why (the one line saying why a finalist is on the
+   list) and .empty-note (an honest empty state the brief says to style, not
+   hide). */
+#card .why { margin: 0 0 var(--space-s); font-size: var(--text-base); line-height: var(--line-base); }
+#card .empty-note { margin: 0; padding: var(--space-m); border: 1px dashed var(--color-control);
+  border-radius: var(--radius); color: var(--color-muted); font-size: var(--text-sm); }
+#card .finalist-notes { margin: var(--space-s) 0 0; padding-left: 1.1rem; font-size: var(--text-sm);
+  color: var(--color-muted); }
+#card .finalist-notes li { margin-bottom: 0.3rem; }
+
+/* Long prose gets a measure. Explicitly NOT the tables, the finalist grid, the
+   chip list or the share preview: those need the full width, and capping the
+   diff table would make it scroll sideways on desktop. */
+#card .honest-note, #card .choose-list, #card .card-section > p, #card .notes-list { max-width: var(--prose-max); }
+
+/* Dividers use the decorative rule token; controls use the 3:1 one. */
+#card th, #card td { border-bottom: 1px solid var(--color-rule); }
+#card .source-list li { border-bottom: 1px solid var(--color-rule); }
+#card textarea, #card .share-preview { border-color: var(--color-control); }
+#card .card-section { border: 1px solid var(--color-rule); }
+
+/* Wider minimum so three finalists do not become three cramped columns. */
+#card .finalist-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+#card .notes-list { max-width: var(--prose-max); }
