@@ -58,6 +58,44 @@ main > section { padding: var(--space-xl) var(--space-l); max-width: var(--max-w
   main > section { padding: var(--space-l) var(--space-m); }
 }
 
+/* Intro (sections/hero.html): the top of the home page. */
+#hero { padding-bottom: var(--space-l); }
+#hero .hero-kicker { margin: 0 0 var(--space-s); color: var(--color-accent); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+#hero h1 { margin: 0; max-width: 22ch; font-size: clamp(1.8rem, 5vw, 3rem); color: var(--color-text); }
+#hero .hero-lead { max-width: 40rem; font-size: 1.1rem; color: var(--color-muted); }
+
+/* About: Task #3 story (sections/about.html). Problem and hero sit side by side like the PDF:
+   clay edge = what went wrong, green edge = how Shortlist helps. auto-fit stacks them on phones. */
+#about .story-pair { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+#about .story { background: var(--color-surface); border-radius: var(--radius); padding: var(--space-m) var(--space-l); border-top: 4px solid; }
+#about .story h3 { margin-top: var(--space-s); }
+#about .story-problem { border-color: var(--color-accent); }
+#about .story-problem h3 { color: var(--color-accent); }
+#about .story-hero { border-color: var(--color-primary); }
+#about .story-hero h3 { color: var(--color-primary); }
+#about .sample-quote { margin: var(--space-l) 0; padding: var(--space-m) var(--space-l); border-left: 4px solid var(--color-primary); background: var(--color-surface); border-radius: 0 var(--radius) var(--radius) 0; }
+#about .sample-quote p { margin: 0; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-primary); line-height: 1.4; }
+#about .sample-quote footer { margin-top: var(--space-s); color: var(--color-muted); font-size: 0.9rem; }
+
+/* About: Task #5 personas. Three made-up shoppers, 3 across on a computer, stacked on phones. */
+#about .persona-note { margin-top: 0; color: var(--color-muted); font-size: 0.9rem; font-style: italic; }
+#about .persona-grid { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+#about .persona { background: var(--color-surface); border-radius: var(--radius); padding: var(--space-m); font-size: 0.95rem; }
+#about .persona h4 { margin: 0; font-family: var(--font-heading); font-size: 1.15rem; color: var(--color-primary); }
+#about .persona p { margin: 0 0 var(--space-s); }
+#about .persona .persona-meta { color: var(--color-muted); font-size: 0.9rem; }
+#about .persona .persona-label { margin-bottom: 0.15rem; font-size: 0.8rem; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Features: Task #4 (sections/features.html). Three tool boxes that stack on phones. */
+#features .compare-grid { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+#features .compare-card { background: var(--color-surface); border-radius: var(--radius); padding: var(--space-m); }
+#features .compare-card h4 { margin: 0 0 var(--space-s); font-family: var(--font-heading); font-size: 1.1rem; }
+#features .compare-card ul { margin: 0 0 var(--space-s); padding-left: 1.1rem; font-size: 0.9rem; }
+/* The labels are words, not just icons or colour, so they read the same for everyone. */
+#features .compare-label { margin: var(--space-s) 0 0.25rem; font-size: 0.8rem; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+#features .callout { background: var(--color-surface); border-left: 4px solid var(--color-primary); padding: var(--space-m); border-radius: 0 var(--radius) var(--radius) 0; }
+#features .promise-list li { margin-bottom: var(--space-s); }
+
 /* Page not found (404.html, Task #2). Scout sits over a faint "404" like the PDF mock-up. */
 #not-found { text-align: center; }
 #not-found img { display: block; margin: 0 auto; width: 200px; position: relative; z-index: 1; }

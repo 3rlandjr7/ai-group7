@@ -42,6 +42,106 @@ the app without asking you.
 
 ## Entries
 
+### 2026-11-30: Intro section at the top; Contact removed
+- **What changed:** The "Hero (coming soon)" placeholder is now the intro, and it moved to the top
+  of the home page, above the dashboard. It has:
+  - the tagline
+  - a headline from the team's task sheet ("Choose a product without getting lost in reviews,
+    tabs, and fake sales.")
+  - one sentence on what Shortlist does
+  - a "See what we're shopping for ↓" button that jumps to the dashboard
+
+  The empty Contact section, its menu link and `sections/contact.html` were removed, on the
+  team's decision: it had no owner and no content.
+- **Why:**
+  - **Visitors used to land on "Your purchases – 2 cards loaded and valid"** with no idea what
+    the site was.
+  - **The intro only promises what the site does today** (finalists, prices, sources). It leaves
+    out "spot fake sales", because that check isn't built yet (`docs/PARKING-LOT.md`).
+  - **It holds the page's only `<h1>`**, which fixes part of parking-lot item 4 (screen readers
+    had no main title).
+- **Definition of Done and evidence** (browser pane, `/preview`):
+  - [x] Page order is hero → dashboard → card → about → features. There is exactly one `<h1>`.
+        The menu shows About and Features only; `#contact` no longer exists.
+  - [x] No "coming soon" or "[name]" text is left anywhere on the page (0 found).
+  - [x] A real click on the button went to `#dashboard`. The heading sits 95px below the sticky
+        header, and both cards show.
+  - [x] No sideways scroll at 375, 768 and 1280; 0 console errors. The headline is 28.8px on a
+        phone.
+- **Found while testing:** the browser showed the *old* hero for one reload, because it had
+  cached `sections/hero.html`. A forced refresh fixed it. GitHub Pages caches files for about 10
+  minutes, so right after a deploy some visitors may briefly see the previous version. That's
+  normal for Pages, not a bug in the site.
+- **Files touched:** `sections/hero.html`, `index.html`, `styles.css`, deleted
+  `sections/contact.html`, `docs/PARKING-LOT.md`.
+- **Reviewer verdict:** (pending)
+
+### 2026-11-30: Tasks #5 and #6: example shoppers and the budget
+- **What changed:** The About section's "Who it's for" now shows three made-up example shoppers,
+  word for word from the teammates' document: Maria Delgado (ER nurse), Jordan Lee (IT help-desk)
+  and Dennis Okafor (retired shop teacher). Each card has their habit, frustration and what they
+  want, under a visible label: "Example shoppers, made up for this project." The budget (Task #6)
+  is in `docs/BUDGET.md`: running Shortlist costs $0, as long as the repo stays public. All six
+  team tasks are now done.
+- **Why:**
+  - **The label stays** because these people are invented, same rule as the sample quote.
+  - **The budget isn't on the website.** It's for the team and the grader, as `docs/TEAM-TASKS.md`
+    planned.
+  - **Built on the same branch as Tasks #3/#4**, because both edit `sections/about.html`. A
+    separate branch off `main` would have collided with it.
+- **Definition of Done and evidence** (browser pane, `/preview`):
+  - [x] No `[Task #` text is left on the page (0 found). All three names render, and the label
+        reads "Example shoppers, made up for this project."
+  - [x] At 1280 the 3 cards sit side by side; at 375 they stack (343px each). No sideways scroll
+        at 375, 768 or 1280.
+  - [x] 0 console errors and no `<script>` in `about.html`. The About nav link puts the heading
+        96px below the header (BUG-001 holds).
+  - [x] The budget links match the document's own links: github.com/pricing, GitHub plans,
+        Actions billing, python.org and claude.com/pricing.
+- **Files touched:** `sections/about.html`, `styles.css`, new `docs/BUDGET.md`,
+  `docs/TEAM-TASKS.md`, `docs/PARKING-LOT.md`.
+- **Not confirmed / known limits:** the prices in `docs/BUDGET.md` are the team's check on 30 Nov
+  2026; I didn't re-open the pricing pages. Jordan's price alert and Dennis's receipt tracking
+  aren't built (see `docs/PARKING-LOT.md`).
+- **Reviewer verdict:** (pending)
+
+### 2026-11-30: Tasks #3 and #4: the story, competitors and privacy promise
+- **What changed:** The About section now tells Jordan's story: the laptop bought at a "25% off"
+  that wasn't, and how Shortlist would have helped. It also has a sample customer quote, clearly
+  labelled. The Features section now has "How we compare" (Google Shopping, PayPal Honey,
+  CamelCamelCamel: what each does well and doesn't), "How Shortlist is different", and "Our
+  privacy promise" (no precise location, no payment details). The full research, including what
+  Amazon, Walmart and Best Buy may collect, is in `docs/COMPETITORS-AND-PRIVACY.md`.
+- **Why:**
+  - **It fills the placeholders** made during Tasks #1/#2, so nothing moved around.
+  - **The quote keeps its "Sample customer, not a real review" label**, because Avery's brief says
+    never to present an invented quote as real.
+  - **The tool names are text only**, with no company logos (they're other companies' trademarks).
+  - **The privacy-policy details stay off the page.** They're an AI-assisted summary nobody has
+    re-checked, so the page shouldn't make claims about other companies on that basis.
+  - **No Scout here.** The PDF shows Scout with a laptop and a shield, but Avery's rule keeps Scout
+    to loading, empty and 404 moments.
+  - **The privacy promise is reworded for shoppers** ("We won't track exactly where you are")
+    from the PDF's note to the team ("Do not continuously track…"). The meaning is unchanged.
+- **Definition of Done and evidence** (browser pane, `/preview`):
+  - [x] No `[Task #3` or `[Task #4` text left on the page. The 3 `[Task #5` placeholders remain.
+  - [x] The quote footer reads "Sample customer, not a real review".
+  - [x] 3 comparison boxes and 2 privacy promises render. There is no `<script>` in either
+        section file.
+  - [x] No sideways scroll at 375, 768 and 1280. At 375 the two story boxes and the three tool
+        boxes stack (each 343px wide).
+  - [x] 0 console errors.
+  - [x] BUG-001 is still fixed: clicking About and Features puts each heading about 95px below
+        the header, so neither hides under it.
+  - [x] Contrast: the clay "The problem" heading on beige is 4.4:1. It is large bold text, which
+        only needs 3:1. All other new pairs were already checked (4.69 and above).
+- **Files touched:** `sections/about.html`, `sections/features.html`, `styles.css`, new
+  `docs/COMPETITORS-AND-PRIVACY.md`, `docs/TEAM-TASKS.md`, `docs/PARKING-LOT.md`.
+- **Not confirmed / known limits:** the hero story describes features that are still parked
+  (the questions up front, the "is the sale real?" verdict). The competitor and privacy facts are
+  the teammates' summary and haven't been re-checked against live sources.
+- **Reviewer verdict:** (pending)
+
 ### 2026-11-30: Avery's web design: card page and clickable tiles (F3–F6), design switch
 - **What changed:** Clicking a product on the dashboard now opens its own page (`#card/<slug>`).
   The page follows Avery's design (`docs/AVERY-WEB-DESIGN.md` §3), with these sections:

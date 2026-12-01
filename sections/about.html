@@ -1,24 +1,65 @@
 <section id="about">
-  <!-- Placeholders for Task #3 (Story writer) and Task #5 (Persona writer). Each block is marked
-       "[Task #N — coming soon]" so it is easy to find. Replace a block's text when that task
-       arrives; keep the headings. Tracker: docs/TEAM-TASKS.md. -->
+  <!-- Task #3 (Story writer) and Task #5 (Persona writer), from the teammates' documents.
+       Tracker: docs/TEAM-TASKS.md.
+       No <script> here: included HTML doesn't run it (CLAUDE.md). -->
   <h2>Why Shortlist exists</h2>
 
-  <h3>The problem</h3>
-  <p>[Task #3 — coming soon] A 3-sentence story about a real-feeling moment when someone bought the wrong thing.</p>
+  <div class="story-pair">
+    <article class="story story-problem">
+      <h3>The problem</h3>
+      <p>Jordan needed a new laptop and spent hours jumping between reviews, retailer websites, and "best laptop" lists that all recommended different products. He finally bought one because it was advertised as 25% off, only to discover later that the regular price had barely changed and the laptop did not have the battery life he actually needed. He ended up returning it and starting the entire search over again.</p>
+    </article>
 
-  <h3>How Shortlist helps</h3>
-  <p>[Task #3 — coming soon] A 3-sentence story about how Shortlist would have helped.</p>
+    <article class="story story-hero">
+      <h3>How Shortlist helps</h3>
+      <p>With Shortlist, Jordan could have answered a few questions about his budget, priorities, and how he planned to use the laptop. Shortlist would have narrowed the search to 2–3 strong options, explained why each one fit his needs, compared current prices, and helped show whether the advertised sale was actually a good deal. Instead of opening twenty tabs and guessing, Jordan could have made a more confident decision in much less time.</p>
+    </article>
+  </div>
 
-  <blockquote>
-    <p>[Task #3 — coming soon] One short customer quote.</p>
-    <footer>Sample quote, not a real customer</footer>
+  <!-- The label must stay: this is an invented quote, and Avery's brief (§0) says never to present
+       one as real. -->
+  <blockquote class="sample-quote">
+    <p>"Shortlist helped me stop comparing everything and focus on the few options that actually made sense for me."</p>
+    <footer>Sample customer, not a real review</footer>
   </blockquote>
 
+  <!-- Task #5 (Persona writer), word for word from "Shortlist — Task #5 Personas & Task #6 Budget"
+       (30 Nov 2026). One shopper per part of Shortlist: research, price checks, after-purchase
+       tracking. The label must stay: these people are made up, like the sample quote. -->
   <h3>Who it's for</h3>
-  <ul>
-    <li>[Task #5 — coming soon] Person 1: name, age, job, shopping habit, what frustrates them, what they want from Shortlist.</li>
-    <li>[Task #5 — coming soon] Person 2.</li>
-    <li>[Task #5 — coming soon] Person 3.</li>
-  </ul>
+  <p class="persona-note">Example shoppers, made up for this project.</p>
+  <div class="persona-grid">
+    <article class="persona">
+      <h4>Maria Delgado</h4>
+      <p class="persona-meta">41 · ER nurse</p>
+      <p class="persona-label">Shopping habit</p>
+      <p>Buys a few big home items a year (a washer, new dinner plates), researching on her phone during breaks.</p>
+      <p class="persona-label">What frustrates them online</p>
+      <p>Every "best of" list she finds is a sponsored listicle, and they all disagree.</p>
+      <p class="persona-label">What they want from Shortlist</p>
+      <p>A short list from sources she can trust, with the cheapest store today, so she can decide in one break.</p>
+    </article>
+
+    <article class="persona">
+      <h4>Jordan Lee</h4>
+      <p class="persona-meta">24 · IT help-desk technician</p>
+      <p class="persona-label">Shopping habit</p>
+      <p>Buys tech and gaming gear, and waits for sales with a dozen tabs open.</p>
+      <p class="persona-label">What frustrates them online</p>
+      <p>"Sales" that aren't real: the list price goes up right before the discount.</p>
+      <p class="persona-label">What they want from Shortlist</p>
+      <p>An honest "is this sale real?" answer and an alert when the price hits his target.</p>
+    </article>
+
+    <article class="persona">
+      <h4>Dennis Okafor</h4>
+      <p class="persona-meta">67 · Retired high-school shop teacher</p>
+      <p class="persona-label">Shopping habit</p>
+      <p>Buys tools and appliances in person, and keeps paper receipts in a kitchen drawer.</p>
+      <p class="persona-label">What frustrates them online</p>
+      <p>Missing return windows, and not finding the receipt or warranty when something breaks.</p>
+      <p class="persona-label">What they want from Shortlist</p>
+      <p>One place that keeps the receipt, return deadline and warranty for everything he buys.</p>
+    </article>
+  </div>
 </section>
