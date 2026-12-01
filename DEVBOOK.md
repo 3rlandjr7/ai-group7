@@ -42,6 +42,25 @@ the app without asking you.
 
 ## Entries
 
+### 2026-12-01: Home page — the same measure and type-scale pass
+
+- **What changed:** `styles.css` only. The two font sizes the marketing sections still hard-coded
+  are now tokens, and long prose on the home page gets a measure.
+- **Why:** the card page got a type scale and a measure; the home page did not, so the two halves
+  of the site were drifting apart.
+- **Definition of Done and evidence:**
+  - [x] **Type combos 10 → 9** on the home page, and the odd `0.95rem` / `0.8rem` literals are gone.
+  - [x] **Longest line 113 → under 78** characters at 1280px.
+  - [x] **`--prose-max` retuned 68ch → 58ch.** `ch` is the width of the font's "0", and Inter's
+        average glyph is narrower, so 68ch rendered as **87 characters**, not 68. The card page
+        improved with it: **82 → 70**.
+  - [x] **42 combinations clean** — 6 cards + dashboard × 375/768/1280 × light/dark: 0 console
+        errors, no page overflow, no table overflow.
+- **Files touched:** `styles.css`
+- **Not confirmed / known limits:** the hero keeps its own `clamp()` size on purpose, so it sits
+  outside the scale. No Tester or Reviewer pass. The measure is desktop-only in effect, since 58ch
+  still exceeds a phone viewport.
+
 ### 2026-12-01: Dashboard tiles rebuilt around the decision (F3, F7)
 
 - **What changed:** `app/main.js` now loads each card's prices alongside the cards, and the tile in
