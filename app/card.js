@@ -10,7 +10,8 @@
 // No verdicts either (decision 0005): "Lowest" is a fact about prices, and the only "pick" shown
 // is the card's own choose_if / default_pick lines.
 
-import { STAGE_LABELS, escapeHtml } from './dashboard.js';
+import { STAGE_LABELS, escapeHtml, rich, plain } from './dashboard.js';
+import { icon } from './icons.js';
 import { MESSAGES } from './messages.js';
 
 const TIER_LABELS = { 'most-credible': 'Most credible', 'fair': 'Fair', 'low': 'Low (anecdotal)' };
@@ -29,8 +30,12 @@ const when = iso => {
 
 const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
 
+// One icon per section heading (final-changes: graphics). Words carry the meaning; the icon is
+// decoration, which is why icons.js marks it aria-hidden.
+const SECTION_ICONS = { needs: 'target', sources: 'search', finalists: 'list', diff: 'scales', prices: 'tag', share: 'chat', notes: 'note' };
+
 function section(id, title, body) {
-  return `<section class="card-section" aria-labelledby="cs-${id}"><h3 id="cs-${id}">${title}</h3>${body}</section>`;
+  return `<section class="card-section" aria-labelledby="cs-${id}"><h3 id="cs-${id}"><span class="icon-badge">${icon(SECTION_ICONS[id])}</span>${title}</h3>${body}</section>`;
 }
 
 /* A — header */
@@ -47,13 +52,13 @@ function header(card, prices) {
    rather than showing invented content. */
 function requirements(card) {
   if (!Array.isArray(card.requirements) || !card.requirements.length) return '';
-  return section('needs', 'What I need', `<ul class="chip-list">${card.requirements.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>`);
+  return section('needs', 'What I need', `<ul class="chip-list">${card.requirements.map(r => `<li>${rich(r)}</li>`).join('')}</ul>`);
 }
 
 /* C — sources. Numbered so other sections can point at them; tier label is text, not colour. */
 function sources(card) {
   const warn = card.no_credible_testing
-    ? `<p class="honest-note"><strong>Thin evidence:</strong> ${escapeHtml(card.no_credible_testing)}</p>` : '';
+    ? `<p class="honest-note"><strong>Thin evidence:</strong> ${rich(card.no_credible_testing)}</p>` : '';
   const rows = card.sources.map((s, i) => `
     <li id="src-${i + 1}">
       <span class="src-num">${i + 1}</span>
@@ -63,7 +68,7 @@ function sources(card) {
         <span class="muted">· ${escapeHtml(s.dated)}</span>
       </div>
     </li>`).join('');
-  return section('sources', 'Where this comes from', `${warn}<ol class="source-list">${rows}</ol>`);
+  return section('sources', 'Sources', `${warn}<ol class="source-list">${rows}</ol>`);
 }
 
 /* D — finalists */
@@ -71,8 +76,8 @@ function finalists(card) {
   const items = card.finalists.map(f => `
     <li class="finalist">
       <h4>${escapeHtml(f.name)}</h4>
-      <p><strong>Why it's here:</strong> ${escapeHtml(f.why)}</p>
-      ${Array.isArray(f.notes) && f.notes.length ? `<p class="muted small">What sources say:</p><ul>${f.notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>` : ''}
+      <p class="why">${rich(f.why)}</p>
+      ${Array.isArray(f.notes) && f.notes.length ? `<p class="muted small">Sources say</p><ul>${f.notes.map(n => `<li>${rich(n)}</li>`).join('')}</ul>` : ''}
       <p class="store-links">${(f.stores || []).map(s => `<a href="${escapeHtml(s.url)}" rel="noopener" target="_blank">See at ${escapeHtml(s.host || hostOf(s.url))} →</a>`).join(' ')}</p>
     </li>`).join('');
   return section('finalists', `The finalists (${card.finalists.length})`, `<ul class="finalist-grid">${items}</ul>`);
@@ -98,8 +103,8 @@ function differences(card) {
   } else {
     table = '<p class="muted">The sources for this card don\'t publish specs we can line up side by side, so the differences below come from the research notes.</p>';
   }
-  const branches = (card.choose_if || []).map(b => `<li>Choose <strong>${escapeHtml(b.pick)}</strong> if ${escapeHtml(b.condition)}.</li>`).join('');
-  const fallback = card.default_pick ? `<li>If you don't know which, get <strong>${escapeHtml(card.default_pick)}</strong>.</li>` : '';
+  const branches = (card.choose_if || []).map(b => `<li>Pick <strong>${escapeHtml(b.pick)}</strong> if ${rich(b.condition)}.</li>`).join('');
+  const fallback = card.default_pick ? `<li>Not sure? Get <strong>${escapeHtml(card.default_pick)}</strong>.</li>` : '';
   return section('diff', 'What makes them different', `${table}
     <ul class="choose-list">${branches}${fallback}</ul>
     <p class="muted small">A summary of the sources above, not a ruling.</p>`);
@@ -143,7 +148,7 @@ function pricesSection(card, prices) {
   if (unpriced.length) notes.push(`<strong>${MESSAGES.titles.noPrice}:</strong> ${MESSAGES.empty.noPrice} We only show prices from stores that publish them openly; others are linked instead.`);
   if (priced.some(r => r.was)) notes.push(`<strong>${MESSAGES.titles.saleUnknown}:</strong> a "was" price is the store's own claim. We haven't verified the discount.`);
   if (!prices) notes.push(`No prices have been checked for this card yet.`);
-  return section('prices', "Today's price at each store", `
+  return section('prices', "Today's prices", `
     <div class="table-wrap"><table class="price-table">
       <thead><tr><th scope="col">Product</th><th scope="col">Store</th><th scope="col">Price</th><th scope="col">Checked</th></tr></thead>
       <tbody>${pricedHtml}${unpricedHtml}</tbody>
@@ -164,7 +169,7 @@ export function shareText(card, prices) {
     lines.push(`${i + 1}. ${f.name}`);
     lines.push(best ? `- ${best.from_price ? 'from ' : ''}${money(best.price, best.currency)} at ${best.store}` : `- price not shown, see ${(f.stores || []).map(s => s.host || hostOf(s.url)).join(' / ')}`);
   });
-  const picks = (card.choose_if || []).map(b => `Get ${num(b.pick) || b.pick} if ${b.condition}.`);
+  const picks = (card.choose_if || []).map(b => `Get ${num(b.pick) || b.pick} if ${plain(b.condition)}.`);
   if (card.default_pick) picks.push(`Not sure? Get ${num(card.default_pick) || card.default_pick}.`);
   if (picks.length) lines.push('', ...picks);
   lines.push('', prices?.updated_at ? `Prices checked ${when(prices.updated_at)}. Prices may change.` : 'Prices may change.');
@@ -192,7 +197,7 @@ function pieces(text, size) {
    a text box so the reader can change it before copying (Avery §3G). */
 function share(card, prices) {
   const text = shareText(card, prices);
-  return section('share', 'Send it to someone', `
+  return section('share', 'Send it to a friend', `
     <p class="muted small">Plain text, ready to paste into a message.</p>
     <div class="share-preview" id="share-preview"></div>
     <label for="share-text" class="visually-hidden">Edit the message</label>
@@ -211,8 +216,8 @@ function notes(card) {
   const dropped = Array.isArray(card.ruled_out) ? card.ruled_out : [];
   if (!caveats.length && !dropped.length) return '';
   return section('notes', 'Notes', `
-    ${caveats.length ? `<p class="muted small">Things to know</p><ul>${caveats.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>` : ''}
-    ${dropped.length ? `<p class="muted small">Considered and dropped</p><ul>${dropped.map(d => `<li><strong>${escapeHtml(d.name)}</strong>: ${escapeHtml(d.why)}</li>`).join('')}</ul>` : ''}`);
+    ${caveats.length ? `<p class="muted small">Good to know</p><ul>${caveats.map(c => `<li>${rich(c)}</li>`).join('')}</ul>` : ''}
+    ${dropped.length ? `<p class="muted small">Dropped, and why</p><ul>${dropped.map(d => `<li><strong>${escapeHtml(d.name)}</strong>: ${rich(d.why)}</li>`).join('')}</ul>` : ''}`);
 }
 
 /** Wires the copy button and live counter. Done here in JS because included HTML can't carry

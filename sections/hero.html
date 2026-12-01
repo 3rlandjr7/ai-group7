@@ -3,10 +3,17 @@
        team's task sheet ("What we are creating"). It only promises what the site does today:
        finalists, prices and sources. The "is the sale real?" check isn't built yet
        (docs/PARKING-LOT.md), so it isn't claimed here.
-       This is the page's only <h1> (screen readers use it to find the main title).
-       No <script> here: included HTML doesn't run it (CLAUDE.md). -->
-  <p class="hero-kicker">Big decisions. Short lists.</p>
-  <h1>Choose a product without getting lost in reviews, tabs, and fake sales.</h1>
-  <p class="hero-lead">Shortlist narrows a purchase to 2 or 3 finalists, says who each one is best for, and compares prices across stores. Every pick shows the sources behind it, with no ads and no affiliate links.</p>
-  <a class="button" href="#dashboard">See what we're shopping for ↓</a>
+       Scout waves here by team decision (2026-11-30), a change to Avery's "loading/empty/404
+       only" rule. He still never appears next to prices, sources or the share message.
+       The two soft corner shapes are drawn in styles.css (#hero::before/::after).
+       This is the page's only <h1>. No <script> here (CLAUDE.md). -->
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-kicker">Big decisions. Short lists.</p>
+      <h1>Choose a product without getting lost in reviews, tabs, and fake sales.</h1>
+      <p class="hero-lead">Shortlist narrows a purchase to <strong>2 or 3 finalists</strong>, says <strong>who each one is best for</strong>, and <strong>compares prices</strong> across stores. Every pick shows its sources. <strong>No ads, no affiliate links.</strong></p>
+      <a class="button" href="#dashboard">See what we're shopping for ↓</a>
+    </div>
+    <img class="hero-scout" src="assets/brand/scout.svg" alt="" width="220" height="215">
+  </div>
 </section>

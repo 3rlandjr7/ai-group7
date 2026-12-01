@@ -26,6 +26,9 @@
 > **Brand note:** §7.1 asks for the brand files "as-is, not redrawn". The team chose the redrawn
 > SVGs in `assets/brand/` (Tasks #1 and #2, approved by Rene), used consistently everywhere.
 >
+> **Scout rule change (team decision, 2026-11-30):** Scout now also waves in the intro at the top
+> of the home page. He still never appears next to prices, sources, comparisons or the share message.
+>
 > **Fonts (§7.3):** done. Nunito and Inter are self-hosted in `assets/fonts/` (SIL Open Font
 > License, from Fontsource; license texts saved next to them). No third-party font requests.
 

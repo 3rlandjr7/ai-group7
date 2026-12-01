@@ -10,6 +10,7 @@
 
 import { STAGES } from './schema.js';
 import { MESSAGES } from './messages.js';
+import { icon } from './icons.js';
 
 // Stage ids are kebab-case in the data; headings are for humans.
 // Exported so the card page (app/card.js) uses the same words instead of a second copy.
@@ -29,6 +30,25 @@ export const STAGE_LABELS = {
 // Exported so main.js and card.js share this one copy.
 export function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/** Card text may mark key words as **bold** so long lines are easy to skim. Escape FIRST, then
+ *  turn **…** into <strong>: the other order would let card text inject HTML. */
+export function rich(s) {
+  return escapeHtml(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+
+/** The same text with the ** markers removed, for places that must stay plain (share message). */
+export function plain(s) {
+  return String(s).replace(/\*\*(.+?)\*\*/g, '$1');
+}
+
+/** "Your purchases" heading with the + button (opens the add panel, app/add.js). Shared by the
+ *  normal and the empty dashboard so the button is always there. */
+function heading() {
+  return `<div class="dash-head"><h2>Your purchases</h2>
+    <button type="button" class="add-btn" id="add-open" aria-expanded="false" aria-controls="add-panel">${icon('plus', 18)}<span>Add a purchase</span></button></div>
+    <div id="add-panel" hidden></div>`;
 }
 
 /** One card's entry. Kept plain on purpose — see the note at the top about F3. */
@@ -52,7 +72,7 @@ function renderCard(card) {
       <ul class="dash-finalists">
         ${finalists.map(f => `<li>${escapeHtml(f.name)}</li>`).join('')}
       </ul>
-      <p class="dash-price-note">${priced ? `${card.prices.length} price row${card.prices.length === 1 ? '' : 's'}` : 'Prices: open the card to see each store'}</p>
+      <p class="dash-price-note">${priced ? `${card.prices.length} price row${card.prices.length === 1 ? '' : 's'}` : 'Open for <strong>prices</strong> →'}</p>
     </li>`;
 }
 
@@ -78,7 +98,7 @@ function renderProblems(problems) {
 export function renderDashboard(el, { cards, problems }) {
   if (!cards.length && !problems.length) {
     // Friendly line for visitors (Task #2), with the how-to kept underneath for the team.
-    el.innerHTML = `<h2>Your purchases</h2><p>${escapeHtml(MESSAGES.empty.noProducts)}</p>
+    el.innerHTML = `${heading()}<p>${escapeHtml(MESSAGES.empty.noProducts)}</p>
       <p class="data-ok">To add one: put a file in <code>data/cards/</code> and name it in <code>index.json</code>.</p>`;
     return;
   }
@@ -87,8 +107,8 @@ export function renderDashboard(el, { cards, problems }) {
   const byStage = cards.reduce((acc, c) => { (acc[c.stage] ||= []).push(c); return acc; }, {});
   const stages = STAGES.map(s => renderStage(s, byStage[s] || [])).join('');
   el.innerHTML = `
-    <h2>Your purchases</h2>
-    <p class="data-ok">${cards.length} card${cards.length === 1 ? '' : 's'} loaded and valid.</p>
+    ${heading()}
+    <p class="data-ok"><strong>${cards.length}</strong> thing${cards.length === 1 ? '' : 's'} we're shopping for. Tap one to see the research.</p>
     ${stages}
     ${renderProblems(problems)}`;
 }
