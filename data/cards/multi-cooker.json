@@ -4,6 +4,11 @@
   "stage": "shortlisted",
   "researched_on": "2026-12-01",
   "owner": "Rene",
+  "inputs": {
+    "product": "a pressure cooker that also air fries, with a single lid and no lid swapping",
+    "buyer": "US, 6.5-8 quart, about $200-280",
+    "template_version": "none - NOT produced by prompts/product-research.md. Store-first, same as above."
+  },
   "requirements": [
     "pressure cooks and air fries in the same machine",
     "a single lid — no swapping lids mid-recipe",
@@ -69,7 +74,8 @@
       "stores": [
         {
           "host": "kohls.com",
-          "url": "https://www.kohls.com/product/prd-5158640/ninja-foodi-smartlid-xl-pressure-cooker-8-qt-14-in-1.jsp"
+          "url": "https://www.kohls.com/product/prd-5158640/ninja-foodi-smartlid-xl-pressure-cooker-8-qt-14-in-1.jsp",
+          "price_policy": "link-only"
         }
       ]
     },
@@ -96,7 +102,8 @@
         },
         {
           "host": "target.com",
-          "url": "https://www.target.com/p/instant-pot-6-5-qt-duo-crisp-13-in-1-air-fryer-pressure-cooker-38-slow-cooker-with-one-ultimate-lid/-/A-82647383"
+          "url": "https://www.target.com/p/instant-pot-6-5-qt-duo-crisp-13-in-1-air-fryer-pressure-cooker-38-slow-cooker-with-one-ultimate-lid/-/A-82647383",
+          "price_policy": "link-only"
         }
       ]
     }

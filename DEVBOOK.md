@@ -41,6 +41,72 @@ the app without asking you.
 ---
 
 ## Entries
+### 2026-12-01: Three purchase cards (F8), and the first store cleared for live prices
+
+- **What changed:** Three cards added — `wet-dry-floor-cleaner`, `multi-cooker`, `slicing-knife`
+  — plus `data/cards/_TEMPLATE.json`, a fill-in skeleton that validates out of the box. All three
+  were then **corrected against sources actually read**, because the first pass cited
+  search-result summaries rather than pages. Separately, `atbbq.com` was confirmed as a Shopify
+  storefront that passes the decision 0003 gate, the first store in this project cleared to carry
+  a live price.
+- **Why:** The owner picked candidates from shop pages he had open and asked for cards from them.
+  That is store-first, the order `0005` exists to prevent, so every card records the warning in
+  its `caveats` and in its new `inputs` field. The research was **not** run through
+  `prompts/product-research.md` (F8b); these cards are not evidence that the template works.
+- **The three claims that were wrong, and how:**
+  - `multi-cooker` said Homes & Gardens picked the Instant Pot. The page says the opposite —
+    *"the Ninja Foodi is the multi-cooker I'd pick for my kitchen"*. It also compares the
+    **Pro Crisp** against the **11-in-1 SmartLid**, neither of which is a finalist here, and it
+    is dated **2022-11-26**, not recent.
+  - `multi-cooker` claimed RTINGS says it has not tested the multicooker functions. **That
+    sentence is not on the page.** The page is an air-fryer comparison against a different Ninja
+    (DZ550); the words "Ultimate Lid" appear nowhere on it.
+  - `wet-dry` called the Shark "loud" per Tom's Guide. The review calls the **self-clean cycle**
+    loud — *"this process is loud and takes about a minute"* — not the machine.
+- **Definition of Done and evidence:**
+  - [x] **Every card validates** — `validateCard` on all 5 cards in `index.json`: 5 PASS, 0 errors.
+  - [x] **Every `choose_if` pick resolves to a finalist** — checked by script across all 5 cards,
+        no mismatches.
+  - [x] **Page loads with no console errors at 375px** — Chromium over `http://localhost:8000`:
+        `CONSOLE ERRORS: (none)`, `scrollWidth 375` (no sideways scroll), dashboard reads
+        **"5 things we're shopping for"**.
+  - [x] **Sources carry real dates** — went from **0 of 21** dated to **10 of 15**: ATK
+        `2025-07-09`, Tom's Guide `2025-01-26`, RTINGS `2024-09-23`, H&G Ninja `2022-02-24`,
+        TechRadar `2022-12-18` and `2021-11-24`, H&G head-to-head `2022-11-26`.
+  - [x] **A dead link was caught** — the Hoover store URL returned **404**. `hoover.com` carries
+        Streamline **spare parts only**; `BH55400V` is absent from all **447** products in its
+        catalogue. Link removed; that finalist now has no store, stated on the card.
+  - [x] **`atbbq.com` passes the 0003 gate** — `/products.json` returns HTTP 200 JSON;
+        `robots.txt` read (HTTP 200, 4,469 bytes, **96** `Disallow` rules, **none** covering
+        `/products.json` or the knife's handle); `/meta.json` gives `"currency":"USD"`. The knife
+        reads **$87.00**, `compare_at_price` empty — no sale claimed.
+  - [x] **A sale that isn't one** — `instantpot.com` lists the Duo Crisp at **$219.99** with
+        `compare_at_price` **also $219.99**. Exactly what F5's "is the sale real?" panel is for.
+  - [x] **Cards follow the repo's store convention** — `price_policy: "link-only"` added to the
+        5 big-box store entries, matching `dinner-plates`.
+- **Files touched:** `data/cards/wet-dry-floor-cleaner.json` (new),
+  `data/cards/multi-cooker.json` (new), `data/cards/slicing-knife.json` (new),
+  `data/cards/_TEMPLATE.json` (new), `data/cards/index.json`, `DEVBOOK.md`
+- **Not confirmed / known limits:**
+  - **Consumer Reports was never read.** `consumerreports.org` returns **403** to automated
+    clients and brief §3 forbids working around that. All four CR sources are labelled
+    `NOT READ` on the card, and the `wet-dry` default pick was moved to the Shark — the only
+    finalist whose review anyone actually read. **Someone with a membership must confirm the
+    three CR placings by hand, or they should come out of the card.**
+  - **Whether CR tested this Shark is still open.** CR lists a "HydroVac Pro XL"; the card's
+    machine is the "MessMaster" WD261. This was the main question the research could not settle.
+  - **The Hoover finalist has no store link at all** until someone supplies a working Walmart URL.
+  - **Nobody tested the 14" Mercer.** ATK tested the Renaissance 11"; AmazingRibs reviewed the
+    M23011 Millennia 11-inch. The card says so rather than borrowing their praise.
+  - **`kohls.com`, `zoro.com`, `target.com`, `bestbuy.com`, `toptenreviews.com`,
+    `outsideonline.com` and `justadadapproved.com` were never reachable** from the build
+    environment, so prices, ratings and stock on those finalists come from screenshots.
+  - **`data/prices/` is still empty.** `atbbq.com` is cleared, but writing a price file is the
+    fetcher's job (F5/F9), not a card's.
+  - **The atbbq robots.txt result is not in `data/compliance-log.json`** — that file is Camila's.
+  - **All three cards are `stage: shortlisted`** by assumption; the owner has not confirmed it.
+  - **Owner is `Rene` on all three** at his instruction, which departs from `docs/PLAN.md` Q6.
+- **Reviewer verdict:** (pending)
 
 ### 2026-11-30: "Who it's for" as flip cards with cartoon shoppers
 - **What changed:** The three example shoppers are now flip cards.

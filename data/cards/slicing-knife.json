@@ -4,6 +4,11 @@
   "stage": "shortlisted",
   "researched_on": "2026-12-01",
   "owner": "Rene",
+  "inputs": {
+    "product": "a Granton-edge slicing knife for roasts and brisket",
+    "buyer": "US, 12-14 inch blade, under about $90",
+    "template_version": "none - NOT produced by prompts/product-research.md. Store-first, same as above."
+  },
   "requirements": [
     "Granton (hollow-ground) edge so slices release instead of sticking",
     "12-14 inch blade",
@@ -11,9 +16,24 @@
     "under about $90"
   ],
   "sources": [
-    { "name": "America's Test Kitchen — The Best Slicing Knives (equipment test, Hannah Crowley & Miye Bromberg) — read 2026-12-01", "tier": "most-credible", "dated": "2025-07-09", "url": "https://www.americastestkitchen.com/equipment-reviews/2745-the-best-slicing-knives" },
-    { "name": "AmazingRibs — Mercer Culinary Granton Edge Slicing Knife review (the M23011 Millennia 11-inch) — read 2026-12-01", "tier": "fair", "dated": "2019-03-08, updated 2026-07-09", "url": "https://amazingribs.com/best-brisket-slicing-knife-review/" },
-    { "name": "All Things Barbecue — Victorinox 12\" Granton product data (open Shopify product JSON) — read 2026-12-01", "tier": "fair", "dated": "2026-12-01", "url": "https://www.atbbq.com/products/victorinox-12-inch-granton-edge-slicing-knife" }
+    {
+      "name": "America's Test Kitchen — The Best Slicing Knives (equipment test, Hannah Crowley & Miye Bromberg) — read 2026-12-01",
+      "tier": "most-credible",
+      "dated": "2025-07-09",
+      "url": "https://www.americastestkitchen.com/equipment-reviews/2745-the-best-slicing-knives"
+    },
+    {
+      "name": "AmazingRibs — Mercer Culinary Granton Edge Slicing Knife review (the M23011 Millennia 11-inch) — read 2026-12-01",
+      "tier": "fair",
+      "dated": "2019-03-08, updated 2026-07-09",
+      "url": "https://amazingribs.com/best-brisket-slicing-knife-review/"
+    },
+    {
+      "name": "All Things Barbecue — Victorinox 12\" Granton product data (open Shopify product JSON) — read 2026-12-01",
+      "tier": "fair",
+      "dated": "2026-12-01",
+      "url": "https://www.atbbq.com/products/victorinox-12-inch-granton-edge-slicing-knife"
+    }
   ],
   "finalists": [
     {
@@ -34,7 +54,10 @@
         "**9 reviews, 5 stars** on the All Things Barbecue listing"
       ],
       "stores": [
-        { "host": "atbbq.com", "url": "https://www.atbbq.com/products/victorinox-12-inch-granton-edge-slicing-knife" }
+        {
+          "host": "atbbq.com",
+          "url": "https://www.atbbq.com/products/victorinox-12-inch-granton-edge-slicing-knife"
+        }
       ]
     },
     {
@@ -55,19 +78,38 @@
         "**0 ratings** on the Zoro listing"
       ],
       "stores": [
-        { "host": "zoro.com", "url": "https://zoro.com/mercer-cutlery-slicer-14-in-m13914/i/G2660953" }
+        {
+          "host": "zoro.com",
+          "url": "https://zoro.com/mercer-cutlery-slicer-14-in-m13914/i/G2660953",
+          "price_policy": "link-only"
+        }
       ]
     }
   ],
   "choose_if": [
-    { "condition": "you regularly slice **whole briskets**", "pick": "Mercer Culinary Millennia M13914, 14\" Granton" },
-    { "condition": "this will be your **only** slicing knife", "pick": "Victorinox 12\" Granton Edge Slicing Knife" }
+    {
+      "condition": "you regularly slice **whole briskets**",
+      "pick": "Mercer Culinary Millennia M13914, 14\" Granton"
+    },
+    {
+      "condition": "this will be your **only** slicing knife",
+      "pick": "Victorinox 12\" Granton Edge Slicing Knife"
+    }
   ],
   "default_pick": "Victorinox 12\" Granton Edge Slicing Knife",
   "ruled_out": [
-    { "name": "Mercer Renaissance 11\" Granton", "why": "the Mercer **ATK actually tested** — but ATK wished it were **longer**" },
-    { "name": "Mercer M23011 Millennia 11-inch", "why": "the Mercer **AmazingRibs reviewed** — again **11 in**, short for a whole brisket" },
-    { "name": "Victorinox 14\" Granton (5.4723.36)", "why": "same maker, longer — but **not the length ATK tested**" }
+    {
+      "name": "Mercer Renaissance 11\" Granton",
+      "why": "the Mercer **ATK actually tested** — but ATK wished it were **longer**"
+    },
+    {
+      "name": "Mercer M23011 Millennia 11-inch",
+      "why": "the Mercer **AmazingRibs reviewed** — again **11 in**, short for a whole brisket"
+    },
+    {
+      "name": "Victorinox 14\" Granton (5.4723.36)",
+      "why": "same maker, longer — but **not the length ATK tested**"
+    }
   ],
   "caveats": [
     "**US buyer**: prices and stock differ elsewhere.",

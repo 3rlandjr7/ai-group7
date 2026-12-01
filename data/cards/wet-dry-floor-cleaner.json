@@ -4,6 +4,11 @@
   "stage": "shortlisted",
   "researched_on": "2026-12-01",
   "owner": "Rene",
+  "inputs": {
+    "product": "a cordless wet/dry hard floor cleaner that washes and vacuums in the same pass",
+    "buyer": "US, sealed hard floors, wants a self-cleaning cycle, about $230-380",
+    "template_version": "none - NOT produced by prompts/product-research.md. Candidates came from store pages the owner screenshotted; sources were found afterwards, which is the store-first order the template exists to prevent."
+  },
   "requirements": [
     "cordless",
     "washes and vacuums in the same pass",
@@ -13,12 +18,42 @@
   ],
   "no_credible_testing": "**The only lab coverage found could not be read.** Consumer Reports has tested this category, but `consumerreports.org` **returns 403 to automated clients**, and brief §3 says not to work around a site that blocks fetching. So every CR placing below comes from **CR's public search summaries, not from the pages**, and is **unverified**. The one source actually read end to end is a **hands-on magazine review** (fair tier).",
   "sources": [
-    { "name": "Tom's Guide — Shark HydroVac MessMaster review, a month of use — read 2026-12-01", "tier": "fair", "dated": "2025-01-26", "url": "https://www.tomsguide.com/home/shark-hydrovac-messmaster-wet-dry-cordless-floor-cleaner-review" },
-    { "name": "Consumer Reports — Best Combo Vacuum-Mops of the Year — NOT READ, site returns 403 to automated clients", "tier": "most-credible", "dated": "not stated", "url": "https://www.consumerreports.org/appliances/mops/best-combo-vacuum-mops-of-the-year-a2555264678" },
-    { "name": "Consumer Reports — Hoover ONEPWR Streamline rating page — NOT READ, 403", "tier": "most-credible", "dated": "not stated", "url": "https://www.consumerreports.org/appliances/mops/hoover-onepwr-streamline-cordless-hard-floor-wet-dry-vacuum/m412342" },
-    { "name": "Consumer Reports — Tineco Floor One S3 rating page — NOT READ, 403", "tier": "most-credible", "dated": "not stated", "url": "https://www.consumerreports.org/appliances/mops/tineco-floor-one-s3-smart-wet-dry-vacuum-cleaner/m412091/" },
-    { "name": "Consumer Reports — Shark HydroVac Pro XL rating page — NOT READ, 403; a DIFFERENT Shark from the one below", "tier": "most-credible", "dated": "not stated", "url": "https://www.consumerreports.org/appliances/mops/shark-hydrovac-pro-xl-cordless/m412088/" },
-    { "name": "Just A Dad Approved — HydroVac MessMaster WD261 owner review (personal blog) — NOT READ, host unreachable", "tier": "low", "dated": "not stated", "url": "https://justadadapproved.com/product/shark-hydrovac-messmaster-cordless-wd261-review/" }
+    {
+      "name": "Tom's Guide — Shark HydroVac MessMaster review, a month of use — read 2026-12-01",
+      "tier": "fair",
+      "dated": "2025-01-26",
+      "url": "https://www.tomsguide.com/home/shark-hydrovac-messmaster-wet-dry-cordless-floor-cleaner-review"
+    },
+    {
+      "name": "Consumer Reports — Best Combo Vacuum-Mops of the Year — NOT READ, site returns 403 to automated clients",
+      "tier": "most-credible",
+      "dated": "not stated",
+      "url": "https://www.consumerreports.org/appliances/mops/best-combo-vacuum-mops-of-the-year-a2555264678"
+    },
+    {
+      "name": "Consumer Reports — Hoover ONEPWR Streamline rating page — NOT READ, 403",
+      "tier": "most-credible",
+      "dated": "not stated",
+      "url": "https://www.consumerreports.org/appliances/mops/hoover-onepwr-streamline-cordless-hard-floor-wet-dry-vacuum/m412342"
+    },
+    {
+      "name": "Consumer Reports — Tineco Floor One S3 rating page — NOT READ, 403",
+      "tier": "most-credible",
+      "dated": "not stated",
+      "url": "https://www.consumerreports.org/appliances/mops/tineco-floor-one-s3-smart-wet-dry-vacuum-cleaner/m412091/"
+    },
+    {
+      "name": "Consumer Reports — Shark HydroVac Pro XL rating page — NOT READ, 403; a DIFFERENT Shark from the one below",
+      "tier": "most-credible",
+      "dated": "not stated",
+      "url": "https://www.consumerreports.org/appliances/mops/shark-hydrovac-pro-xl-cordless/m412088/"
+    },
+    {
+      "name": "Just A Dad Approved — HydroVac MessMaster WD261 owner review (personal blog) — NOT READ, host unreachable",
+      "tier": "low",
+      "dated": "not stated",
+      "url": "https://justadadapproved.com/product/shark-hydrovac-messmaster-cordless-wd261-review/"
+    }
   ],
   "finalists": [
     {
@@ -40,7 +75,11 @@
         "Specs come from the **Best Buy listing screenshotted**; bestbuy.com could not be reached to confirm"
       ],
       "stores": [
-        { "host": "bestbuy.com", "url": "https://www.bestbuy.com/site/product/6582327.p" }
+        {
+          "host": "bestbuy.com",
+          "url": "https://www.bestbuy.com/site/product/6582327.p",
+          "price_policy": "link-only"
+        }
       ]
     },
     {
@@ -77,20 +116,42 @@
         "target.com could not be reached to confirm any of this"
       ],
       "stores": [
-        { "host": "target.com", "url": "https://www.target.com/p/tineco-floor-one-s3-blue/-/A-1012141316" }
+        {
+          "host": "target.com",
+          "url": "https://www.target.com/p/tineco-floor-one-s3-blue/-/A-1012141316",
+          "price_policy": "link-only"
+        }
       ]
     }
   ],
   "choose_if": [
-    { "condition": "you have **area rugs** as well as hard floors", "pick": "Shark HydroVac MessMaster (WD261)" },
-    { "condition": "you are **replacing a mop for a whole house** and want the biggest tanks", "pick": "Hoover ONEPWR Streamline (BH55400V)" },
-    { "condition": "you are spending **under $250**", "pick": "Tineco FLOOR ONE S3" }
+    {
+      "condition": "you have **area rugs** as well as hard floors",
+      "pick": "Shark HydroVac MessMaster (WD261)"
+    },
+    {
+      "condition": "you are **replacing a mop for a whole house** and want the biggest tanks",
+      "pick": "Hoover ONEPWR Streamline (BH55400V)"
+    },
+    {
+      "condition": "you are spending **under $250**",
+      "pick": "Tineco FLOOR ONE S3"
+    }
   ],
   "default_pick": "Shark HydroVac MessMaster (WD261)",
   "ruled_out": [
-    { "name": "Shark HydroVac AW261", "why": "reported to be the **same machine in another colour, minus the LED headlights** — unverified" },
-    { "name": "Hoover Streamline FH46011V", "why": "**corded** — this card is cordless only" },
-    { "name": "Tineco Floor One S3 Extreme", "why": "a **pricier variant**; the plain S3 is the one CR is said to list" }
+    {
+      "name": "Shark HydroVac AW261",
+      "why": "reported to be the **same machine in another colour, minus the LED headlights** — unverified"
+    },
+    {
+      "name": "Hoover Streamline FH46011V",
+      "why": "**corded** — this card is cordless only"
+    },
+    {
+      "name": "Tineco Floor One S3 Extreme",
+      "why": "a **pricier variant**; the plain S3 is the one CR is said to list"
+    }
   ],
   "caveats": [
     "**US buyer**: prices and stock differ elsewhere.",
