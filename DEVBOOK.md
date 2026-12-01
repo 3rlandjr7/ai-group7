@@ -42,6 +42,157 @@ the app without asking you.
 
 ## Entries
 
+### 2026-12-01: F14 — dark mode and the stage filter
+
+- **What changed:** A dark palette in `styles.css`, a toggle in the header, and a stage filter on
+  the dashboard.
+- **Why:** Both were the last two **Nice** items (F14) and both are small *because of earlier
+  decisions*. Dark mode is a token swap only — the first thing checked was whether any rule
+  bypasses `:root`, and `styles.css`, `sections/*.html` and `index.html` all returned **0**
+  hard-coded colours, so redefining the tokens carries the whole stylesheet. Three selectors are
+  used on purpose: the media query follows the operating system, `[data-theme="light"]` lets
+  someone force light on a dark OS, and `[data-theme="dark"]` the reverse. The
+  `:not([data-theme="light"])` guard on the media query is what makes forcing light work at all.
+- **Definition of Done and evidence:**
+  - [x] **Dark follows the OS** — Chromium with `colorScheme: light` → `body` background
+        `rgb(251,250,248)`, button reads "Dark". With `colorScheme: dark` → `rgb(21,23,26)`,
+        button reads "Light".
+  - [x] **The toggle overrides and persists** — clicking on a light OS switched the body to
+        `rgb(21,23,26)`, and it was **still dark after a reload**.
+  - [x] **Every dark pair passes WCAG AA (4.5:1)** — computed, not eyeballed, because `:root`
+        records ratios for the light palette: text `#e8e6e3` **14.42:1** on bg and **12.97:1** on
+        surface; muted `#a3abb3` 7.73 / 6.95; primary and good `#5fc5a8` 8.58; accent `#e09465`
+        7.35; warn `#e0b35f` 9.22; bad `#f08a80` 7.40. Nine of nine pass.
+  - [x] **The filter filters** — on a fixture with four populated stages the chips rendered with
+        counts (`Researching (1)`, `Shortlisted (3)`, `Decided (1)`, `Watching the price (1)`) and
+        clicking one took visible stage sections from **4 to 1**, with `aria-pressed` following.
+        "All" restored 4.
+  - [x] **Nothing regressed** — all 6 cards valid; every card page 0 console errors,
+        `scrollWidth 375`.
+- **Files touched:** `styles.css`, `index.html`, `app/main.js`, `app/dashboard.js`
+- **Not confirmed / known limits:**
+  - **The filter does not appear on the real data**, and that is deliberate: it hides itself below
+    two populated stages, and all six cards are `shortlisted`. Nine buttons where six are dead ends
+    is worse than no filter. It was proved on a fixture, not on the live dashboard.
+  - **No Tester or Reviewer pass.** Written and tested by the same person, which `AGENTS.md`'s
+    four-role rule exists to prevent.
+  - The theme choice uses `localStorage` — per-viewer only, never leaves the browser. Reads and
+    writes are wrapped because storage throws in a private window.
+- **Reviewer verdict:** (pending)
+
+### 2026-12-01: F12 — paste Claude's answer back and get a card
+
+- **What changed:** `app/convert.js` (new) turns the Markdown the shared template asks Claude for
+  into a card object; `app/add.js` gains a paste-back step that runs it, then `validateCard`, and
+  shows either a list of problems or the finished card JSON.
+- **Why:** `app/add.js` already wrote the request to paste *into* Claude; this closes the loop.
+  Teammates author Markdown, never JSON (decision 0004, and `app/schema.js`'s own header says cards
+  are *"converted from a teammate's Markdown"*), so until now a human did that conversion by hand.
+- **The design decision that unblocked it:** `docs/PARKING-LOT.md` had this parked pending a
+  decision record, because the planned version saved cards to `localStorage` — a new kind of data,
+  against decision 0001, and invisible to everyone but one browser. Handing over **JSON to commit**
+  instead keeps 0001 intact, needs no new data rule, and still removes the actual chore. No
+  decision record was needed because no decision changed.
+- **Two rules shape the converter:** it never invents a value — anything missing becomes a readable
+  problem, because a card that quietly fills a field is worse than one that refuses — and it does
+  not validate. `validateCard` is run by the caller, so `app/schema.js` stays the single place that
+  decides what a legal card is.
+- **Definition of Done and evidence:**
+  - [x] **A real answer becomes a real card** — a full sample in the template's format converted
+        with **0 problems** and passed `validateCard`, keeping `prices: []`, the typed slug and the
+        owner.
+  - [x] **It fails readably** — ten malformed inputs tried, ten readable failures: empty paste,
+        prose with no headings, one finalist, no sources table, an invented tier word, a missing
+        date, a misspelled `choose_if` pick, a wrong-case pick, no choose lines, a finalist with no
+        store.
+  - [x] **The friendly case the parking lot called the tricky part** — a wrong-case pick is
+        repaired silently (capitalisation is not worth bouncing a card for); a genuinely different
+        name is reported **with the list of finalists that do exist**, turning `schema.js`'s blunt
+        rejection into something a researcher can act on.
+  - [x] **End to end in a browser at 375px** — prose with no headings refused; the sample produced
+        `data/cards/safety-razor.json` with 3 finalists and `prices: []`; 0 console errors,
+        `scrollWidth 375`.
+- **Files touched:** `app/convert.js` (new), `app/add.js`, `docs/PARKING-LOT.md`
+- **Not confirmed / known limits:**
+  - **No Tester and no Reviewer pass.** Same gap as F14, and it matters more here: `convertPasted()`
+    builds HTML from pasted text through a hand-written `escape()`, and pasted text is the only
+    genuinely untrusted input in this app. **That escaping has not been attacked by anyone.**
+  - **No real Claude answer has been through it** — the sample was written by hand in the
+    template's format. The first genuine paste is the real test.
+  - The converter is tolerant by design (it accepts `###` or bold-bullet finalists, two shapes of
+    "choose X if" line). Tolerance means it can mis-read an unusual answer rather than refuse it.
+- **Reviewer verdict:** (pending)
+
+### 2026-12-01: Consumer Reports read properly, and three cards corrected
+
+- **What changed:** The four Consumer Reports sources on `wet-dry-floor-cleaner` were read for the
+  first time and the card rewritten against them. Two CR claims were withdrawn.
+- **Why:** The card said CR *"returns 403 to automated clients"*. That was wrong, and it was
+  load-bearing — it justified four `most-credible` sources being marked unread and a default pick
+  being changed. CR serves **HTTP 200** (the full 391 KB article) to this project's own declared
+  fetcher UA, and its `robots.txt` returns 200 and allows the path. A 403 from bare `curl` had been
+  generalised to "automated clients".
+- **What reading them actually showed** — all three corrections went *against* the card:
+  - The Hoover is **not named on CR's roundup at all**, so "CR's highest-scoring combo vacuum-mop"
+    is withdrawn.
+  - CR's Tineco pick is the **Floor One S9 Master**, not the S3 on the card.
+  - CR tested **six** models, not eight, and its published picks — Tineco S9 Master and Shark
+    AquaReach WD551 — are **neither of them finalists here**. That is what store-first research
+    cost: the lab's actual picks never entered the running.
+  - The long-open Shark question is **settled, and the answer is no**: CR's page is the HydroVac
+    **Pro XL**, and "MessMaster", "WD261" and "AW261" appear nowhere on it.
+- **Definition of Done and evidence:**
+  - [x] **CR is reachable** — `curl -L -A "<project fetcher UA>"` → **200**, 391,718 bytes, title
+        *"2 Best Combo Vacuum-Mops, Lab-Tested and Reviewed"*. Default curl UA → 403.
+  - [x] **robots.txt allows it** — 200, and `urllib.robotparser.can_fetch(projectUA, path)` → True.
+  - [x] **The claims are gone** — no card or the template asserts the 403 any more.
+  - [x] **The stored verdict is gone** — the card said a discount *"is real"*; `docs/PLAN.md` F5
+        says that verdict is not built, and the page prints *"a 'was' price is the store's own
+        claim. We haven't verified the discount."* directly beneath it. The card now says the store
+        claims a former price and nobody verified it.
+- **Files touched:** `data/cards/wet-dry-floor-cleaner.json`, `data/cards/safety-razor.json`,
+  `prompts/product-research.md`, `BUGLOG.md`, `DEVBOOK.md`
+- **Not confirmed / known limits:** **every CR Overall Score is still behind membership**
+  ("Unlock with membership"), so no CR score is quoted anywhere. Someone with an account should
+  fill them in, or those sources should come out of the card.
+- **Reviewer verdict:** (pending)
+
+### 2026-12-01: F5 exercised for the first time — four cards get live prices
+
+- **What changed:** `tools/fetch_prices.py` was run against the six cards and `data/prices/*.json`
+  committed for the four new ones.
+- **Why:** F5 and the fetcher had both been built, but no card had ever carried a real price, so
+  the price table had never rendered live data and "is the sale real?" had never been exercised.
+- **Definition of Done and evidence:**
+  - [x] **Live prices, five stores** — `atbbq.com` Victorinox **$87.00**; `hensonshaving.com`
+        Henson AL13 **$89.00**; `supply.co` Supply SE **$39.95, was $59.00**; `instantpot.com`
+        Instant Pot **$219.99**; `maggardrazors.com` Merkur 34C HD **out of stock**, correctly
+        detected and carrying no price.
+  - [x] **Both sides of "is the sale real?"** — the Supply SE row shows *"store says was $59.00"*
+        because `compare_at` is strictly higher; the Instant Pot shows **no "was" at all**, because
+        its `compare_at` **equals** its price. The fake discount is suppressed by
+        `tools/fetch_prices.py`, exactly as its header says it should be.
+  - [x] **Sorted cheapest first with the Lowest tag** — safety-razor renders Supply $39.95
+        (`Lowest`) above Henson $89.00.
+  - [x] **The last console error is gone** — every card now has a price file, so all six card pages
+        load with **0 console errors** (previously four logged a 404 for the missing file).
+  - [x] **Big-box stores return `bad-url`**, as designed: there is no product handle to read, and
+        decision 0003 forbids republishing their prices anyway.
+- **Files touched:** `data/prices/*.json` (4 new), `data/compliance-log.json`
+- **Not confirmed / known limits:**
+  - **The regenerated price files for `dinner-plates` and `gaming-keyboard` were deliberately NOT
+    committed.** `keychron.com` is unreachable from this build environment (HTTP 000 — not in the
+    allowlist), so the gate failed closed and would have replaced Bryce's working Keychron prices
+    ($76.49, was $84.99) with `skipped-by-robots`. That is an artefact of *where* this ran.
+    **Worth knowing before this runs in CI: a restricted allowlist silently downgrades good data.**
+  - For the same reason `data/compliance-log.json` initially recorded `keychron.com` as refused.
+    The entry now carries `refused_by_host: false` and `environment_limited: true`.
+  - **The UI throws away the stock fact**: the fetcher records `out-of-stock`, but `app/card.js`
+    keeps only `status === 'ok'` rows, so the Merkur renders as "price not shown — see at
+    maggardrazors.com →", sending a reader somewhere they cannot buy. First out-of-stock row in the
+    repo, so nothing exercised it before. Logged for the lead; not fixed here.
+- **Reviewer verdict:** (pending)
+
 ### 2026-12-01: Research template v2 — the "Read?" column and the affiliate rule
 
 - **What changed:** `prompts/product-research.md` goes to **version 2**. Step 1's source table
