@@ -2,6 +2,8 @@
 
 A purchase research and tracking app, built by six people with Claude.
 
+**Live:** https://3rlandjr7.github.io/ai-group7/
+
 Each thing you're shopping for is a card that moves through stages — idea, researching,
 shortlisted, decided, bought, return window, owned — carrying its sources, a comparison of the
 finalists, and a price table showing where it's cheapest today.

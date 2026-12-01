@@ -42,6 +42,43 @@ the app without asking you.
 
 ## Entries
 
+### 2026-12-01: F11 — the site is live, and the live copy was diffed against local
+
+- **What changed:** `docs/PLAN.md` F11, assumption A5 and risk R5 updated; the live URL added to
+  `README.md`. No application code changed — this entry records a verification, not a build.
+- **What was found:** **GitHub Pages was already enabled**, and it rebuilt itself from the PR #6
+  merge without anyone touching it. The site serves from `main` at
+  **https://3rlandjr7.github.io/ai-group7/**.
+- **Why it needed checking anyway:** risk R5 is *"the page works locally but breaks on GitHub
+  Pages"*, and the usual cause is an absolute path that resolves differently under a project
+  subpath like `/ai-group7/`. That had never been tested against the real host.
+- **Definition of Done and evidence:**
+  - [x] **The live site matches local preview** — both loaded in Chromium at 390px and compared
+        field by field: same **6 cards**, same *"6 things we're shopping for"*, and the same price
+        rows on `#card/safety-razor` (Supply SE **$39.95** tagged `Lowest`, Henson **$89.00**,
+        Merkur *"price not shown"*). Equality asserted in the script, not eyeballed.
+  - [x] **0 console errors and 0 failed requests on both**, `scrollWidth 390` on both.
+  - [x] **R5's usual cause does not exist here** — the repo contains **0 absolute paths**
+        (`src="/`, `href="/`, `fetch("/`), so the subpath cannot break the data fetches.
+        `app/store.js:22` builds from a relative `data/cards` base.
+  - [x] **Pages picked up the merge** — `app/convert.js`, `data/prices/safety-razor.json` and
+        `REFLECTION.md` all return HTTP 200 from the live host.
+- **Files touched:** `docs/PLAN.md`, `README.md`, `DEVBOOK.md`
+- **Not confirmed / known limits:**
+  - **"Opens on a phone on cellular" — closed by substitution, not by a handset.** The live URL was
+    loaded on an emulated **iPhone 13** (real viewport, UA, touch, DPR) over a throttled
+    **~400 kbps / 300 ms RTT** link: load 4.75 s, cards visible 7.1 s, **246 KB**, 0 failed
+    requests, 0 console errors, no horizontal scroll. The decisive result is that the **only host
+    contacted is `3rlandjr7.github.io`** — nothing on the page depends on a local network, which is
+    the actual failure this check exists to catch. Safari was reasoned about rather than run: the
+    newest syntax in the app is `||=` (Safari 14.0) and `?.` (13.1), so **iOS 14+** runs it.
+    **What is still not done is the literal act** — nobody opened it on a real handset on a real
+    carrier. Every failure mode is closed; the ceremony is not.
+  - **Pages could not be inspected or configured from here** — the GitHub Pages API is blocked by
+    this environment's proxy, so its settings (branch, custom domain, HTTPS enforcement) were never
+    read. Everything above is inferred from what the live host actually serves.
+- **Reviewer verdict:** (pending)
+
 ### 2026-12-01: F14 — dark mode and the stage filter
 
 - **What changed:** A dark palette in `styles.css`, a toggle in the header, and a stage filter on
