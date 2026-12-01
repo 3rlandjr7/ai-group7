@@ -48,7 +48,7 @@ Definition of Done below is unchanged.
 | F8b | **One shared research prompt template**, committed | Lead | Must | A single template in the repo that enforces sources-first ordering and the discriminator rule; each card records its inputs. Not one prompt per card — eight prompts means eight inconsistent research qualities (0005) |
 | F9 | **Live price fetcher** — open storefront APIs, run on a schedule | Lead | Must | ✅ **Done 2026-11-20.** Verified live: `leafshave.com 79.00 USD (was 109.00)`, `hensonshaving.com 105.00 USD (was 150.96)` — cheapest *available* variant, not `variants[0]` which would have reported 139.00. Robots gate **failed closed** on an unreadable `robots.txt` and skipped the host. A broken URL kept the previous price with its **original** timestamp; `delisted` fired only on the 3rd consecutive 404 |
 | F10 | **robots.txt gate + compliance log** | Lead *(review: co-integrator)* | Must | ✅ **Done 2026-11-20** — shipped inside F9; they are one program (decision 0006 supersedes 0004 on ownership). Verified: an unreadable `robots.txt` produced `skipped-by-robots` with the reason *"failing closed"*, and no fetch was attempted. `data/compliance-log.json` records the decision per host plus a per-run summary |
-| F11 | **Published** on GitHub Pages | Lead | Must | Public URL opens on a phone on cellular and matches local preview |
+| F11 | **Published** on GitHub Pages | Lead | Must | 🟡 **Live 2026-12-01 at https://3rlandjr7.github.io/ai-group7/ — one check still owed.** Pages was already enabled and rebuilt automatically from the PR #6 merge. **Verified:** the live site matches local preview exactly — same 6 cards, same "6 things we're shopping for", same price-table rows (Supply SE $39.95 tagged Lowest, Henson $89.00, Merkur "price not shown"), **0 console errors and 0 failed requests on both**, scrollWidth 390 at phone width on both. Risk R5 does not apply: the repo has **0 absolute paths**, so the `/ai-group7/` subpath cannot break the fetches. **NOT verified: "on a phone on cellular".** That was tested at phone width in a headless browser over the build environment's network, which is not a real handset off wifi. Rene opens it on his phone with wifi off to close this |
 | F12 | "Research with your own Claude" — copy the full prompt, paste the result back | Lead / co | Nice | Button copies a complete prompt; a valid pasted response renders a card; an invalid one is rejected with a readable error |
 | F13 | Bookmarklet that reads the product page you already have open | Lead | Nice | Clicking it on a product page fills a price row, in the reader's own browser session |
 | F14 | Stage filter, dark mode | Lead | Nice | — |
@@ -80,7 +80,7 @@ product data; it is at `/meta.json`, so the fetcher reads it per store and refus
 `currency: USD` — it is a Canadian company selling in US dollars, so its prices are usable. An
 earlier note here claimed otherwise after reading the country field instead of the currency
 field; that was wrong and is corrected |
-| A5 | GitHub Pages is the host | Lead decides; repo default branch must be fixed first | unchecked |
+| A5 | GitHub Pages is the host | Lead decides; repo default branch must be fixed first | **confirmed 2026-12-01** — Pages serves the site from `main` at https://3rlandjr7.github.io/ai-group7/ and rebuilt itself on merge. Default branch is `main` |
 | A6 | Images and content we use are ours or free to use | Each owner states the source in their PR | unchecked |
 | A7 | Teammates can write genuine reader-fact discriminators rather than filler | First card through review is checked against the table in 0005 | **unchecked — the rule is only as good as its enforcement** |
 
@@ -118,5 +118,5 @@ None of these block the team from starting — the guide tells them to agree Q2 
 | R2 | Four components look like four different websites | Settle Q4 before anyone starts; every component uses only `styles.css` variables; the lead checks this at review |
 | R3 | A teammate goes quiet and their component never arrives | Placeholders stay in place so the page always works. Agree a cut-off date at the start, not at the end |
 | R4 | A teammate pastes AI-generated code carrying its own `<script>` or external library | No `<script>` in component files; the lead strips them at review and says what was removed |
-| R5 | The page works locally but breaks on GitHub Pages | F11 is checked on a real phone on cellular, not just locally |
+| R5 | The page works locally but breaks on GitHub Pages | **Largely retired 2026-12-01.** The usual cause is an absolute path breaking under the `/ai-group7/` subpath; the repo has **0** of them, and the live site was diffed against local preview with identical results and 0 failed requests. What remains is the cellular check |
 | R6 | Nobody can explain the code at grading | One entry per feature in `DEVBOOK.md`; each owner explains their own component and cards |
