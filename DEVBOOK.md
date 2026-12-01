@@ -42,6 +42,37 @@ the app without asking you.
 
 ## Entries
 
+### 2026-12-01: Card sections reordered by what the reader needs (decision 0008)
+
+- **What changed:** `app/card.js` — "Which one is for you?" is now its own section, third on the
+  page, and the order below it is answer → options → price → detail → evidence → caveats → share.
+- **Why:** the page implemented Avery's §3 A–H faithfully, but that spec has **no section for
+  "Pick X if…"** — those lines come from decision 0005, written after §3 — so they had been
+  appended as four unlabelled bullets at the foot of "What makes them different".
+- **Definition of Done and evidence:**
+  - [x] **The answer moved up** — measured on the page, first "Pick X if…": **59% → 12%** at
+        1280px, **62% → 8%** at 390px. On a phone that is one scroll from the title instead of
+        roughly 5,300px of scrolling.
+  - [x] **Section order is what was intended** — rendered headings read: What I need → Which one is
+        for you? → The finalists (3) → Today's prices → What makes them different → Sources →
+        Notes → Send it to a friend.
+  - [x] **Nothing broke** — 0 console errors, `scrollWidth 390` at phone width; all 6 cards valid.
+  - [x] **The new section degrades** — it returns '' when a card has neither `choose_if` nor
+        `default_pick`, so it cannot render an empty box.
+- **Files touched:** `app/card.js`, `docs/decisions/0008-...md` (new), `docs/COURSE-REQUIREMENTS.md`
+- **Not confirmed / known limits:**
+  - **This overrides a teammate's design on the lead's instruction.** Avery put Sources third on
+    purpose — it is the research trail, and the hero copy promises *"Every pick shows its
+    sources."* Sources now sit seventh, so a reader who stops at the comparison table sees the
+    picks without seeing what backs them. 0008 records the trade and the cheap reversal: move
+    Sources back to third, keep the new section, one line in `app/card.js`.
+  - **Avery has not seen this.** It was decided and built in one sitting.
+  - **Two layout problems found and NOT fixed:** source link texts run 80–121 characters, because
+    the `read`/`affiliate` annotations were written into the `name` field where they become the
+    link text; and the three finalist columns are narrow and uneven at 1280px.
+  - No Tester or Reviewer pass.
+- **Reviewer verdict:** (pending)
+
 ### 2026-12-01: F11 — the site is live, and the live copy was diffed against local
 
 - **What changed:** `docs/PLAN.md` F11, assumption A5 and risk R5 updated; the live URL added to

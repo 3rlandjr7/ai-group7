@@ -32,7 +32,7 @@ const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, '')
 
 // One icon per section heading (final-changes: graphics). Words carry the meaning; the icon is
 // decoration, which is why icons.js marks it aria-hidden.
-const SECTION_ICONS = { needs: 'target', sources: 'search', finalists: 'list', diff: 'scales', prices: 'tag', share: 'chat', notes: 'note' };
+const SECTION_ICONS = { needs: 'target', which: 'check', sources: 'search', finalists: 'list', diff: 'scales', prices: 'tag', share: 'chat', notes: 'note' };
 
 function section(id, title, body) {
   return `<section class="card-section" aria-labelledby="cs-${id}"><h3 id="cs-${id}"><span class="icon-badge">${icon(SECTION_ICONS[id])}</span>${title}</h3>${body}</section>`;
@@ -103,11 +103,26 @@ function differences(card) {
   } else {
     table = '<p class="muted">The sources for this card don\'t publish specs we can line up side by side, so the differences below come from the research notes.</p>';
   }
+  return section('diff', 'What makes them different', `${table}
+    <p class="muted small">A summary of the sources, not a ruling.</p>`);
+}
+
+/* C — which one is for YOU (decision 0005's reader-fact branches).
+ *
+ * This is the one thing a shopper came for, so it sits near the top. It used to be four unlabelled
+ * bullets at the foot of "What makes them different", which put the page's answer 59% of the way
+ * down an 8,630px phone page - the reader scrolled past every citation to reach it.
+ *
+ * It is still not a verdict (0005): every line is "if THIS is true about you", answerable without
+ * knowing anything about the products, and `default_pick` is the honest fallback for when the
+ * finalists genuinely do not differ in a way a reader can answer. */
+function whichOne(card) {
   const branches = (card.choose_if || []).map(b => `<li>Pick <strong>${escapeHtml(b.pick)}</strong> if ${rich(b.condition)}.</li>`).join('');
   const fallback = card.default_pick ? `<li>Not sure? Get <strong>${escapeHtml(card.default_pick)}</strong>.</li>` : '';
-  return section('diff', 'What makes them different', `${table}
+  if (!branches && !fallback) return '';
+  return section('which', 'Which one is for you?', `
     <ul class="choose-list">${branches}${fallback}</ul>
-    <p class="muted small">A summary of the sources above, not a ruling.</p>`);
+    <p class="muted small">Based on what is true about you, not on a score. The evidence is further down.</p>`);
 }
 
 /** Price rows split into priced (sorted cheapest first) and unpriced. Kept separate from the
@@ -280,16 +295,22 @@ function wireShare(el) {
 }
 
 /** Draws one card. `prices` is data/prices/<slug>.json, or null if never fetched. */
+/* Section order is by what the reader needs first, not by the order the research was done in
+ * (decision 0008, which supersedes Avery's §3 A-H): the answer, then the options, then the price,
+ * then the detail, then the evidence. Sources moved below the fold deliberately - they are what
+ * makes a pick trustworthy, but a reader who already trusts the card should not scroll past five
+ * citations to find out what to buy. */
 export function renderCardPage(el, card, prices) {
   el.innerHTML = `<article aria-labelledby="card-title">
     ${header(card, prices)}
     ${requirements(card)}
-    ${sources(card)}
+    ${whichOne(card)}
     ${finalists(card)}
-    ${differences(card)}
     ${pricesSection(card, prices)}
-    ${share(card, prices)}
+    ${differences(card)}
+    ${sources(card)}
     ${notes(card)}
+    ${share(card, prices)}
   </article>`;
   wireShare(el);
 }
