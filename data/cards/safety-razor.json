@@ -7,7 +7,7 @@
   "inputs": {
     "product": "a safety razor for a beginner",
     "buyer": "US, new to traditional wet shaving, wants something forgiving, under $100, new only",
-    "template_version": "1 - produced by prompts/product-research.md, sources-first. The PRODUCT and BUYER lines come from docs/BRIEF.md 10 (\"single-blade, < $100, new only\"); no shop page was opened until the finalists were already fixed."
+    "template_version": "1 when run, retrofitted to 2 - this run is what produced v2 of prompts/product-research.md. Sources-first: the PRODUCT and BUYER lines come from docs/BRIEF.md 10 (\"single-blade, < $100, new only\"), and no shop page was opened until the finalists were already fixed."
   },
   "requirements": [
     "single blade, not a multi-blade cartridge",
@@ -17,12 +17,42 @@
   ],
   "no_credible_testing": "**No top-tier lab has tested safety razors, and the two that might have are unreachable.** Wirecutter sits on `nytimes.com`, which **blocks this crawler outright**; `consumerreports.org` returns **403** to automated clients; RTINGS does not cover razors. Brief 3 says not to work around a site that blocks fetching, so none was. Every source below is a **specialist shaving publication** (fair tier) - one author's long experience, not controlled testing. **Nobody here shaved with any of these.**",
   "sources": [
-    { "name": "Sharpologist - Best Safety Razors for Beginners (specialist shaving site) - read 2026-12-01", "tier": "fair", "dated": "2025-01-31, updated 2026-11-12", "url": "https://sharpologist.com/best-safety-razor-beginners/" },
-    { "name": "Sharpologist - What Is The Best Mild Safety Razor? - read 2026-12-01", "tier": "fair", "dated": "2021-04-23, updated 2026-04-06", "url": "https://sharpologist.com/best-mild-safety-razor/" },
-    { "name": "Sharpologist - The Art and Science of Safety Razor Head Design (blade gap and exposure) - read 2026-12-01", "tier": "fair", "dated": "not stated", "url": "https://sharpologist.com/the-art-and-science-of-safety-razor-head-design/" },
-    { "name": "Henson Shaving - AL13 product data (open Shopify product JSON, USD) - read 2026-12-01", "tier": "fair", "dated": "2026-12-01", "url": "https://hensonshaving.com/products/henson-al13-in-aircraft-aluminum" },
-    { "name": "Supply - The Single Edge SE product data (open Shopify product JSON, USD) - read 2026-12-01", "tier": "fair", "dated": "2026-12-01", "url": "https://supply.co/products/the-single-edge-se" },
-    { "name": "Maggard Razors - Merkur 34C HD product data (open Shopify product JSON, USD) - read 2026-12-01", "tier": "fair", "dated": "2026-12-01", "url": "https://maggardrazors.com/products/merkur-34c-hd-matte-chrome-heavy-duty-closed-comb-de-safety-razor" }
+    {
+      "name": "Sharpologist - Best Safety Razors for Beginners (specialist shaving site; AFFILIATE: discloses Amazon, OneBlade and Supply links) - read 2026-12-01",
+      "tier": "fair",
+      "dated": "2025-01-31, updated 2026-11-12",
+      "url": "https://sharpologist.com/best-safety-razor-beginners/"
+    },
+    {
+      "name": "Sharpologist - What Is The Best Mild Safety Razor? (AFFILIATE: discloses geni.us, OneBlade, PAA and Supply links) - read 2026-12-01",
+      "tier": "fair",
+      "dated": "2021-04-23, updated 2026-04-06",
+      "url": "https://sharpologist.com/best-mild-safety-razor/"
+    },
+    {
+      "name": "Sharpologist - The Art and Science of Safety Razor Head Design (blade gap and exposure) - NOT READ, page fetched but only a search summary of it was used; the blade-gap figures here come from that summary",
+      "tier": "fair",
+      "dated": "not stated",
+      "url": "https://sharpologist.com/the-art-and-science-of-safety-razor-head-design/"
+    },
+    {
+      "name": "Henson Shaving - AL13 product data (open Shopify product JSON, USD) - read 2026-12-01",
+      "tier": "fair",
+      "dated": "2026-12-01",
+      "url": "https://hensonshaving.com/products/henson-al13-in-aircraft-aluminum"
+    },
+    {
+      "name": "Supply - The Single Edge SE product data (open Shopify product JSON, USD) - read 2026-12-01",
+      "tier": "fair",
+      "dated": "2026-12-01",
+      "url": "https://supply.co/products/the-single-edge-se"
+    },
+    {
+      "name": "Maggard Razors - Merkur 34C HD product data (open Shopify product JSON, USD) - read 2026-12-01",
+      "tier": "fair",
+      "dated": "2026-12-01",
+      "url": "https://maggardrazors.com/products/merkur-34c-hd-matte-chrome-heavy-duty-closed-comb-de-safety-razor"
+    }
   ],
   "finalists": [
     {
@@ -42,7 +72,10 @@
         "**Blade gap is not the whole story** - Sharpologist warns gap *\"should not be taken as the sole indication of aggressiveness\"*; exposure, bar design and technique all count"
       ],
       "stores": [
-        { "host": "hensonshaving.com", "url": "https://hensonshaving.com/products/henson-al13-in-aircraft-aluminum" }
+        {
+          "host": "hensonshaving.com",
+          "url": "https://hensonshaving.com/products/henson-al13-in-aircraft-aluminum"
+        }
       ]
     },
     {
@@ -59,7 +92,10 @@
         "**Affiliate warning:** Sharpologist states plainly that its *\"Supply links are affiliate\"*. Brief 3 says rankings must never depend on affiliate status, so treat this pick as the **weakest-supported** of the three"
       ],
       "stores": [
-        { "host": "supply.co", "url": "https://supply.co/products/the-single-edge-se" }
+        {
+          "host": "supply.co",
+          "url": "https://supply.co/products/the-single-edge-se"
+        }
       ]
     },
     {
@@ -76,26 +112,54 @@
         "Second-hand reports say Wirecutter has rated it highly for years. **We could not check that** - see the testing note above"
       ],
       "stores": [
-        { "host": "maggardrazors.com", "url": "https://maggardrazors.com/products/merkur-34c-hd-matte-chrome-heavy-duty-closed-comb-de-safety-razor" }
+        {
+          "host": "maggardrazors.com",
+          "url": "https://maggardrazors.com/products/merkur-34c-hd-matte-chrome-heavy-duty-closed-comb-de-safety-razor"
+        }
       ]
     }
   ],
   "choose_if": [
-    { "condition": "you get **razor burn or ingrown hairs** from your current razor", "pick": "Henson AL13" },
-    { "condition": "you are **trying traditional shaving for the first time** and don't want to spend much on finding out", "pick": "Supply Single Edge SE" },
-    { "condition": "you **travel often** and may have to buy blades wherever you are", "pick": "Merkur 34C HD" }
+    {
+      "condition": "you get **razor burn or ingrown hairs** from your current razor",
+      "pick": "Henson AL13"
+    },
+    {
+      "condition": "you are **trying traditional shaving for the first time** and don't want to spend much on finding out",
+      "pick": "Supply Single Edge SE"
+    },
+    {
+      "condition": "you **travel often** and may have to buy blades wherever you are",
+      "pick": "Merkur 34C HD"
+    }
   ],
   "default_pick": "Henson AL13",
   "ruled_out": [
-    { "name": "Weishi Nostalgic", "why": "**Named by the source as the budget beginner pick, but dropped for a reason that has nothing to do with merit** - no verified stockist carries it (absent from 1,500 Maggard products). This is the availability bias decision 0005 warns about, caught in the act" },
-    { "name": "Feather AS-D2", "why": "on Sharpologist's mild list, but **well over $100**" },
-    { "name": "Tatara Masamune", "why": "mild (0.63 mm gap, -0.13 mm exposure) but **over budget**" },
-    { "name": "OneBlade", "why": "named for beginners, but Sharpologist discloses its **OneBlade links are affiliate** and no independent test was found" },
-    { "name": "King C. Gillette", "why": "cheapest of all, but only **roundup-blog coverage**, no specialist test" }
+    {
+      "name": "Weishi Nostalgic",
+      "why": "**Named by the source as the budget beginner pick, but dropped for a reason that has nothing to do with merit** - no verified stockist carries it (absent from 1,500 Maggard products). This is the availability bias decision 0005 warns about, caught in the act"
+    },
+    {
+      "name": "Feather AS-D2",
+      "why": "on Sharpologist's mild list, but **well over $100**"
+    },
+    {
+      "name": "Tatara Masamune",
+      "why": "mild (0.63 mm gap, -0.13 mm exposure) but **over budget**"
+    },
+    {
+      "name": "OneBlade",
+      "why": "named for beginners, but Sharpologist discloses its **OneBlade links are affiliate** and no independent test was found"
+    },
+    {
+      "name": "King C. Gillette",
+      "why": "cheapest of all, but only **roundup-blog coverage**, no specialist test"
+    }
   ],
   "caveats": [
     "**US buyer**: prices and stock differ elsewhere.",
     "**Every source is one publication.** Sharpologist is a long-running specialist site, but these are **opinion pieces built on years of use, not controlled testing**, and three of the six sources are the same author.",
+    "**Template v2 came out of this card.** Running it exposed two gaps: the tier list names Consumer Reports and Wirecutter as most-credible, but both block automated readers, and nothing told the researcher to record affiliate disclosure. `prompts/product-research.md` now has a **Read?** column and an **affiliate** rule because of this run.",
     "**Affiliate disclosure matters here.** Sharpologist states its **Amazon, OneBlade and Supply links are affiliate** - and Supply SE is both one of its picks and one of these finalists.",
     "**One finalist is out of stock**: the Merkur 34C HD at Maggard on 2026-12-01.",
     "**Weishi Nostalgic was lost to availability, not merit** - see ruled_out. If someone finds a stockist that publishes open product data, it should come back as a finalist.",

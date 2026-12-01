@@ -42,6 +42,53 @@ the app without asking you.
 
 ## Entries
 
+### 2026-12-01: Research template v2 — the "Read?" column and the affiliate rule
+
+- **What changed:** `prompts/product-research.md` goes to **version 2**. Step 1's source table
+  gains a **Read?** column, and three new rules: what counts as *read*, a warning that two of the
+  outlets in its own most-credible list cannot normally be opened, and an instruction to record
+  **affiliate disclosure**. The JSON mapping table says how both travel into a card.
+  `data/cards/safety-razor.json` was relabelled to follow v2 and is the worked example.
+- **Why:** Both gaps were found by running the template for real, not by reading it. Two separate
+  failures on 2026-12-01 pointed at the same root cause — **a source can get cited without anyone
+  having read it**:
+  - Three claims in the store-first cards were taken from **search-result summaries**. One had
+    Homes & Gardens' verdict backwards; one quoted a sentence RTINGS never wrote.
+  - The safety-razor run could not open **Consumer Reports** (403) or **Wirecutter**
+    (`nytimes.com` blocks the crawler) — yet both sit in the template's own *most-credible* list,
+    so a researcher is invited to cite outlets that will not open for them.
+- **The rule that fixes it:** a source may be listed as *not read*, but then it **may not be
+  quoted and no verdict may be taken from it**. That is a cheaper rule to follow than "verify
+  everything", and it fails loudly rather than silently.
+- **The affiliate rule:** Sharpologist discloses that its Amazon, OneBlade and Supply links are
+  affiliate — and Supply SE was both one of its picks and one of our finalists. Brief §3 says
+  rankings must never depend on affiliate status, but nothing in v1 asked anyone to write the
+  disclosure down. Now the "What kind" column carries it and the card must label that finalist
+  as the weakest-supported.
+- **Definition of Done and evidence:**
+  - [x] **Version is consistent everywhere** — header, the `## Inputs` output heading and the
+        card's `inputs.template_version` all read v2; `grep "template version 1"` across the repo
+        returns **nothing**.
+  - [x] **The new rules name the real failures** — the Read? rule cites search summaries
+        explicitly; the affiliate rule cites brief §3.
+  - [x] **A card demonstrates both** — `safety-razor.json` now marks two Sharpologist sources
+        `AFFILIATE:` with the products each disclosure covers, and the third `NOT READ` with why.
+  - [x] **Nothing broke** — `validateCard`: 6 of 6 PASS; page at 375px, **0 console errors**,
+        `scrollWidth 375`, dashboard **"6 things we're shopping for"**.
+- **Files touched:** `prompts/product-research.md`, `data/cards/safety-razor.json`, `DEVBOOK.md`
+- **Not confirmed / known limits:**
+  - **No teammate has run v2.** It is one run old and was written by the person who tripped over
+    v1, which is not the same as being tested by someone new.
+  - **The most-credible tier list still names Consumer Reports and Wirecutter.** They were kept
+    on purpose — a teammate with a CR membership or a browser can legitimately read them — but
+    that makes the list say "credible" and the note say "you probably cannot open this", which is
+    a wart. If nobody ever reads them, they should come out of the list.
+  - **The earlier store-first cards were not re-labelled to v2**, beyond the `NOT READ` markers
+    they already carry on the Consumer Reports sources.
+  - **Nothing enforces any of this.** `app/schema.js` validates fields, not honesty — these rules
+    hold only as far as the reviewer checks them.
+- **Reviewer verdict:** (pending)
+
 ### 2026-12-01: First card actually run through the shared template (F8b's real test)
 
 - **What changed:** `data/cards/safety-razor.json` — the **first card produced by
@@ -100,9 +147,9 @@ the app without asking you.
     is the fetcher's job (F5/F9), and `prices` stays `[]` in every card by the template's own rule.
   - **None of the robots.txt results are in `data/compliance-log.json`** — that file is Camila's,
     and the `westcoastshaving.com` refusal in particular belongs there.
-  - **The template itself is unchanged.** Running it surfaced two things worth fixing — the
-    unreachable most-credible outlets, and no instruction to record affiliate disclosure — but
-    editing `prompts/product-research.md` is a separate change, not this one.
+  - **The template was unchanged by this entry**, but the two things this run surfaced — the
+    unreachable most-credible outlets, and no instruction to record affiliate disclosure — were
+    fixed straight after, in template **v2**. See the entry above.
 - **Reviewer verdict:** (pending)
 
 ### 2026-12-01: Three purchase cards (F8), and the first store cleared for live prices
