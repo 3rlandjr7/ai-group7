@@ -476,3 +476,22 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px sol
 #dashboard .dash-cta { margin: 0; padding-top: 0.45rem; font-size: var(--text-sm);
   font-weight: 700; color: var(--color-primary); }
 @media (prefers-reduced-motion: reduce) { #dashboard .dash-card:hover { transform: none; } }
+
+/* ---- Tool first (decision 0009) -------------------------------------------
+   The pitch ran before the cards and never collapsed: 62% of a 3,801px page
+   was first-visit marketing that a returning user scrolled past every time.
+   One line carries it now, with the full version folded below. */
+.slim-hero { margin: 0 0 var(--space-l); padding-bottom: var(--space-s);
+  border-bottom: 1px solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm);
+  max-width: var(--prose-max); }
+.slim-hero a { color: var(--color-primary); font-weight: 700; margin-left: 0.35rem; }
+
+details.pitch { margin-top: var(--space-l); border-top: 1px solid var(--color-rule); padding-top: var(--space-m); }
+details.pitch > summary { cursor: pointer; font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--text-lg); color: var(--color-primary); list-style: none; }
+details.pitch > summary::-webkit-details-marker { display: none; }
+details.pitch > summary::after { content: " \2193"; }
+details.pitch[open] > summary::after { content: " \2191"; }
+details.pitch > summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: var(--radius); }
+/* The folded sections already carry their own top padding for the old layout. */
+details.pitch[open] > div > section { padding-top: var(--space-m); }
