@@ -8,7 +8,7 @@
     "hensonshaving.com": {
       "allowed": true,
       "reason": "robots.txt HTTP 200; can_fetch(/products/henson-al13-in-aircraft-aluminum.json) = True",
-      "checked_at": "2026-12-01T07:50:25+00:00"
+      "checked_at": "2026-12-02T06:53:53+00:00"
     },
     "www.obdlink.com": {
       "allowed": false,
@@ -16,31 +16,29 @@
       "checked_at": "2026-11-20T03:14:03+00:00"
     },
     "keychron.com": {
-      "allowed": false,
-      "reason": "robots.txt could not be fetched FROM THE BUILD ENVIRONMENT (host not in this environment's network allowlist, HTTP 000) - the gate failed closed. This is NOT a refusal by keychron.com, which previously served prices to this fetcher. Re-run from an environment that can reach the host before treating this as a real block.",
-      "checked_at": "2026-12-01T07:50:20+00:00",
-      "refused_by_host": false,
-      "environment_limited": true
+      "allowed": true,
+      "reason": "robots.txt HTTP 200; can_fetch(/products/keychron-v5-8k-qmk-wired-custom-mechanical-keyboard.json) = True",
+      "checked_at": "2026-12-02T06:53:46+00:00"
     },
     "instantpot.com": {
       "allowed": true,
       "reason": "robots.txt HTTP 200; can_fetch(/products/instant-pot-duo-crisp-6-5qt-ultimate-lid-smart-multi-cooker-and-air-fryer.json) = True",
-      "checked_at": "2026-12-01T07:50:20+00:00"
+      "checked_at": "2026-12-02T06:53:49+00:00"
     },
     "atbbq.com": {
       "allowed": true,
       "reason": "robots.txt HTTP 200; can_fetch(/products/victorinox-12-inch-granton-edge-slicing-knife.json) = True",
-      "checked_at": "2026-12-01T07:50:22+00:00"
+      "checked_at": "2026-12-02T06:53:51+00:00"
     },
     "supply.co": {
       "allowed": true,
       "reason": "robots.txt HTTP 200; can_fetch(/products/the-single-edge-se.json) = True",
-      "checked_at": "2026-12-01T07:50:27+00:00"
+      "checked_at": "2026-12-02T06:53:55+00:00"
     },
     "maggardrazors.com": {
       "allowed": true,
       "reason": "robots.txt HTTP 200; can_fetch(/products/merkur-34c-hd-matte-chrome-heavy-duty-closed-comb-de-safety-razor.json) = True",
-      "checked_at": "2026-12-01T07:50:29+00:00"
+      "checked_at": "2026-12-02T06:53:57+00:00"
     }
   },
   "runs": [
@@ -158,6 +156,12 @@
       "allowed": 5,
       "skipped": 1,
       "note": "1 host skipped because the build environment could not reach it, not because its robots.txt refused us - see hosts.keychron.com"
+    },
+    {
+      "at": "2026-12-02T06:53:58+00:00",
+      "hosts_checked": 6,
+      "allowed": 6,
+      "skipped": 0
     }
   ],
   "changes": [
@@ -214,6 +218,12 @@
       "allowed": true,
       "reason": "robots.txt HTTP 200; can_fetch(/products/merkur-34c-hd-matte-chrome-heavy-duty-closed-comb-de-safety-razor.json) = True",
       "checked_at": "2026-12-01T07:50:29+00:00"
+    },
+    {
+      "host": "keychron.com",
+      "allowed": true,
+      "reason": "robots.txt HTTP 200; can_fetch(/products/keychron-v5-8k-qmk-wired-custom-mechanical-keyboard.json) = True",
+      "checked_at": "2026-12-02T06:53:46+00:00"
     }
   ]
 }

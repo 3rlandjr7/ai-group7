@@ -1,6 +1,6 @@
 {
   "slug": "gaming-keyboard",
-  "updated_at": "2026-11-30T22:30:30+00:00",
+  "updated_at": "2026-12-02T06:53:49+00:00",
   "finalists": {
     "rows": [
       {
@@ -8,39 +8,37 @@
         "finalist": "Logitech G316 X 98",
         "status": "bad-url",
         "note": "could not read a product handle from the URL",
-        "checked_at": "2026-11-30T22:30:26+00:00"
+        "checked_at": "2026-12-02T06:53:45+00:00"
       },
       {
         "store": "keychron.com",
         "status": "ok",
         "title": "Keychron V5 8K QMK Wired Custom Mechanical Keyboard",
-        "variant": "Fully Assembled Knob / Black / Keychron Super Red",
-        "price": 76.49,
+        "variant": "Fully Assembled Knob / Black / Keychron Super Brown",
+        "price": 84.99,
         "currency": "USD",
-        "on_sale": true,
-        "checked_at": "2026-11-30T22:30:27+00:00",
+        "on_sale": false,
+        "checked_at": "2026-12-02T06:53:46+00:00",
         "url": "https://keychron.com/products/keychron-v5-8k-qmk-wired-custom-mechanical-keyboard",
-        "was": 84.99,
         "from_price": true,
         "cheaper_variant_sold_out": true,
         "finalist": "Keychron V5 8K",
-        "price_checked_at": "2026-11-30T22:30:27+00:00"
+        "price_checked_at": "2026-12-02T06:53:46+00:00"
       },
       {
         "store": "keychron.com",
         "status": "ok",
         "title": "Keychron V5 Ultra 8K Wireless Custom Mechanical Keyboard",
         "variant": "Fully Assembled Knob / Black / Keychron Silk POM Switch - Brown",
-        "price": 107.99,
+        "price": 119.99,
         "currency": "USD",
-        "on_sale": true,
-        "checked_at": "2026-11-30T22:30:29+00:00",
+        "on_sale": false,
+        "checked_at": "2026-12-02T06:53:47+00:00",
         "url": "https://keychron.com/products/keychron-v5-ultra-8k-wireless-custom-mechanical-keyboard",
-        "was": 119.99,
         "from_price": true,
         "cheaper_variant_sold_out": true,
         "finalist": "Keychron V5 Ultra 8K",
-        "price_checked_at": "2026-11-30T22:30:29+00:00"
+        "price_checked_at": "2026-12-02T06:53:47+00:00"
       }
     ]
   },
@@ -50,6 +48,13 @@
       "prices": {
         "keychron.com|Keychron V5 8K": 76.49,
         "keychron.com|Keychron V5 Ultra 8K": 107.99
+      }
+    },
+    {
+      "at": "2026-12-02T06:53:49+00:00",
+      "prices": {
+        "keychron.com|Keychron V5 8K": 84.99,
+        "keychron.com|Keychron V5 Ultra 8K": 119.99
       }
     }
   ]
