@@ -75,6 +75,8 @@ main > .slim-hero,
 main > details.pitch { padding: var(--space-xl) var(--space-l); max-width: var(--max-width); margin: 0 auto; }
 details.pitch > section { padding: var(--space-l) 0; }
 .site-footer { text-align: center; padding: var(--space-l); color: var(--color-muted); }
+/* White box behind the QR so phones can scan it in dark mode too. */
+.footer-qr { display: block; margin: var(--space-s) auto 0; padding: 6px; background: #fff; border-radius: 4px; }
 .include-error { color: var(--color-bad); text-align: center; }
 
 @media (max-width: 600px) {
