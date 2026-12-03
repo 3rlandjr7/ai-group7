@@ -8,7 +8,7 @@
     "hensonshaving.com": {
       "allowed": true,
       "reason": "robots.txt HTTP 200; can_fetch(/products/henson-al13-in-aircraft-aluminum.json) = True",
-      "checked_at": "2026-12-02T06:53:53+00:00"
+      "checked_at": "2026-12-03T11:34:03+00:00"
     },
     "www.obdlink.com": {
       "allowed": false,
@@ -18,27 +18,27 @@
     "keychron.com": {
       "allowed": true,
       "reason": "robots.txt HTTP 200; can_fetch(/products/keychron-v5-8k-qmk-wired-custom-mechanical-keyboard.json) = True",
-      "checked_at": "2026-12-02T06:53:46+00:00"
+      "checked_at": "2026-12-03T11:33:55+00:00"
     },
     "instantpot.com": {
       "allowed": true,
       "reason": "robots.txt HTTP 200; can_fetch(/products/instant-pot-duo-crisp-6-5qt-ultimate-lid-smart-multi-cooker-and-air-fryer.json) = True",
-      "checked_at": "2026-12-02T06:53:49+00:00"
+      "checked_at": "2026-12-03T11:33:59+00:00"
     },
     "atbbq.com": {
       "allowed": true,
       "reason": "robots.txt HTTP 200; can_fetch(/products/victorinox-12-inch-granton-edge-slicing-knife.json) = True",
-      "checked_at": "2026-12-02T06:53:51+00:00"
+      "checked_at": "2026-12-03T11:34:01+00:00"
     },
     "supply.co": {
       "allowed": true,
       "reason": "robots.txt HTTP 200; can_fetch(/products/the-single-edge-se.json) = True",
-      "checked_at": "2026-12-02T06:53:55+00:00"
+      "checked_at": "2026-12-03T11:34:05+00:00"
     },
     "maggardrazors.com": {
       "allowed": true,
       "reason": "robots.txt HTTP 200; can_fetch(/products/merkur-34c-hd-matte-chrome-heavy-duty-closed-comb-de-safety-razor.json) = True",
-      "checked_at": "2026-12-02T06:53:57+00:00"
+      "checked_at": "2026-12-03T11:34:07+00:00"
     }
   },
   "runs": [
@@ -159,6 +159,12 @@
     },
     {
       "at": "2026-12-02T06:53:58+00:00",
+      "hosts_checked": 6,
+      "allowed": 6,
+      "skipped": 0
+    },
+    {
+      "at": "2026-12-03T11:34:09+00:00",
       "hosts_checked": 6,
       "allowed": 6,
       "skipped": 0
