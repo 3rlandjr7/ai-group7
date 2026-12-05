@@ -17,15 +17,18 @@ app**, and a **write-up of the app and the lessons we learned**.
 We did not prompt ad hoc. Every prompt lives in the repository as a file, so the prompts are
 versioned alongside the code they produced and anyone can see exactly what the AI was told.
 
-Prompting was organized in **four layers**:
+Prompting was organized in **seven layers**, and because four of our six members do not write
+code, most of those layers are prompts written *for other people to run*:
 
-| Layer | File(s) | What it does | When it runs |
+| Layer | File(s) | Who ran it | What it does |
 |---|---|---|---|
-| 1. Standing rules | `AGENTS.md`, `CLAUDE.md` | The contract the AI follows on *every* request | Loaded automatically by the AI tool each session |
-| 2. Role prompts | `agents/planner.md`, `author.md`, `tester.md`, `docs-writer.md`, `reviewer.md` | Four separate passes per change | Pasted at the start of each pass |
-| 3. Everyday prompts | `prompts/PROMPTS.md` | 11 numbered question patterns for daily use | Pasted mid-conversation as needed |
-| 4. Task templates | `prompts/product-research.md` (v3) | One shared research prompt for all purchase cards | Pasted once per product, in a brand-new chat |
-| 5. Automation | `.claude/skills/*.md` (9 slash commands) | `/start`, `/add-section`, `/preview`, `/save`, `/ship`, `/merge`, `/undo`, `/decide`, `/new-skill` | Typed as a one-word command |
+| 1. Standing rules | `AGENTS.md`, `CLAUDE.md` | Everyone, automatically | The contract the AI follows on *every* request |
+| 2. Role prompts | `agents/planner.md`, `author.md`, `tester.md`, `docs-writer.md`, `reviewer.md` | Rene, Camila | Four separate passes per change |
+| 3. Everyday prompts | `prompts/PROMPTS.md` | Everyone | 11 numbered question patterns for daily use |
+| 4. Research template | `prompts/product-research.md` (v3) | Bryce, Rene — in free Claude | One shared research prompt for every purchase card |
+| 5. Page-build brief | `docs/AVERY-WEB-DESIGN.md` (274 lines, verbatim) | Written by Avery, **run by Camila in Claude Code** | The whole front-end build: card page, tiles, brand, fonts |
+| 6. Non-coder task briefs | `docs/TEAM-TASKS.md`, `TEAMMATE-GUIDE.md`, `docs/DESIGN-BRIEF.md` | The four non-coding members, in free Claude | Six side tasks: brand, voice, story, competitors, personas, budget |
+| 7. Automation | `.claude/skills/*.md` (9 slash commands) | Everyone | `/start`, `/add-section`, `/preview`, `/save`, `/ship`, `/merge`, `/undo`, `/decide`, `/new-skill` |
 
 ## 1.1 The standing rules (`AGENTS.md`)
 
@@ -134,6 +137,54 @@ rather than product expertise.
 The template reached **version 3**. v2 added the `Read?` column and the affiliate-disclosure rule
 after a real failure (see Part 3). v3 added a spec table and moved annotations out of source names.
 
+## 1.5 The page-build prompt (`docs/AVERY-WEB-DESIGN.md`)
+
+This is the second-largest prompt in the project and the one that produced most of what you see
+on screen. Decision `0007` split the work: **Avery writes the build prompt, Camila runs it in
+Claude Code.** Avery's brief is saved in the repo **word for word, 274 lines**, so the team has one
+copy to point at and nobody has to remember what was asked for.
+
+Its opening instruction set the tone for the whole build:
+
+> Before writing any code, read this whole brief, then reply with (1) a short plan, (2) any
+> questions or conflicts you see, and (3) the milestone breakdown you propose. **Wait for my
+> go-ahead before building.**
+
+Its §0 constraints, which the prompt says *"override everything below"*:
+
+> This is a class project with a **ZERO-dollar budget**. Use only free tiers… Do not add any
+> dependency that requires payment or a credit card. If a feature can't be done for free, tell me
+> and propose a cheaper alternative instead of building it.
+> … Any sources attached to demo cards must be real, inspectable URLs I have actually checked, or
+> clearly labeled sample data. **Never invent a publisher, review, or quote.**
+
+And its §8, *How I want you to work*:
+
+> Plan first, then build in small milestones, running the app and tests after each…
+> **PAUSE before this milestone** and show me the provider's terms and free-tier limits…
+> Ask me before any decision that affects data sources, legal exposure, or cost.
+> **If a requirement here conflicts with another, flag it rather than silently picking one.**
+
+That last line turned out to matter more than any other sentence in the brief — see Lesson 7.
+
+## 1.6 The six non-coding task briefs
+
+The four members who write no code were each given a short prompt-and-deliverable brief rather than
+a vague "help out". All six came back and all six shipped (`docs/TEAM-TASKS.md`):
+
+| # | Task | What the prompt asked for | Where it landed |
+|---|---|---|---|
+| 1 | Brand designer | Logo, app icon, mascot "Scout", palette | `assets/brand/`, header, tab icon, `404.html` |
+| 2 | Voice of the app | Tagline, 8 loading lines, empty / error / 404 messages | `app/messages.js` — all wording in one file |
+| 3 | Story writer | Problem story and hero story, 3 sentences each, one sample quote | `sections/about.html` |
+| 4 | Competitor spy + privacy reader | 3 tools compared; what 3 shopping sites collect; 2 things we won't | `sections/features.html`, `docs/COMPETITORS-AND-PRIVACY.md` |
+| 5 | Persona writer | 3 profiles: name, age, job, shopping habit, a frustration, what they want | `sections/about.html` — Maria, Jordan, Dennis, labelled as made-up |
+| 6 | Budget planner | Every tool we need, its cost, which free options work | `docs/BUDGET.md` — total **$0** |
+
+`TEAMMATE-GUIDE.md` is the prompt-running instructions for the research job itself — open a **new**
+Claude chat, paste the whole template, do the steps in this order and here is *why* the order
+matters — written for someone who has never used GitHub and does not need to.
+
 ---
 
 # Part 2 — The app
@@ -191,7 +242,24 @@ Every decision is written to `data/compliance-log.json` with its reason and time
 
 Fourteen of the repository's commits are the bot's own price refreshes.
 
-## 2.4 What was actually built
+## 2.4 Who built which part
+
+Six people, and the division is visible in the commit history rather than asserted here.
+
+| Person | Role | What they actually produced |
+|---|---|---|
+| **Rene** | Lead | Page shell, `styles.css`, the data layer and schema validator, the price fetcher and robots gate, the dashboard, dark mode and the stage filter, the paste-back feature. Reviews and merges every PR |
+| **Camila** | Co-integrator | **7 commits of her own, plus 4 merged PRs.** Built Avery's design in Claude Code — the card page and clickable tiles (F3–F6), the font switch, brand and voice (`app/messages.js`), the "who it's for" flip cards, the story / competitors / privacy sections, the QR code. Also converts teammates' research into card files and owns the robots.txt gate review and the compliance log |
+| **Avery** | Page-build plan | The 274-line build brief in `docs/AVERY-WEB-DESIGN.md` that Camila ran |
+| **Bryce** | Research | 2 purchase cards (dinner plates, gaming keyboard — 4 and 9 sources) |
+| **Robert, Raul** | Research | Cards not delivered; scope cut on the record (see 2.6) |
+| *(the four non-coders)* | Side tasks | The six briefs in §1.6 — brand, voice, story, competitors, personas, budget |
+
+Claude authored 60 of the 96 commits, but always **under one of the six people's direction and
+through one of the prompt files in Part 1** — which is the point of keeping those files in the
+repository. Fourteen more commits are the price bot's.
+
+## 2.5 What was actually built
 
 | # | Feature | Status |
 |---|---|---|
@@ -212,7 +280,7 @@ Fourteen of the repository's commits are the bot's own price refreshes.
 **By the numbers:** 96 commits on `main` · 6 purchase cards (3–9 sources each) · 9 decision records
 · 11 logged bugs · a DEVBOOK of ~1,200 lines.
 
-## 2.5 What is honestly not finished
+## 2.6 What is honestly not finished
 
 Stating this is part of the process, not an apology for it:
 
@@ -288,7 +356,24 @@ before a line of code existed. Prompting for *"2–3 ways with pros and cons, th
 rather than *"the best way"* is what made that visible. Nine decision records exist because we kept
 asking for the rejected option, not just the chosen one.
 
-## 7. A six-person team needs file ownership more than it needs talent
+## 7. A prompt does not override a decision you already recorded
+
+Avery's build brief asked for Next.js, TypeScript and Tailwind, a hosted database, deployment on
+Vercel, and prices from a Google Shopping API. Every one of those contradicts a decision already
+written down: `0001` (plain HTML/CSS/JS, no build step, no server) and `0003` (Google Shopping
+scrapers rejected; big-box prices linked, never republished).
+
+There were two easy wrong answers — build it because the prompt said so, or quietly ignore it. We
+did neither. The brief's own instruction — *"if a requirement here conflicts with another, flag it
+rather than silently picking one"* — was followed literally: the **design half was built**, and the
+**platform half was parked with a written table naming each item and the decision it conflicts
+with**, waiting on a new decision record and a conversation with the lead.
+
+That table in `docs/AVERY-WEB-DESIGN.md` is the single most useful artifact for defending the
+project, because it shows a disagreement being handled in the open instead of resolved by whoever
+typed last.
+
+## 8. A six-person team needs file ownership more than it needs talent
 
 One file per purchase card, one owner each; component styles scoped under their own id; nobody but
 the lead touches `index.html` or `styles.css`. That rule is why two people were never editing
@@ -297,14 +382,14 @@ changed the plan when it stopped fitting — the original
 "one UI component per teammate" split was dropped at the kickoff and replaced with "Avery plans,
 Camila implements" (`docs/decisions/0007`), written up as a record rather than quietly abandoned.
 
-## 8. Cut scope out loud
+## 9. Cut scope out loud
 
 Three teammates' cards never arrived. The choice was to let the deadline absorb it silently or to
 cut it on the record. We cut it on the record, in `docs/PLAN.md`, with the date and who decided.
 The project is smaller and honest about why, and that is a better artifact than twelve cards of
 unknown provenance.
 
-## 9. What we would do differently
+## 10. What we would do differently
 
 - **Verify quotations mechanically from day one**, not after the first fabrication. It is a `grep`.
 - **Save every source page at the moment it is read.** We could only check the quotes because
