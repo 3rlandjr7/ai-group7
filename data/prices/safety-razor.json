@@ -1,6 +1,6 @@
 {
   "slug": "safety-razor",
-  "updated_at": "2026-12-06T17:51:29+00:00",
+  "updated_at": "2026-12-07T22:50:39+00:00",
   "finalists": {
     "rows": [
       {
@@ -11,31 +11,31 @@
         "price": 89.0,
         "currency": "USD",
         "on_sale": false,
-        "checked_at": "2026-12-06T17:51:24+00:00",
+        "checked_at": "2026-12-07T22:50:34+00:00",
         "url": "https://hensonshaving.com/products/henson-al13-in-aircraft-aluminum",
         "finalist": "Henson AL13",
-        "price_checked_at": "2026-12-06T17:51:24+00:00"
+        "price_checked_at": "2026-12-07T22:50:34+00:00"
       },
       {
         "store": "supply.co",
         "status": "ok",
         "title": "The Single Edge SE",
         "variant": "Classic Matte",
-        "price": 39.95,
+        "price": 49.0,
         "currency": "USD",
         "on_sale": true,
-        "checked_at": "2026-12-06T17:51:26+00:00",
+        "checked_at": "2026-12-07T22:50:35+00:00",
         "url": "https://supply.co/products/the-single-edge-se",
         "was": 59.0,
         "from_price": true,
         "finalist": "Supply Single Edge SE",
-        "price_checked_at": "2026-12-06T17:51:26+00:00"
+        "price_checked_at": "2026-12-07T22:50:35+00:00"
       },
       {
         "store": "maggardrazors.com",
         "status": "out-of-stock",
         "title": "Merkur 34C HD Matte Chrome Heavy Duty Closed Comb DE Safety Razor",
-        "checked_at": "2026-12-06T17:51:28+00:00",
+        "checked_at": "2026-12-07T22:50:37+00:00",
         "finalist": "Merkur 34C HD"
       }
     ]
@@ -46,6 +46,13 @@
       "prices": {
         "hensonshaving.com|Henson AL13": 89.0,
         "supply.co|Supply Single Edge SE": 39.95
+      }
+    },
+    {
+      "at": "2026-12-07T22:50:39+00:00",
+      "prices": {
+        "hensonshaving.com|Henson AL13": 89.0,
+        "supply.co|Supply Single Edge SE": 49.0
       }
     }
   ]
