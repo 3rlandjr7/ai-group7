@@ -1,6 +1,6 @@
 {
   "slug": "wet-dry-floor-cleaner",
-  "updated_at": "2026-12-07T22:50:29+00:00",
+  "updated_at": "2026-12-08T21:21:32+00:00",
   "finalists": {
     "rows": [
       {
@@ -8,14 +8,14 @@
         "finalist": "Shark HydroVac MessMaster (WD261)",
         "status": "bad-url",
         "note": "could not read a product handle from the URL",
-        "checked_at": "2026-12-07T22:50:29+00:00"
+        "checked_at": "2026-12-08T21:21:32+00:00"
       },
       {
         "store": "target.com",
         "finalist": "Tineco FLOOR ONE S3",
         "status": "bad-url",
         "note": "could not read a product handle from the URL",
-        "checked_at": "2026-12-07T22:50:29+00:00"
+        "checked_at": "2026-12-08T21:21:32+00:00"
       }
     ]
   },
