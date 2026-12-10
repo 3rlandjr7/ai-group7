@@ -1,6 +1,6 @@
 {
   "slug": "slicing-knife",
-  "updated_at": "2026-12-08T21:21:37+00:00",
+  "updated_at": "2026-12-10T00:05:00+00:00",
   "finalists": {
     "rows": [
       {
@@ -11,17 +11,17 @@
         "price": 87.0,
         "currency": "USD",
         "on_sale": false,
-        "checked_at": "2026-12-08T21:21:35+00:00",
+        "checked_at": "2026-12-10T00:04:58+00:00",
         "url": "https://atbbq.com/products/victorinox-12-inch-granton-edge-slicing-knife",
         "finalist": "Victorinox 12\" Granton Edge Slicing Knife",
-        "price_checked_at": "2026-12-08T21:21:35+00:00"
+        "price_checked_at": "2026-12-10T00:04:58+00:00"
       },
       {
         "store": "zoro.com",
         "finalist": "Mercer Culinary Millennia M13914, 14\" Granton",
         "status": "bad-url",
         "note": "could not read a product handle from the URL",
-        "checked_at": "2026-12-08T21:21:37+00:00"
+        "checked_at": "2026-12-10T00:05:00+00:00"
       }
     ]
   },
