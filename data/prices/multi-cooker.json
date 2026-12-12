@@ -1,6 +1,6 @@
 {
   "slug": "multi-cooker",
-  "updated_at": "2026-12-11T02:36:27+00:00",
+  "updated_at": "2026-12-12T02:27:41+00:00",
   "finalists": {
     "rows": [
       {
@@ -8,7 +8,7 @@
         "finalist": "Ninja Foodi SmartLid XL, 8 qt, 14-in-1",
         "status": "bad-url",
         "note": "could not read a product handle from the URL",
-        "checked_at": "2026-12-11T02:36:25+00:00"
+        "checked_at": "2026-12-12T02:27:39+00:00"
       },
       {
         "store": "instantpot.com",
@@ -18,17 +18,17 @@
         "price": 219.99,
         "currency": "USD",
         "on_sale": false,
-        "checked_at": "2026-12-11T02:36:25+00:00",
+        "checked_at": "2026-12-12T02:27:39+00:00",
         "url": "https://instantpot.com/products/instant-pot-duo-crisp-6-5qt-ultimate-lid-smart-multi-cooker-and-air-fryer",
         "finalist": "Instant Pot Duo Crisp 6.5 qt, Ultimate Lid, 13-in-1",
-        "price_checked_at": "2026-12-11T02:36:25+00:00"
+        "price_checked_at": "2026-12-12T02:27:39+00:00"
       },
       {
         "store": "target.com",
         "finalist": "Instant Pot Duo Crisp 6.5 qt, Ultimate Lid, 13-in-1",
         "status": "bad-url",
         "note": "could not read a product handle from the URL",
-        "checked_at": "2026-12-11T02:36:27+00:00"
+        "checked_at": "2026-12-12T02:27:41+00:00"
       }
     ]
   },
