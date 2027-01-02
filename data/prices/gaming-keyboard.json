@@ -1,6 +1,6 @@
 {
   "slug": "gaming-keyboard",
-  "updated_at": "2027-01-01T17:22:17+00:00",
+  "updated_at": "2027-01-02T16:14:45+00:00",
   "finalists": {
     "rows": [
       {
@@ -8,7 +8,7 @@
         "finalist": "Logitech G316 X 98",
         "status": "bad-url",
         "note": "could not read a product handle from the URL",
-        "checked_at": "2027-01-01T17:22:13+00:00"
+        "checked_at": "2027-01-02T16:14:41+00:00"
       },
       {
         "store": "keychron.com",
@@ -18,11 +18,11 @@
         "price": 84.99,
         "currency": "USD",
         "on_sale": false,
-        "checked_at": "2027-01-01T17:22:14+00:00",
+        "checked_at": "2027-01-02T16:14:42+00:00",
         "url": "https://keychron.com/products/keychron-v5-8k-qmk-wired-custom-mechanical-keyboard",
         "from_price": true,
         "finalist": "Keychron V5 8K",
-        "price_checked_at": "2027-01-01T17:22:14+00:00"
+        "price_checked_at": "2027-01-02T16:14:42+00:00"
       },
       {
         "store": "keychron.com",
@@ -32,12 +32,12 @@
         "price": 119.99,
         "currency": "USD",
         "on_sale": false,
-        "checked_at": "2027-01-01T17:22:15+00:00",
+        "checked_at": "2027-01-02T16:14:44+00:00",
         "url": "https://keychron.com/products/keychron-v5-ultra-8k-wireless-custom-mechanical-keyboard",
         "from_price": true,
         "cheaper_variant_sold_out": true,
         "finalist": "Keychron V5 Ultra 8K",
-        "price_checked_at": "2027-01-01T17:22:15+00:00"
+        "price_checked_at": "2027-01-02T16:14:44+00:00"
       }
     ]
   },
